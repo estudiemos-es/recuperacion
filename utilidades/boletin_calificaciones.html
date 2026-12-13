@@ -337,6 +337,26 @@
             width: 100%;
             max-width: 1000px;
         }
+
+        /* ---------- Versión compacta (14/12/2026): menos altura, 3 asignaturas por fila en pantallas anchas ---------- */
+        body { padding: 12px 14px; }
+        header { margin-bottom: 14px; padding-bottom: 8px; }
+        header h1 { font-size: 1.35rem; margin: 4px 0 2px; letter-spacing: .5px; }
+        header p { font-size: .8rem; }
+        .modules-grid { grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; margin-bottom: 16px; }
+        .module-header { padding: 7px 10px; border-bottom-width: 3px; }
+        .module-header h2 { font-size: .8rem; letter-spacing: .5px; }
+        .config-area select { font-size: .75rem; }
+        .module-content { padding: 9px; }
+        .eval-box { padding: 6px 8px; margin-bottom: 9px; }
+        .eval-title { margin-bottom: 5px; padding-bottom: 3px; }
+        .input-group input { padding: 2px; font-size: .85rem; }
+        .table-wrap { margin-bottom: 9px; }
+        table { font-size: .75rem; }
+        th { padding: 3px 4px; font-size: .62rem; }
+        td { padding: 0 4px; line-height: 1.25; }
+        td input { font-size: .8rem; padding: 1px 0; height: 18px; }
+        .btn-calc { padding: 6px; font-size: .8rem; margin-bottom: 9px; }
     </style>
 </head>
 <body>
