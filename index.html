@@ -51,7 +51,12 @@ header{position:sticky;top:0;z-index:20;padding:12px clamp(12px,3vw,28px);backgr
   background:linear-gradient(180deg,color-mix(in srgb,var(--c) 20%,#0b1424),#0a1220);transition:transform .15s ease,filter .2s ease}
 .pestana:hover{transform:translateY(-2px);filter:brightness(1.15)}
 .pestana.on{background:var(--c);color:var(--t);box-shadow:0 0 22px color-mix(in srgb,var(--c) 50%,transparent)}
-.pestana[data-tab=contabilidad]{--c:var(--con);--t:#2a1a00}.pestana[data-tab=financiera]{--c:var(--fin);--t:#04261b}.pestana[data-tab=rrhh]{--c:var(--rrhh);--t:#1e0633}
+.pestana[data-tab=contabilidad]{--c:var(--con);--t:#2a1a00}.pestana[data-tab=financiera]{--c:var(--fin);--t:#04261b}.pestana[data-tab=rrhh]{--c:var(--rrhh);--t:#1e0633}.pestana[data-tab=utilidades]{--c:#ff4fd8;--t:#2a0322}
+.calc-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.calc-tab{font:600 13px/1 'Outfit',system-ui,sans-serif;padding:10px 16px;border-radius:12px 12px 0 0;cursor:pointer;border:1px solid var(--c);color:var(--c);background:rgba(255,255,255,.03)}
+.calc-tab.on{background:var(--c);color:#04121c}
+.calc-tab:nth-child(1){--c:#2fffb2}.calc-tab:nth-child(2){--c:#ff4fd8}.calc-tab:nth-child(3){--c:#ffb547}
+#calc-frame{display:block;width:100%;border:0;border-radius:0 12px 12px 12px;background:#0b1424}
 /* ---------- Contenido ---------- */
 main{max-width:1400px;margin:0 auto;padding:20px clamp(12px,3vw,28px) 60px}
 .panel{background:var(--panel);border:1px solid var(--linea);border-radius:var(--radio);padding:16px 18px 18px;margin:0 0 18px}
@@ -93,6 +98,14 @@ main{max-width:1400px;margin:0 auto;padding:20px clamp(12px,3vw,28px) 60px}
 .accion{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border-radius:999px;text-decoration:none;text-align:center;
   font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#ffe2a8;background:linear-gradient(160deg,rgba(255,181,71,.16),rgba(255,181,71,.04));border:1px solid rgba(255,181,71,.45)}
 .accion:hover{border-color:#ffc56b}
+/* 13/12/2026: resúmenes en líneas, 3 columnas × 5 (1-5, 6-10, 11-15) */
+.res-lineas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:8px 14px}
+.res-linea{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border-radius:10px;text-decoration:none;color:#e6f7ff;background:linear-gradient(160deg,rgba(56,217,255,.12),rgba(56,217,255,.03));border:1px solid rgba(56,217,255,.32);transition:border-color .2s ease,background .2s ease,transform .15s ease}
+.res-linea:hover{border-color:#7fdcff;background:linear-gradient(160deg,rgba(56,217,255,.22),rgba(56,217,255,.06));transform:translateX(2px)}
+.res-linea b{flex:none;font-size:11px;font-weight:600;letter-spacing:.12em;color:#7fdcff;white-space:nowrap}
+.res-linea span{font-size:13px;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.res-linea .btn-print{margin-left:auto;flex:none}
+@media (max-width:900px){.res-lineas{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}}
 .res-item{display:flex;flex-direction:column;gap:6px}
 .res-item small{font-size:11.5px;line-height:1.3;color:#cfeeff;opacity:.8;text-align:center}
 .resumenes .botones{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
@@ -138,6 +151,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 clamp(12px,3vw,28px) 30px;color:
       <button class="pestana" data-tab="contabilidad" role="tab">Contabilidad y fiscalidad</button>
       <button class="pestana" data-tab="financiera" role="tab">Gestión financiera</button>
       <button class="pestana" data-tab="rrhh" role="tab">Gestión de RRHH</button>
+      <button class="pestana" data-tab="utilidades" role="tab">Utilidades</button>
     </nav>
   </header>
   <main>
@@ -164,6 +178,18 @@ footer{max-width:1400px;margin:0 auto;padding:0 clamp(12px,3vw,28px) 30px;color:
       </div>
     </section>
     <section id="tab-asig" class="oculto"></section>
+    <section id="tab-utilidades" class="oculto">
+      <div class="panel">
+        <div class="panel-cab"><h2>Calculadoras de notas</h2>
+          <div class="calc-tabs" role="tablist">
+            <button type="button" class="calc-tab on" data-src="utilidades/boletin_calificaciones.html" data-h="2450">Boletín de calificaciones</button>
+            <button type="button" class="calc-tab" data-src="utilidades/calculadora_examen_neon.html" data-h="560">Calculadora de examen</button>
+            <button type="button" class="calc-tab" data-src="utilidades/calculadora_notas_asignatura.html" data-h="860">Nota por asignatura</button>
+          </div>
+        </div>
+        <iframe id="calc-frame" title="Calculadora" loading="lazy" style="height:2450px"></iframe>
+      </div>
+    </section>
   </main>
   <footer>Cada test que hagas se guarda con tu número de teléfono. Uso exclusivo de la clase.</footer>
 </div>
@@ -204,21 +230,28 @@ $("salir").addEventListener("click", () => { localStorage.removeItem("clase_tele
 
 /* ---------- Pestañas ---------- */
 function abrir(tab){
-  if (!["inicio","contabilidad","financiera","rrhh"].includes(tab)) tab = "inicio";
+  if (!["inicio","contabilidad","financiera","rrhh","utilidades"].includes(tab)) tab = "inicio";
   document.querySelectorAll(".pestana").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
   $("tab-inicio").classList.toggle("oculto", tab !== "inicio");
-  $("tab-asig").classList.toggle("oculto", tab === "inicio");
-  if (tab !== "inicio") pintarAsignatura(tab);
+  $("tab-utilidades").classList.toggle("oculto", tab !== "utilidades");
+  $("tab-asig").classList.toggle("oculto", tab === "inicio" || tab === "utilidades");
+  if (tab === "utilidades") { const f = $("calc-frame"); if (!f.src) abrirCalc(document.querySelector(".calc-tab.on")); }
+  else if (tab !== "inicio") pintarAsignatura(tab);
   history.replaceState(null, "", "#" + tab);
 }
 document.querySelectorAll(".pestana").forEach(b => b.addEventListener("click", () => { abrir(b.dataset.tab); scrollTo({top:0}); }));
+function abrirCalc(b){
+  document.querySelectorAll(".calc-tab").forEach(x => x.classList.toggle("on", x === b));
+  const f = $("calc-frame"); f.style.height = (b.dataset.h || 900) + "px"; f.src = b.dataset.src;
+}
+document.querySelectorAll(".calc-tab").forEach(b => b.addEventListener("click", () => abrirCalc(b)));
 
 function boton(href, k, n, titulo){ return `<a class="btn" href="${enc(href)}" title="${esc(titulo)}"><span class="k">${k}</span><span class="n">${n}</span></a>`; }
 function pintarAsignatura(k){
   const a = DATOS[k];
   const evas = a.evas.map(e => boton(e.ruta, "EVA", String(e.n).padStart(2,"0"), a.nombre + " · Evaluación " + e.n)).join("");
   const temas = a.temas.map(t => boton(t.ruta, "TEMA", String(t.n).padStart(2,"0"), a.nombre + " · Tema " + t.n + (t.titulo ? ": " + t.titulo : "") + " (30 preguntas)")).join("");
-  const res = a.resumenes.map(r => `<div class="res-item">${boton(r.ruta, "TEMA", String(r.n).padStart(2,"0"), "Resumen en PDF · " + r.titulo).replace('class="btn"','class="btn" target="_blank"')}<small>${esc(r.titulo)}</small></div>`).join("");
+  const res = a.resumenes.map(r => `<a class="res-linea" href="${enc(r.ruta)}" target="_blank" title="${esc("Resumen en PDF · Tema " + r.n + ": " + r.titulo)}"><b>TEMA ${String(r.n).padStart(2,"0")}</b><span>${esc(r.titulo)}</span></a>`).join("");
   $("tab-asig").innerHTML = `
     <div class="fila">
       <section class="panel eva"><div class="panel-cab"><h2>Evaluaciones</h2><span>${a.evas.length} exámenes</span></div>
@@ -231,7 +264,7 @@ function pintarAsignatura(k){
     </div>
     <section class="panel resumenes" style="margin-top:18px"><div class="panel-cab"><h2>Resúmenes por tema</h2>
       ${a.completo ? `<a class="pildora" href="${enc(a.completo)}" target="_blank">📄 Todos en PDF</a>` : ""}</div>
-      <div class="botones">${res}</div>
+      <div class="res-lineas">${res}</div>
     </section>`;
 }
 

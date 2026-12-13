@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculadora de Exámenes NEON</title>
+  <style>
+    /* Fuente */
+    @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;700&display=swap');
+
+    :root{
+      /* Escalas fluidas para asegurar que todo quepa sin scroll */
+      --fs-title: clamp(1.2rem, 3.5vw, 2rem);
+      --fs-label: clamp(0.9rem, 2.5vw, 1.05rem);
+      --fs-input: clamp(0.95rem, 2.6vw, 1.05rem);
+      --fs-btn: clamp(1rem, 3vw, 1.15rem);
+      --fs-result: clamp(1.8rem, 7vw, 3rem);
+
+      --pad-page: clamp(10px, 3vw, 20px);
+      --pad-card: clamp(16px, 3vw, 28px);
+      --gap: clamp(8px, 2.5vw, 16px);
+      --gap-lg: clamp(10px, 3vw, 20px);
+      --radius: 14px;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body{
+      background-color: #0f0c29;
+      background-image: linear-gradient(to right top, #0c0a1e, #1d1a3a, #2f2958, #423979, #55489b);
+      font-family: 'Rajdhani', sans-serif;
+      color: #e0e0e0;
+      display: flex;
+      justify-content: center;
+      align-items: center;       /* centrado vertical en viewport */
+      margin: 0;
+      padding: var(--pad-page);
+      box-sizing: border-box;
+      min-height: 100vh;         /* fallback */
+      min-height: 100dvh;        /* altura real en móviles */
+      overflow: hidden;          /* sin scroll */
+    }
+
+    .calculator-container{
+      width: min(96vw, 820px);
+      height: calc(100dvh - (var(--pad-page) * 2)); /* ocupa todo el alto visible menos padding del body */
+      background: rgba(12, 11, 31, 0.85);
+      border: 1px solid rgba(0, 255, 255, 0.5);
+      border-radius: var(--radius);
+      box-shadow:
+        0 0 15px rgba(0, 255, 255, 0.4),
+        0 0 30px rgba(0, 255, 255, 0.2),
+        inset 0 0 10px rgba(0, 255, 255, 0.2);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+
+      display: grid;
+      grid-template-rows: auto 1fr;
+      grid-template-columns: 1fr 0.95fr;          /* formulario | resultado+botón */
+      grid-template-areas:
+        "title title"
+        "left  right";
+      gap: var(--gap-lg);
+      padding: var(--pad-card);
+      box-sizing: border-box;
+    }
+
+    h1{
+      grid-area: title;
+      margin: 0;
+      font-size: var(--fs-title);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow:
+        0 0 5px #00ffff,
+        0 0 10px #00ffff,
+        0 0 20px #00ffff,
+        0 0 40px #ff00de,
+        0 0 50px #ff00de;
+      text-align: center;
+    }
+
+    .left{
+      grid-area: left;
+      display: grid;
+      grid-auto-rows: min-content;
+      align-content: start;
+      gap: var(--gap);
+      /* aseguramos que la columna izquierda no desborde */
+      min-height: 0;
+    }
+
+    .right{
+      grid-area: right;
+      display: grid;
+      grid-template-rows: 1fr auto; /* resultado ocupa el espacio, botón abajo */
+      gap: var(--gap);
+      align-items: stretch;
+      min-height: 0;
+    }
+
+    .input-group{
+      display: grid;
+      gap: 6px;
+    }
+
+    label{
+      font-size: var(--fs-label);
+      color: #00ffff;
+      text-shadow: 0 0 3px #00ffff;
+    }
+
+    input, select{
+      width: 100%;
+      padding: 10px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid #00ffff;
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: var(--fs-input);
+      font-family: 'Rajdhani', sans-serif;
+      box-sizing: border-box;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+      min-height: 38px;
+    }
+
+    /* quitar flechas de number */
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type=number]{ -moz-appearance: textfield; }
+
+    input:focus, select:focus{
+      outline: none;
+      box-shadow: 0 0 10px #00ffff, 0 0 5px #00ffff inset;
+      border-color: #ffffff;
+    }
+
+    .calculate-btn{
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #f957b4, #e33d9a);
+      color: #ffffff;
+      font-size: var(--fs-btn);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 0 10px #ff00de, 0 0 20px #ff00de;
+      min-height: 44px;
+      align-self: end; /* se pega al fondo de la columna derecha */
+    }
+    .calculate-btn:hover{ transform: translateY(-2px); box-shadow: 0 5px 15px #ff00de, 0 0 30px #ff00de; }
+    .calculate-btn:active{ transform: translateY(0); }
+
+    .result-area{
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 12px;
+      display: grid;
+      place-items: center;
+      min-height: 0;
+    }
+
+    #result{
+      font-size: var(--fs-result);
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 0 8px #fff;
+      margin: 0;
+    }
+
+    #error-message{
+      color: #ff4d6d;
+      font-weight: 700;
+      min-height: 18px;          /* reserva mínima sin crecer en exceso */
+      text-shadow: 0 0 5px #ff4d6d;
+      font-size: clamp(0.85rem, 2.4vw, 0.95rem);
+    }
+
+    #hint{
+      font-size: clamp(0.8rem, 2.2vw, 0.95rem);
+      color: #b8b8b8;
+    }
+
+    /* Compresión extra para pantallas bajas o muy estrechas */
+    @media (max-height: 620px), (max-width: 360px){
+      .calculator-container{ gap: var(--gap); }
+      .result-area{ padding: 8px; }
+      .calculate-btn{ min-height: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator-container">
+    <h1>Calculadora Examen</h1>
+
+    <!-- Columna izquierda: formulario -->
+    <form id="grade-form" class="left" novalidate>
+      <div class="input-group">
+        <label for="total-questions">Número de preguntas</label>
+        <select id="total-questions" aria-label="Número de preguntas">
+          <option value="30">30 preguntas</option>
+          <option value="20">20 preguntas</option>
+          <option value="10">10 preguntas</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="correct-answers">Aciertos</label>
+        <input type="number" id="correct-answers" placeholder="Ej: 25" inputmode="numeric" min="0" step="1" required />
+      </div>
+
+      <div class="input-group">
+        <label for="incorrect-answers">Fallos</label>
+        <input type="number" id="incorrect-answers" placeholder="Ej: 5" inputmode="numeric" min="0" step="1" required />
+      </div>
+
+      <div class="input-group">
+        <label for="blank-answers">Sin contestar</label>
+        <input type="number" id="blank-answers" placeholder="Ej: 0" inputmode="numeric" min="0" step="1" required />
+        <div id="hint">La suma de aciertos, fallos y sin contestar debe ser igual al total.</div>
+      </div>
+
+      <div id="error-message" role="alert" aria-live="polite"></div>
+    </form>
+
+    <!-- Columna derecha: resultado + botonera -->
+    <div class="right">
+      <div class="result-area">
+        <p id="result">--</p>
+      </div>
+      <button type="button" class="calculate-btn" id="calculate-btn" aria-label="Calcular nota">Calcular nota</button>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const calculateBtn = document.getElementById('calculate-btn');
+      const form = document.getElementById('grade-form');
+      const totalQuestionsSelect = document.getElementById('total-questions');
+      const correctInput = document.getElementById('correct-answers');
+      const incorrectInput = document.getElementById('incorrect-answers');
+      const blankInput = document.getElementById('blank-answers');
+      const resultDisplay = document.getElementById('result');
+      const errorDisplay = document.getElementById('error-message');
+
+      // Dispara cálculo al pulsar el botón
+      calculateBtn.addEventListener('click', calculateGrade);
+
+      // También al enviar con Enter desde un input
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        calculateGrade();
+      });
+
+      function calculateGrade() {
+        errorDisplay.textContent = '';
+
+        const N = parseInt(totalQuestionsSelect.value, 10);
+        const B = parseInt(correctInput.value, 10);
+        const E = parseInt(incorrectInput.value, 10);
+        const U = parseInt(blankInput.value, 10);
+
+        if ([B, E, U].some(v => Number.isNaN(v))) {
+          errorDisplay.textContent = 'Rellena aciertos, fallos y sin contestar con números enteros.';
+          resultDisplay.textContent = '--';
+          return;
+        }
+
+        if (B < 0 || E < 0 || U < 0) {
+          errorDisplay.textContent = 'Los valores no pueden ser negativos.';
+          resultDisplay.textContent = '--';
+          return;
+        }
+
+        const suma = B + E + U;
+        if (suma !== N) {
+          const diff = N - suma;
+          const msg = diff > 0
+            ? `Faltan ${diff} preguntas por contabilizar.`
+            : `Te has pasado por ${Math.abs(diff)} preguntas.`;
+          errorDisplay.textContent = `La suma (aciertos + fallos + sin contestar = ${suma}) debe ser exactamente ${N}. ${msg}`;
+          resultDisplay.textContent = '--';
+          return;
+        }
+
+        // Factor de penalización T
+        let T;
+        if (N === 30) T = 3;
+        else if (N === 20) T = 4;
+        else T = 6; // N === 10
+
+        // Nota = ((B - (E/T)) / N) * 10
+        const notaBruta = (B - (E / T));
+        let notaFinal = (notaBruta / N) * 10;
+        if (notaFinal < 0) notaFinal = 0;
+
+        resultDisplay.textContent = notaFinal.toFixed(2);
+
+        if (notaFinal >= 5) {
+          resultDisplay.style.color = '#70e000';
+          resultDisplay.style.textShadow = '0 0 8px #70e000';
+        } else {
+          resultDisplay.style.color = '#ff4d6d';
+          resultDisplay.style.textShadow = '0 0 8px #ff4d6d';
+        }
+      }
+    });
+  </script>
+</body>
+</html>

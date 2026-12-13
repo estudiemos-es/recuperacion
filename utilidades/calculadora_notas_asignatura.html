@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Calculadora de Notas por Asignatura</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --paper-bg: #fffdf0;
+      --line-color: #a2d2ff;
+      --margin-line: #ff8fa3;
+      --ink-color: #2b2d42;
+      --pencil-color: #555;
+      --blue-ink: #0044cc;
+      --danger: #d00000;
+      --ok: #16803a;
+      --post-it: #ffeb3b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #dedede;
+      font-family: "Patrick Hand", cursive;
+      color: var(--ink-color);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 1rem;
+    }
+
+    .notebook {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      min-height: 620px;
+      padding: 2rem 1.7rem 3rem 4rem;
+      background-color: var(--paper-bg);
+      background-image:
+        linear-gradient(90deg, transparent 3.35rem, var(--margin-line) 3.35rem, var(--margin-line) 3.45rem, transparent 3.45rem),
+        linear-gradient(var(--line-color) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 2.65rem;
+      background-attachment: local;
+      border-radius: 6px;
+      box-shadow: 4px 6px 18px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+    }
+
+    .notebook::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 15px;
+      bottom: 0;
+      width: 12px;
+      background-image: radial-gradient(#dedede 28%, transparent 31%);
+      background-size: 12px 2.65rem;
+      background-position: 0 1.2rem;
+      pointer-events: none;
+    }
+
+    h1 {
+      font-size: 2.15rem;
+      line-height: 2.65rem;
+      margin-bottom: 0.55rem;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 5px;
+    }
+
+    .desc {
+      font-size: 1.15rem;
+      color: var(--pencil-color);
+      line-height: 1.35;
+      margin-bottom: 1.15rem;
+    }
+
+    .selector-box {
+      border: 2px dashed rgba(85, 85, 85, 0.65);
+      border-radius: 12px;
+      background: rgba(255, 251, 189, 0.75);
+      padding: 0.7rem 0.9rem 0.85rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .selector-title {
+      font-size: 1.25rem;
+      line-height: 1.6rem;
+      margin-bottom: 0.35rem;
+      color: var(--ink-color);
+    }
+
+    select {
+      width: 100%;
+      font-family: "Patrick Hand", cursive;
+      font-size: 1.35rem;
+      color: var(--blue-ink);
+      background: rgba(255, 255, 255, 0.5);
+      border: none;
+      border-bottom: 2px dashed #777;
+      outline: none;
+      padding: 0.25rem 0.15rem;
+      cursor: pointer;
+    }
+
+    .system-note {
+      font-size: 1.1rem;
+      color: var(--pencil-color);
+      margin: 0.6rem 0 1rem;
+      line-height: 1.35;
+    }
+
+    .line-item {
+      min-height: 2.65rem;
+      line-height: 2.65rem;
+      padding: 0 0.45rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .label {
+      flex: 1;
+      min-width: 230px;
+      font-size: 1.32rem;
+      white-space: nowrap;
+    }
+
+    .badge {
+      color: #e63946;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-left: 0.25rem;
+    }
+
+    .input-group {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+    }
+
+    input[type="number"] {
+      width: 78px;
+      font-family: "Patrick Hand", cursive;
+      font-size: 1.55rem;
+      color: var(--blue-ink);
+      text-align: right;
+      background: transparent;
+      border: none;
+      border-bottom: 2px dashed #777;
+      outline: none;
+      padding: 0;
+    }
+
+    input[type="number"]:focus {
+      border-bottom: 2px solid var(--blue-ink);
+    }
+
+    .calc-val {
+      min-width: 58px;
+      text-align: right;
+      color: #777;
+      font-size: 1.15rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .post-it-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 2.3rem;
+    }
+
+    .post-it {
+      width: 230px;
+      min-height: 142px;
+      padding: 1rem 1.4rem;
+      background: var(--post-it);
+      box-shadow: 2px 5px 9px rgba(0, 0, 0, 0.28);
+      transform: rotate(-2deg);
+      text-align: center;
+    }
+
+    .post-it small {
+      display: block;
+      color: #555;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .nota-final {
+      display: block;
+      color: var(--danger);
+      font-size: 3.3rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .estado {
+      margin-top: 0.45rem;
+      font-size: 1.25rem;
+      line-height: 1.25;
+      color: var(--pencil-color);
+    }
+
+    .estado.aprobado {
+      color: var(--ok);
+    }
+
+    .estado.suspenso {
+      color: var(--danger);
+    }
+
+    .actions {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    button {
+      font-family: "Patrick Hand", cursive;
+      font-size: 1.15rem;
+      color: var(--ink-color);
+      cursor: pointer;
+      border: 2px dashed #777;
+      border-radius: 10px;
+      background: rgba(255, 251, 189, 0.85);
+      padding: 0.4rem 1rem;
+    }
+
+    button:hover {
+      background: #fffbbd;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 0.45rem;
+      }
+
+      .notebook {
+        padding: 1.4rem 0.8rem 2.3rem 3rem;
+        min-height: 590px;
+      }
+
+      h1 {
+        font-size: 1.65rem;
+        line-height: 2.2rem;
+      }
+
+      .desc {
+        font-size: 1rem;
+      }
+
+      .selector-title {
+        font-size: 1.1rem;
+      }
+
+      select {
+        font-size: 1.1rem;
+      }
+
+      .system-note {
+        font-size: 1rem;
+      }
+
+      .line-item {
+        line-height: 2.2rem;
+        min-height: 2.2rem;
+        padding: 0 0.15rem;
+      }
+
+      .label {
+        min-width: 165px;
+        font-size: 1.08rem;
+        white-space: normal;
+      }
+
+      input[type="number"] {
+        width: 66px;
+        font-size: 1.35rem;
+      }
+
+      .calc-val {
+        min-width: 48px;
+        font-size: 1rem;
+      }
+
+      .post-it {
+        width: 205px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="notebook">
+    <h1>Calculadora de Notas</h1>
+
+    <p class="desc">
+      Selecciona la asignatura e introduce tus notas sobre 10. La calculadora aplicará los porcentajes automáticamente.
+    </p>
+
+    <section class="selector-box">
+      <div class="selector-title">Asignatura</div>
+
+      <select id="asignatura" aria-label="Selecciona la asignatura">
+        <option value="contabilidad">Contabilidad y fiscalidad</option>
+        <option value="rrhh">Gestión de recursos humanos</option>
+        <option value="financiera">Gestión financiera</option>
+        <option value="ingles">Inglés profesional</option>
+        <option value="sostenibilidad">Sostenibilidad aplicada al sistema productivo</option>
+      </select>
+    </section>
+
+    <p class="system-note" id="systemNote">
+      Sistema aplicado: examen 70%, cuestionarios 10%, trabajo 10% y foro 10%.
+    </p>
+
+    <div class="line-item" id="filaExamen">
+      <div class="label">Examen final <span class="badge" id="badgeExamen">(70%)</span></div>
+      <div class="input-group">
+        <input id="notaExamen" type="number" min="0" max="10" step="0.01" placeholder="_" inputmode="decimal" />
+        <span class="calc-val" id="pesoExamen">0.00</span>
+      </div>
+    </div>
+
+    <div class="line-item" id="filaCuestionarios">
+      <div class="label">Cuestionarios <span class="badge" id="badgeCuestionarios">(10%)</span></div>
+      <div class="input-group">
+        <input id="notaCuestionarios" type="number" min="0" max="10" step="0.01" placeholder="_" inputmode="decimal" />
+        <span class="calc-val" id="pesoCuestionarios">0.00</span>
+      </div>
+    </div>
+
+    <div class="line-item" id="filaTrabajo">
+      <div class="label">Trabajo <span class="badge" id="badgeTrabajo">(10%)</span></div>
+      <div class="input-group">
+        <input id="notaTrabajo" type="number" min="0" max="10" step="0.01" placeholder="_" inputmode="decimal" />
+        <span class="calc-val" id="pesoTrabajo">0.00</span>
+      </div>
+    </div>
+
+    <div class="line-item" id="filaForo">
+      <div class="label">Foro <span class="badge" id="badgeForo">(10%)</span></div>
+      <div class="input-group">
+        <input id="notaForo" type="number" min="0" max="10" step="0.01" placeholder="_" inputmode="decimal" />
+        <span class="calc-val" id="pesoForo">0.00</span>
+      </div>
+    </div>
+
+    <div class="post-it-container">
+      <div class="post-it">
+        <small>NOTA FINAL:</small>
+        <span class="nota-final" id="notaFinal">0.00</span>
+        <div class="estado" id="estadoNota">Introduce tus notas</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="btnLimpiar">Borrar notas</button>
+    </div>
+  </main>
+
+  <script>
+    const esquemas = {
+      contabilidad: {
+        notas: { cuestionarios: 10, trabajo: 10, foro: 10 },
+        sistema: "Sistema aplicado: examen 70%, cuestionarios 10%, trabajo 10% y foro 10%.",
+        pesos: {
+          examen: 0.70,
+          cuestionarios: 0.10,
+          trabajo: 0.10,
+          foro: 0.10
+        }
+      },
+      rrhh: {
+        notas: { cuestionarios: 10, trabajo: 10, foro: 10 },
+        sistema: "Sistema aplicado: examen 70%, cuestionarios 10%, trabajo 10% y foro 10%.",
+        pesos: {
+          examen: 0.70,
+          cuestionarios: 0.10,
+          trabajo: 0.10,
+          foro: 0.10
+        }
+      },
+      financiera: {
+        notas: { cuestionarios: 10, trabajo: 10, foro: 10 },
+        sistema: "Sistema aplicado: examen 70%, cuestionarios 10%, trabajo 10% y foro 10%.",
+        pesos: {
+          examen: 0.70,
+          cuestionarios: 0.10,
+          trabajo: 0.10,
+          foro: 0.10
+        }
+      },
+      ingles: {
+        notas: { cuestionarios: 10, trabajo: 0, foro: 10 },
+        sistema: "Sistema aplicado: examen 70%, cuestionarios 10%, trabajo 10% y foro 10%.",
+        pesos: {
+          examen: 0.70,
+          cuestionarios: 0.10,
+          trabajo: 0.10,
+          foro: 0.10
+        }
+      },
+      sostenibilidad: {
+        notas: { cuestionarios: 10, trabajo: 10, foro: 10 },
+        sistema: "Sistema aplicado: examen 70%, cuestionarios 10%, trabajo 10% y foro 10%.",
+        pesos: {
+          examen: 0.70,
+          cuestionarios: 0.10,
+          trabajo: 0.10,
+          foro: 0.10
+        }
+      }
+    };
+
+    const asignatura = document.getElementById("asignatura");
+    const systemNote = document.getElementById("systemNote");
+
+    const inputs = {
+      examen: document.getElementById("notaExamen"),
+      cuestionarios: document.getElementById("notaCuestionarios"),
+      trabajo: document.getElementById("notaTrabajo"),
+      foro: document.getElementById("notaForo")
+    };
+
+    const aportaciones = {
+      examen: document.getElementById("pesoExamen"),
+      cuestionarios: document.getElementById("pesoCuestionarios"),
+      trabajo: document.getElementById("pesoTrabajo"),
+      foro: document.getElementById("pesoForo")
+    };
+
+    const filas = {
+      examen: document.getElementById("filaExamen"),
+      cuestionarios: document.getElementById("filaCuestionarios"),
+      trabajo: document.getElementById("filaTrabajo"),
+      foro: document.getElementById("filaForo")
+    };
+
+    const badges = {
+      examen: document.getElementById("badgeExamen"),
+      cuestionarios: document.getElementById("badgeCuestionarios"),
+      trabajo: document.getElementById("badgeTrabajo"),
+      foro: document.getElementById("badgeForo")
+    };
+
+    const notaFinal = document.getElementById("notaFinal");
+    const estadoNota = document.getElementById("estadoNota");
+    const btnLimpiar = document.getElementById("btnLimpiar");
+
+    function normalizar(valor) {
+      const limpio = String(valor).replace(",", ".");
+      const numero = parseFloat(limpio);
+
+      if (isNaN(numero) || numero < 0) return 0;
+      if (numero > 10) return 10;
+
+      return numero;
+    }
+
+    function hayNotasIntroducidas() {
+      return Object.values(inputs).some(input => input.value.trim() !== "");
+    }
+
+    function mostrarPorcentaje(peso) {
+      return "(" + Math.round(peso * 100) + "%)";
+    }
+
+    function aplicarAsignatura() {
+      const esquema = esquemas[asignatura.value];
+
+      systemNote.textContent = esquema.sistema;
+
+      Object.keys(inputs).forEach(nombre => {
+        const peso = esquema.pesos[nombre];
+
+        if (peso > 0) {
+          filas[nombre].classList.remove("hidden");
+          inputs[nombre].disabled = false;
+          badges[nombre].textContent = mostrarPorcentaje(peso);
+          if (esquema.notas && esquema.notas[nombre] !== undefined) {
+            inputs[nombre].value = esquema.notas[nombre];
+          }
+        } else {
+          filas[nombre].classList.add("hidden");
+          inputs[nombre].disabled = true;
+          inputs[nombre].value = "";
+          aportaciones[nombre].textContent = "0.00";
+        }
+      });
+
+      calcularNota();
+    }
+
+    function calcularNota() {
+      const esquema = esquemas[asignatura.value];
+      let total = 0;
+
+      Object.keys(inputs).forEach(nombre => {
+        const peso = esquema.pesos[nombre];
+
+        if (peso <= 0) return;
+
+        const nota = normalizar(inputs[nombre].value);
+        const aportacion = nota * peso;
+
+        total += aportacion;
+        aportaciones[nombre].textContent = aportacion.toFixed(2);
+      });
+
+      notaFinal.textContent = total.toFixed(2);
+
+      estadoNota.className = "estado";
+
+      if (!hayNotasIntroducidas()) {
+        estadoNota.textContent = "Introduce tus notas";
+        return;
+      }
+
+      if (total >= 5) {
+        estadoNota.textContent = "Aprobado";
+        estadoNota.classList.add("aprobado");
+      } else {
+        estadoNota.textContent = "No aprobado";
+        estadoNota.classList.add("suspenso");
+      }
+    }
+
+    function limpiarNotas() {
+      Object.values(inputs).forEach(input => {
+        input.value = "";
+      });
+
+      calcularNota();
+    }
+
+    asignatura.addEventListener("change", aplicarAsignatura);
+
+    Object.values(inputs).forEach(input => {
+      input.addEventListener("input", calcularNota);
+    });
+
+    btnLimpiar.addEventListener("click", limpiarNotas);
+
+    aplicarAsignatura();
+  </script>
+</body>
+</html>

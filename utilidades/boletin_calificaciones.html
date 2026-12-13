@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boletín Oficial de Calificaciones - 5 Asignaturas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #e3dcd2;
+            --paper-bg: #fdfbf7;
+            --ink-brown: #5d4037;
+            --border-brown: #8d6e63;
+            --accent-gold: #ffa000;
+            --line-color: #bcaaa4;
+
+            /* COLORES DE ESTADO (FILA COMPLETA) */
+            --row-correct: #c8e6c9; /* Verde claro */
+            --text-correct: #1b5e20;
+
+            --row-wrong: #ffcdd2;   /* Rojo claro */
+            --text-wrong: #b71c1c;
+
+            --row-blank: #fff9c4;   /* Amarillo claro */
+            --text-blank: #f57f17;
+
+            --font-serif: 'Merriweather', serif;
+            --font-sans: 'Roboto', sans-serif;
+        }
+
+        /* --- OCULTAR BARRA DE SCROLL --- */
+        html {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        body::-webkit-scrollbar {
+            display: none;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-body);
+            color: var(--ink-brown);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px double var(--ink-brown);
+            padding-bottom: 15px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        header h1 {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            color: var(--ink-brown);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-family: var(--font-serif);
+            font-style: italic;
+            color: var(--border-brown);
+            margin: 0;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            width: 100%;
+            max-width: 1400px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 1000px) {
+            .modules-grid { grid-template-columns: 1fr; }
+        }
+
+        .module {
+            background-color: var(--paper-bg);
+            border: 1px solid var(--line-color);
+            box-shadow: 4px 4px 12px rgba(93, 64, 55, 0.15);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .module-header {
+            background-color: var(--ink-brown);
+            color: #fff;
+            padding: 12px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid var(--accent-gold);
+        }
+
+        .module-header h2 {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .config-area select {
+            background: var(--paper-bg);
+            border: none;
+            padding: 2px 5px;
+            font-weight: bold;
+            color: var(--ink-brown);
+            cursor: pointer;
+            font-family: var(--font-sans);
+        }
+
+        .module-content { padding: 15px; }
+
+        .eval-box {
+            background-color: #efebe9;
+            border: 1px solid #d7ccc8;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+
+        .eval-title {
+            text-align: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: var(--border-brown);
+            border-bottom: 1px dotted var(--border-brown);
+            padding-bottom: 5px;
+            margin-bottom: 8px;
+        }
+
+        .eval-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.6rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: 2px;
+        }
+
+        .input-group input {
+            width: 100%;
+            text-align: center;
+            padding: 4px;
+            border: 1px solid var(--line-color);
+            border-bottom: 2px solid var(--border-brown);
+            background: transparent;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            font-size: 1rem;
+            color: var(--ink-brown);
+        }
+
+        .table-wrap {
+            margin-bottom: 15px;
+            border: 1px solid var(--line-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        th {
+            background-color: #d7ccc8;
+            padding: 6px;
+            font-family: var(--font-serif);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border-brown);
+        }
+
+        tr { transition: background-color 0.2s; }
+
+        td {
+            padding: 4px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        td:first-child { font-weight: bold; color: var(--border-brown); }
+
+        td input {
+            width: 100%;
+            text-align: center;
+            border: none;
+            background-color: transparent !important;
+            text-transform: uppercase;
+            font-weight: bold;
+            font-size: 1rem;
+            color: inherit;
+            font-family: 'Courier New', monospace;
+        }
+        td input:focus { outline: none; background-color: rgba(255,255,255,0.6) !important; }
+
+        tr.line-correct { background-color: var(--row-correct) !important; color: var(--text-correct); }
+        tr.line-wrong  { background-color: var(--row-wrong)  !important; color: var(--text-wrong); }
+        tr.line-blank  { background-color: var(--row-blank)  !important; color: var(--text-blank); }
+
+        .btn-calc {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--ink-brown);
+            color: white;
+            border: none;
+            font-family: var(--font-serif);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            transition: background 0.3s;
+        }
+        .btn-calc:hover { background-color: #3e2723; }
+
+        .results-area { border-top: 2px solid var(--ink-brown); padding-top: 10px; }
+
+        .grade-info {
+            background: #fff;
+            border: 1px solid var(--line-color);
+            padding: 10px;
+            font-size: 0.8rem;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 2px;
+        }
+        .info-row span:last-child { font-family: 'Courier New', monospace; font-weight: bold; }
+
+        .alert-fail {
+            margin-top: 10px;
+            background-color: rgba(198, 40, 40, 0.1);
+            border: 1px solid var(--text-wrong);
+            color: var(--text-wrong);
+            padding: 8px;
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+            display: none;
+        }
+
+        .final-stamp {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .stamp-inner {
+            border: 3px double var(--ink-brown);
+            padding: 5px 25px;
+            text-align: center;
+            transform: rotate(-2deg);
+            background-image: radial-gradient(#5d4037 1px, transparent 1px);
+            background-size: 4px 4px;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+
+        .stamp-label {
+            display: block;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 2px;
+        }
+
+        .stamp-number {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .global-average-container {
+            width: 100%;
+            max-width: 600px;
+            background-color: var(--ink-brown);
+            color: var(--paper-bg);
+            padding: 20px;
+            text-align: center;
+            border-radius: 2px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            border: 4px solid var(--accent-gold);
+            margin-top: 20px;
+            margin-bottom: 40px;
+        }
+
+        .global-title {
+            font-family: var(--font-serif);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            padding-bottom: 10px;
+        }
+
+        .global-score {
+            font-family: var(--font-serif);
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            color: var(--border-brown);
+            font-size: 0.8rem;
+            border-top: 1px solid var(--line-color);
+            padding-top: 20px;
+            width: 100%;
+            max-width: 1000px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Boletín Oficial de Calificaciones</h1>
+        <p>Evaluación Semestral - Grado Superior</p>
+    </header>
+
+    <div class="modules-grid" id="mainGrid"></div>
+
+    <div class="global-average-container">
+        <div class="global-title">NOTA MEDIA DE EXÁMENES</div>
+        <div class="global-score" id="globalScore">0.00</div>
+    </div>
+
+
+    <script>
+        // CONFIGURACIÓN DE LAS 5 ASIGNATURAS (9/12/2026)
+        const MODULES = [
+            { id: 'contabilidad', name: 'CONTABILIDAD Y FISCALIDAD', defaultQ: 20 },
+            { id: 'rrhh', name: 'GESTIÓN DE RECURSOS HUMANOS', defaultQ: 20 },
+            { id: 'financiera', name: 'GESTIÓN FINANCIERA', defaultQ: 20 },
+            { id: 'ingles', name: 'INGLÉS PROFESIONAL', defaultQ: 20 },
+            { id: 'sostenibilidad', name: 'SOSTENIBILIDAD APLICADA AL SISTEMA PRODUCTIVO', defaultQ: 10 }
+        ];
+
+        const MAX_Q = 30;
+        const STORAGE_KEY = 'fp_grades_exam_only_v3_5_asignaturas';
+
+        let appData = {};
+
+        // «MI EXAMEN» del 12/12/2026, copiado de las hojas de respuestas.
+        // "" = pregunta en blanco. Se aplica una sola vez por navegador
+        // (marca miExamenAplicado): si luego cambias una casilla a mano,
+        // al recargar no se vuelve a sobrescribir.
+        const MI_EXAMEN_VERSION = '2026-12-12';
+        const MI_EXAMEN = {};
+
+        function aplicarMiExamen(modId) {
+            const preset = MI_EXAMEN[modId];
+            const data = appData[modId];
+            if (!preset || data.miExamenAplicado === MI_EXAMEN_VERSION) return;
+            preset.my.split(' ').forEach((letra, idx) => {
+                if (data.answers[idx]) data.answers[idx].my = (letra === '-') ? '' : letra;
+            });
+            data.numQ = preset.numQ;
+            data.miExamenAplicado = MI_EXAMEN_VERSION;
+        }
+
+        function init() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (stored) {
+                try { appData = JSON.parse(stored); } catch(e) { appData = {}; }
+            }
+
+            const grid = document.getElementById('mainGrid');
+
+            MODULES.forEach(mod => {
+                if (!appData[mod.id]) {
+                    appData[mod.id] = {
+                        numQ: mod.defaultQ,
+                        answers: Array.from({ length: MAX_Q }, () => ({ my: '', sol: '' })),
+                        ec_tests: '', ec_work: '', ec_forum: '',
+                        finalGrade: 0
+                    };
+                }
+
+                aplicarMiExamen(mod.id);
+
+                // «Mi examen» y «Solución» empiezan vacíos: se rellenan a mano
+                // y se guardan en este navegador (no se sobrescriben al recargar).
+                // Las soluciones antiguas de las 4 asignaturas están en la copia
+                // archivo-local/2026-12-09/boletin-antes-5-asignaturas/.
+
+                grid.insertAdjacentHTML('beforeend', createModuleHTML(mod));
+                restoreData(mod.id);
+                attachListeners(mod.id);
+                calculateModule(mod.id);
+            });
+
+            calculateGlobalAverage();
+        }
+
+        function createModuleHTML(mod) {
+            const currentQ = appData[mod.id].numQ;
+            const sel10 = currentQ === 10 ? 'selected' : '';
+            const sel20 = currentQ === 20 ? 'selected' : '';
+            const sel30 = currentQ === 30 ? 'selected' : '';
+
+            return `
+            <div class="module" id="mod-${mod.id}">
+                <div class="module-header">
+                    <h2>${mod.name}</h2>
+                    <div class="config-area">
+                        <select id="sel-${mod.id}">
+                            <option value="10" ${sel10}>10 Preg.</option>
+                            <option value="20" ${sel20}>20 Preg.</option>
+                            <option value="30" ${sel30}>30 Preg.</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="module-content">
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th width="15%">#</th>
+                                    <th width="42%">MI EXAMEN</th>
+                                    <th width="42%">SOLUCIÓN</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-${mod.id}">${generateRows(mod.id)}</tbody>
+                        </table>
+                    </div>
+
+                    <button class="btn-calc" onclick="calculateModule('${mod.id}'); calculateGlobalAverage();">CALCULAR NOTA</button>
+
+                    <div class="results-area">
+
+                        <div class="alert-fail" id="alert-${mod.id}">
+                            EXAMEN SUSPENSO (&lt;5).
+                        </div>
+
+                        <div class="final-stamp">
+                            <div class="stamp-inner">
+                                <span class="stamp-label">NOTA EXAMEN</span>
+                                <span class="stamp-number" id="final-int-${mod.id}">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function generateRows(modId) {
+            let html = '';
+            for (let i = 0; i < MAX_Q; i++) {
+                html += `
+                <tr id="row-${modId}-${i}">
+                    <td>${i + 1}</td>
+                    <td><input type="text" maxlength="4" class="inp-my" data-idx="${i}" id="my-${modId}-${i}" placeholder="-"></td>
+                    <td><input type="text" maxlength="4" class="inp-sol" data-idx="${i}" id="sol-${modId}-${i}" placeholder="-"></td>
+                </tr>`;
+            }
+            return html;
+        }
+        function restoreData(modId) {
+            const data = appData[modId];
+            document.getElementById(`sel-${modId}`).value = data.numQ;
+
+            data.answers.forEach((ans, idx) => {
+                if (idx < MAX_Q) {
+                    document.getElementById(`my-${modId}-${idx}`).value = ans.my;
+                    document.getElementById(`sol-${modId}-${idx}`).value = ans.sol;
+                }
+            });
+            updateRowsVisibility(modId);
+        }
+
+        function updateRowsVisibility(modId) {
+            const count = appData[modId].numQ;
+            for (let i = 0; i < MAX_Q; i++) {
+                const row = document.getElementById(`row-${modId}-${i}`);
+                row.style.display = (i < count) ? 'table-row' : 'none';
+            }
+        }
+        function attachListeners(modId) {
+            document.getElementById(`sel-${modId}`).addEventListener('change', (e) => {
+                appData[modId].numQ = parseInt(e.target.value);
+                save();
+                updateRowsVisibility(modId);
+                calculateModule(modId);
+                calculateGlobalAverage();
+            });
+
+            document.getElementById(`tbody-${modId}`).addEventListener('input', (e) => {
+                if (e.target.tagName === 'INPUT') {
+                    const idx = e.target.dataset.idx;
+                    let val = (e.target.value || '').toUpperCase().replace(/[^ABCD\-]/g, '');
+                    if (val.includes('-')) val = '-';
+                    e.target.value = val;
+
+                    if (e.target.classList.contains('inp-my')) {
+                        appData[modId].answers[idx].my = val;
+                    } else {
+                        appData[modId].answers[idx].sol = val;
+                    }
+                    save();
+                    calculateModule(modId);
+                    calculateGlobalAverage();
+                }
+            });
+        }
+
+        function normalizeLetters(str) {
+            const raw = (str || '').toUpperCase().replace(/[^ABCD\-]/g, '');
+            if (!raw || raw === '-') return '';
+            const letters = [...new Set(raw.replace(/-/g, '').split('').filter(ch => 'ABCD'.includes(ch)))].sort();
+            return letters.join('');
+        }
+
+        function getRowStatus(myRaw, solRaw) {
+            const my = normalizeLetters(myRaw);
+            const sol = normalizeLetters(solRaw);
+            if (!sol) return 'neutral';
+            if (!my) return 'blank';
+            if (my === sol) return 'correct';
+            const allInSolution = my.split('').every(ch => sol.includes(ch));
+            return allInSolution ? 'blank' : 'wrong';
+        }
+        function calculateModule(modId) {
+            const data = appData[modId];
+            const numQ = parseInt(document.getElementById(`sel-${modId}`).value, 10);
+            data.numQ = numQ;
+
+            let ok = 0, fail = 0;
+
+            for (let i = 0; i < numQ; i++) {
+                const myInput = document.getElementById(`my-${modId}-${i}`);
+                const solInput = document.getElementById(`sol-${modId}-${i}`);
+                const row = document.getElementById(`row-${modId}-${i}`);
+
+                const my = myInput ? myInput.value : '';
+                const sol = solInput ? solInput.value : '';
+
+                if (data.answers[i]) {
+                    data.answers[i].my = my;
+                    data.answers[i].sol = sol;
+                }
+
+                row.classList.remove('line-correct', 'line-wrong', 'line-blank');
+
+                const status = getRowStatus(my, sol);
+                if (status === 'correct') {
+                    ok++;
+                    row.classList.add('line-correct');
+                } else if (status === 'wrong') {
+                    fail++;
+                    row.classList.add('line-wrong');
+                } else if (status === 'blank') {
+                    row.classList.add('line-blank');
+                }
+            }
+
+            let T = numQ === 30 ? 3 : (numQ === 20 ? 4 : 6);
+            let rawScore = Math.max(0, ok - (fail / T));
+            let examGrade10 = (rawScore / numQ) * 10;
+
+            const alertBox = document.getElementById(`alert-${modId}`);
+            if (examGrade10 < 5) {
+                alertBox.style.display = 'block';
+            } else {
+                alertBox.style.display = 'none';
+            }
+
+            appData[modId].finalGrade = examGrade10;
+            document.getElementById(`final-int-${modId}`).innerText = examGrade10.toFixed(2);
+            save();
+        }
+        function calculateGlobalAverage() {
+            let sum = 0, count = 0;
+            MODULES.forEach(mod => {
+                let val = appData[mod.id].finalGrade || 0;
+                sum += val;
+                count++;
+            });
+            document.getElementById('globalScore').innerText = (sum / count).toFixed(2);
+        }
+
+        function save() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        }
+
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
