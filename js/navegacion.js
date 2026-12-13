@@ -24,6 +24,8 @@
 
   var css = document.createElement("style");
   css.textContent =
+    // Sin barra de scroll visible en ninguna página (se sigue desplazando igual)
+    "html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}" +
     "#nav-abajo,#nav-hoja{display:none}" +
     "#subir{position:fixed;right:16px;bottom:20px;z-index:99997;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;cursor:pointer;" +
     "color:#e9f3ff;background:rgba(6,12,24,.88);border:1px solid rgba(56,217,255,.45);box-shadow:0 10px 24px -10px rgba(0,0,0,.9),0 0 16px -4px rgba(56,217,255,.5);" +
@@ -151,6 +153,12 @@
       if (tel && tel.parentNode === sitio) sitio.insertBefore(f, tel); else sitio.insertBefore(f, sitio.firstChild);
     }
   }
+  // Fondo vivo (cifras, monedas, velas, gráficas y libros): el mismo en la portada y en todas las páginas
+  (function () {
+    var s = document.createElement("script");
+    s.src = BASE + "js/fondo.js";
+    document.head.appendChild(s);
+  })();
   // App instalable y sin conexión (sw.js en la raíz de la web)
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && BASE) {
     window.addEventListener("load", function () { navigator.serviceWorker.register(BASE + "sw.js", { scope: BASE }).catch(function () {}); });

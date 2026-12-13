@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Repaso de fallos · Evaluaciones y temas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root{
       --bg:#160d1d;--panel:rgba(37,18,47,.94);--card:rgba(20,10,29,.72);--text:#f7eef9;--muted:#cbbbd1;
@@ -71,6 +72,52 @@
     details.curadas .lista{margin-top:10px}
     .chip.racha{background:rgba(98,231,242,.16);color:#c9f7fc;font-weight:700}
     .fiesta{text-align:center;padding:26px 10px;color:var(--green);font-weight:800;font-size:1.05rem}
+    /* ---------- Estilo común de la web (14/12/2026): mismo aspecto que la portada y sin barra de scroll ---------- */
+    html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+    :root{--bg:#060b16;--text:#e9f3ff;--muted:#93a7c2;--cyan:#38d9ff;--violet:#c06bff;--amber:#ffb547;--green:#2fffb2;--red:#ff5d7a;--linea:rgba(118,209,255,.16)}
+    body{font-family:'Outfit',system-ui,'Segoe UI',sans-serif;background:radial-gradient(1200px 600px at 10% -10%,rgba(56,217,255,.14),transparent 60%),radial-gradient(900px 500px at 100% 0%,rgba(192,107,255,.12),transparent 60%),var(--bg);background-attachment:fixed}
+    main{max-width:1060px;padding-top:26px}
+    a.boton{border-radius:12px;border-color:rgba(56,217,255,.4);background:rgba(8,16,30,.9);font-weight:700;letter-spacing:.12em;font-size:.8rem}
+    h1{margin:16px 0 6px;font-size:1.65rem;font-weight:800;letter-spacing:.16em;text-shadow:none;color:transparent;background:linear-gradient(90deg,#38d9ff,#c06bff,#2fffb2);-webkit-background-clip:text;background-clip:text;width:max-content;max-width:100%}
+    .sub{font-size:.95rem;max-width:760px}
+    .panel{border:1px solid rgba(56,217,255,.18);border-radius:20px;padding:22px;background:linear-gradient(160deg,rgba(14,26,48,.9),rgba(6,12,24,.94));box-shadow:0 24px 60px -24px rgba(0,0,0,.9),0 0 0 1px rgba(56,217,255,.06) inset}
+    #fuentes{flex-direction:row;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+    #fuentes span{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--linea);font-size:.78rem}
+    #fuentes .ok{color:#8dffd6;border-color:rgba(47,255,178,.3)}#fuentes .no{color:#ffd08a;border-color:rgba(255,181,71,.3)}
+    .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+    .tab{--c:var(--cyan);position:relative;padding:13px 16px 12px;border-radius:14px;border:1px solid var(--linea);border-left:4px solid var(--c);background:rgba(255,255,255,.03);font-weight:700;letter-spacing:.04em;transition:background .2s,box-shadow .2s}
+    .tab[data-k=contabilidad]{--c:#ffb547}.tab[data-k=financiera]{--c:#2fffb2}.tab[data-k=rrhh]{--c:#c06bff}.tab[data-k=ingles]{--c:#38d9ff}.tab[data-k=sostenibilidad]{--c:#a3ff5c}
+    .tab:hover{background:rgba(255,255,255,.06)}
+    .tab small{margin-top:3px;font-size:.8rem}
+    .tab[aria-selected="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 13%,rgba(10,18,34,.92));box-shadow:0 0 0 1px var(--c) inset,0 10px 30px -14px var(--c)}
+    .filtro{margin:0 0 16px}
+    .filtro button{border-color:rgba(118,209,255,.25);background:transparent;color:var(--muted);font-weight:600;padding:7px 15px}
+    .filtro button[aria-pressed="true"]{color:#03202a;background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 14px -2px rgba(56,217,255,.55)}
+    .resumen{background:none;padding:0;gap:14px;align-items:stretch}
+    .cifras{flex:1 1 520px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .cifra{--a:var(--cyan);position:relative;overflow:hidden;padding:13px 15px 12px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--linea)}
+    .cifra::before{content:"";position:absolute;left:0;top:0;right:0;height:2px;background:linear-gradient(90deg,var(--a),transparent 85%)}
+    .cifra:nth-child(1){--a:#ffb547}.cifra:nth-child(2){--a:#2fffb2}.cifra:nth-child(3){--a:#38d9ff}.cifra:nth-child(4){--a:#ff5d7a}
+    .cifra strong{font-size:1.75rem;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
+    .cifra span{display:block;margin-top:3px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+    .botones-examen{flex:1 1 100%;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--linea)}
+    .etq-examen{color:#e9f3ff;margin-right:4px}
+    button.examen{border-radius:12px;padding:11px 18px;font-size:.88rem;font-weight:700;letter-spacing:.06em;color:#03202a;background:linear-gradient(135deg,#38d9ff,#2fffb2);box-shadow:0 8px 20px -10px rgba(56,217,255,.7)}
+    button.examen:hover:not(:disabled){filter:brightness(1.1)}
+    button.examen.todas{color:#fff;background:linear-gradient(135deg,#8b5cff,#c06bff);box-shadow:0 8px 20px -10px rgba(192,107,255,.8)}
+    .progreso{margin:14px 0;border-radius:14px;background:rgba(47,255,178,.05);border-color:rgba(47,255,178,.25)}
+    .barra-prog i{background:linear-gradient(90deg,#38d9ff,#2fffb2)}
+    #nota{font-size:.85rem;margin:0 0 14px}
+    details.preg{background:rgba(255,255,255,.03);border:1px solid var(--linea);border-left:3px solid rgba(56,217,255,.55);border-radius:14px}
+    details.preg[open]{border-color:rgba(56,217,255,.45);background:rgba(56,217,255,.04)}
+    details.preg summary:hover .q{color:#fff}
+    .chip{background:rgba(255,255,255,.06);color:#cfe6ff}
+    .chip.mal{background:rgba(255,93,122,.14);color:#ffb3c1}
+    .chip.bien{background:rgba(47,255,178,.12);color:#a8ffe0}
+    .chip.racha{background:rgba(56,217,255,.16);color:#c9f4ff}
+    .resp{color:var(--green)}
+    details.curadas{border-color:rgba(47,255,178,.4);background:rgba(47,255,178,.04)}
+    @media (max-width:700px){main{padding:14px 12px 40px}.panel{padding:14px}.cifras{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs{grid-template-columns:1fr}.botones-examen{padding:10px}}
     @media (max-width:560px){h1{font-size:1.35rem}.resumen{flex-direction:column;align-items:stretch}.botones-examen{flex-direction:column}button.examen{width:100%}}
   </style>
 </head>

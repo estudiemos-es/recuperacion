@@ -6,7 +6,7 @@
  * Los tests se guardan al abrirlos o todos de una vez con «Guardar los tests sin conexión» (Utilidades).
  */
 const CACHE = "clase-web";
-const NUCLEO = ["./", "index.html", "js/config.js", "js/clase.js", "js/navegacion.js", "manifest.webmanifest",
+const NUCLEO = ["./", "index.html", "js/config.js", "js/clase.js", "js/navegacion.js", "js/fondo.js", "manifest.webmanifest",
   "icons/icono-192.png", "icons/icono-512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
