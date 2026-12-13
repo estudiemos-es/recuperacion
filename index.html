@@ -57,6 +57,8 @@ main{max-width:1400px;margin:0 auto;padding:20px clamp(12px,3vw,28px) 60px}
 .panel-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}
 .panel-cab h2{margin:0;font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 .panel-cab span{color:var(--sub);font-size:13px}
+.mi-hoja{display:inline-block;padding:7px 14px;border-radius:999px;background:#1f8a5b;color:#fff;text-decoration:none;font-weight:600;font-size:13px}
+.mi-hoja:hover{filter:brightness(1.1)}
 .fila{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
 .fila>.panel{margin:0}
 @media (max-width:900px){.fila{grid-template-columns:1fr}}
@@ -208,15 +210,17 @@ function cargarNotas(){
   if (!URL_HOJA) { $("notas-estado").textContent = ""; $("notas").innerHTML = '<p class="vacio">El registro de notas se activará en breve. Mientras tanto, puedes hacer los tests con normalidad.</p>'; return; }
   const cb = "misNotas" + Date.now();
   let hecho = false;
-  window[cb] = r => { hecho = true; pintarNotas((r && r.filas) || []); delete window[cb]; };
+  window[cb] = r => { hecho = true; pintarNotas((r && r.filas) || [], (r && r.hoja) || ""); delete window[cb]; };
   const s = document.createElement("script");
   s.src = URL_HOJA + "?accion=misnotas&telefono=" + encodeURIComponent(telefono()) + "&callback=" + cb;
   s.onerror = () => { $("notas-estado").textContent = "No se pudieron cargar las notas"; };
   document.head.appendChild(s);
   setTimeout(() => { if (!hecho) $("notas-estado").textContent = "Sin respuesta del registro"; }, 15000);
 }
-function pintarNotas(filas){
-  $("notas-estado").textContent = filas.length ? "Actualizado" : "";
+function pintarNotas(filas, urlHoja){
+  $("notas-estado").innerHTML = urlHoja && /^https:\/\/docs\.google\.com\//.test(urlHoja)
+    ? `<a class="mi-hoja" href="${esc(urlHoja)}" target="_blank" rel="noopener">📊 Abrir mi hoja de registro</a>`
+    : (filas.length ? "Actualizado" : "");
   if (!filas.length) { $("notas").innerHTML = '<p class="vacio">Todavía no hay intentos guardados con tu número. Haz un test y aparecerá aquí.</p>'; return; }
   const notas = filas.map(f => Number(String(f[5]).replace(",", "."))).filter(x => !isNaN(x));
   const media = notas.reduce((s,x) => s+x, 0) / (notas.length || 1);
