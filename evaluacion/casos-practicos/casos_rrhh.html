@@ -149,6 +149,8 @@ table{font-size:.72rem}th,td{padding:3px 4px}
 .lect .fase ol{margin:4px 0 10px 20px}.lect .fase.idea li,.lect .fase.clave li{margin:4px 0}
 .lect th{background:rgba(255,255,255,.12);color:#fff}
 .lect td.n{text-align:right;font-variant-numeric:tabular-nums}
+/* Móvil: que una tabla ancha no ensanche la página */
+@media(max-width:760px){.layout,.card{grid-template-columns:minmax(0,1fr)}.stage,.qbox,.sbox,.side,.lect{min-width:0}}
 </style>
 </head>
 <body>
