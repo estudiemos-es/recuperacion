@@ -36,7 +36,7 @@
     "background:rgba(8,16,30,.9);border:1px solid rgba(56,217,255,.4);box-shadow:none;transform:none;margin:0;width:auto;min-width:0;min-height:0;height:auto}" +
     "html button.nav-fondo svg{width:14px;height:14px}html button.nav-fondo[aria-pressed=false]{color:#7d8ba3;border-color:rgba(147,167,194,.3)}" +
     "html button.nav-fondo:hover{border-color:#38d9ff}" +
-    "html button.crono{font-variant-numeric:tabular-nums;letter-spacing:.04em;font-size:12.5px;color:#ffd27a;border-color:rgba(255,181,71,.5)}" +
+    "html button.crono{cursor:default;font-variant-numeric:tabular-nums;letter-spacing:.04em;font-size:12.5px;color:#ffd27a;border-color:rgba(255,181,71,.5)}" +
     "html button.crono.parado{color:#7d8ba3;border-color:rgba(147,167,194,.3);border-style:dashed}" +
     "html button.crono.hecho{color:#2fffb2;border-color:rgba(47,255,178,.55)}" +
     "#crono-final{font-size:1.05rem;margin:4px 0 14px;color:#e9f3ff}#crono-final strong{color:#ffd27a}" +
@@ -188,15 +188,10 @@
       b.classList.toggle("parado", pausado && !fin);
       b.classList.toggle("hecho", fin);
       b.setAttribute("aria-pressed", String(!pausado && !fin));
-      b.title = fin ? "Tiempo que has tardado en este examen" :
-        pausado ? "Cronómetro en pausa · pulsa para seguir" : "Cronómetro del examen · pulsa para pausar";
+      b.title = fin ? "Tiempo que has tardado en este examen" : "Cronómetro del examen · se para solo al terminar el examen";
     }
-    b.addEventListener("click", function () {
-      if (fin) return;
-      if (pausado) { desde = Date.now(); pausado = false; }
-      else { acum += Date.now() - desde; pausado = true; }
-      pintar();
-    });
+    // Sin pausa: cuenta el tiempo real del examen y solo se para al terminarlo (pantalla de resultados)
+    b.setAttribute("aria-disabled", "true");
 
     function historial() { try { return JSON.parse(localStorage.getItem("clase_tiempos") || "{}") || {}; } catch (e) { return {}; } }
     function terminar() {
@@ -233,7 +228,12 @@
       return r;
     };
     // Lo usa clase.js para mandar el tiempo junto con el intento
-    window.claseCrono = { texto: function () { return fmt(ms()); }, segundos: function () { return Math.floor(ms() / 1000); } };
+    // Si el envío llega antes que la comprobación de cada medio segundo, cierra el tiempo en ese momento
+    function cerrarSiAcabado() { if (!fin && !marcador.classList.contains("hidden")) { terminar(); pintar(); } }
+    window.claseCrono = {
+      texto: function () { cerrarSiAcabado(); return fmt(ms()); },
+      segundos: function () { cerrarSiAcabado(); return Math.floor(ms() / 1000); }
+    };
 
     setInterval(function () {
       var visto = !marcador.classList.contains("hidden");
