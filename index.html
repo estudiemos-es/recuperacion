@@ -42,7 +42,8 @@ header{position:sticky;top:0;z-index:20;padding:12px clamp(12px,3vw,28px);backgr
 .marca{font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:15px}
 .marca small{display:block;font-weight:400;letter-spacing:.06em;text-transform:none;color:var(--sub);font-size:12px}
 .cuenta{display:flex;align-items:center;gap:8px}
-.tel{padding:8px 14px;border-radius:999px;font-weight:600;letter-spacing:.06em;font-size:13px;background:rgba(56,217,255,.1);border:1px solid rgba(56,217,255,.5)}
+.tel{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;font-weight:600;letter-spacing:.06em;font-size:13px;background:rgba(56,217,255,.1);border:1px solid rgba(56,217,255,.5)}
+.tel svg{color:#38d9ff;flex:none}
 .salir{padding:8px 12px;border-radius:999px;border:1px solid rgba(255,122,144,.5);background:transparent;color:#ffb3c0;cursor:pointer;font:500 12px/1 'Outfit',sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .pestanas{display:flex;flex-wrap:wrap;gap:10px;max-width:1400px;margin:12px auto 0}
 .pestana{--c:var(--cian);--t:#03202a;flex:1 1 170px;min-height:44px;padding:10px 14px;border-radius:12px;cursor:pointer;color:#fff;
@@ -151,7 +152,7 @@ function mostrar(){
   const t = telefono();
   $("acceso").classList.toggle("oculto", !!t);
   $("app").classList.toggle("oculto", !t);
-  if (t) { $("mi-tel").textContent = "📱 " + t; abrir(location.hash.slice(1) || "inicio"); cargarNotas(); }
+  if (t) { $("mi-tel").innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/></svg><span></span>'; $("mi-tel").lastChild.textContent = t; abrir(location.hash.slice(1) || "inicio"); cargarNotas(); }
   else setTimeout(() => $("acceso-tel").focus(), 50);
 }
 $("form-acceso").addEventListener("submit", async ev => {
