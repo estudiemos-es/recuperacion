@@ -408,7 +408,7 @@
         }
       },
       ingles: {
-        notas: { cuestionarios: 10, trabajo: 0, foro: 10 },
+        notas: { cuestionarios: 10, trabajo: 10, foro: 10 },
         sistema: "Sistema aplicado: examen 70%, cuestionarios 10%, trabajo 10% y foro 10%.",
         pesos: {
           examen: 0.70,
@@ -543,8 +543,10 @@
     }
 
     function limpiarNotas() {
-      Object.values(inputs).forEach(input => {
-        input.value = "";
+      // Cuestionarios, trabajo y foro vuelven siempre a 10 (se pueden cambiar a mano); solo se vacía el examen.
+      const notasFijas = esquemas[asignatura.value].notas || {};
+      Object.keys(inputs).forEach(nombre => {
+        inputs[nombre].value = notasFijas[nombre] !== undefined ? notasFijas[nombre] : "";
       });
 
       calcularNota();
