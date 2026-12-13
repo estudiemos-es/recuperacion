@@ -58,8 +58,23 @@ main{max-width:1400px;margin:0 auto;padding:20px clamp(12px,3vw,28px) 60px}
 .panel-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}
 .panel-cab h2{margin:0;font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 .panel-cab span{color:var(--sub);font-size:13px}
-.mi-hoja{display:inline-block;padding:7px 14px;border-radius:999px;background:#1f8a5b;color:#fff;text-decoration:none;font-weight:600;font-size:13px}
-.mi-hoja:hover{filter:brightness(1.1)}
+#panel-registro{margin-top:18px}
+.reg-filtros{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 14px}
+.reg-grupo{display:inline-flex;gap:6px;flex-wrap:wrap}
+.reg-grupo button{font:600 12px/1 'Outfit',system-ui,sans-serif;letter-spacing:.06em;padding:8px 14px;border-radius:999px;cursor:pointer;color:#cfe9f5;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14)}
+.reg-grupo button.activo{background:#38d9ff;color:#04121c;border-color:#38d9ff}
+.reg-leyenda{color:var(--sub);font-size:12px;display:flex;align-items:center;gap:6px}
+.reg-leyenda i{font-style:normal;font-weight:700;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px}
+.reg-scroll{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px}
+.reg-bloque{flex:none;border-collapse:collapse;font:600 12px/1 'Outfit',system-ui,sans-serif;background:#0d1626;border-radius:10px;overflow:hidden}
+.reg-bloque th,.reg-bloque td{border:1px solid rgba(255,255,255,.08);text-align:center;padding:0;height:22px;min-width:46px}
+.reg-bloque thead tr:first-child th{background:#0b1a33;color:#fff;letter-spacing:.12em;font-size:13px;height:34px;border-bottom:2px solid #38d9ff}
+.reg-bloque thead tr:nth-child(2) th{background:#132743;color:#cfe9f5;font-size:11px;height:26px}
+.reg-bloque td.num{background:#e9f3ff;color:#0b1a33;min-width:40px}
+.reg-bloque tfoot td{height:24px;color:#cfe9f5;background:#132743;font-size:11px}
+.reg-bloque tfoot tr.nota td{font-size:12px}
+.c-B{background:#1f8a5b;color:#fff}.c-M{background:#c0392b;color:#fff}.c-S{background:#d49b16;color:#1a1200}
+.reg-vacio{color:var(--sub);font-size:14px;padding:6px 0}
 .fila{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
 .fila>.panel{margin:0}
 @media (max-width:900px){.fila{grid-template-columns:1fr}}
@@ -131,6 +146,22 @@ footer{max-width:1400px;margin:0 auto;padding:0 clamp(12px,3vw,28px) 30px;color:
         <div class="panel-cab"><h2>Mis notas</h2><span id="notas-estado">Cargando…</span></div>
         <div id="notas"></div>
       </div>
+      <div class="panel" id="panel-registro">
+        <div class="panel-cab"><h2>Mi registro</h2><span id="reg-estado"></span></div>
+        <div class="reg-filtros">
+          <div class="reg-grupo" id="reg-asig">
+            <button type="button" data-k="contabilidad" class="activo">Contabilidad y fiscalidad</button>
+            <button type="button" data-k="financiera">Gestión financiera</button>
+            <button type="button" data-k="rrhh">Gestión de RRHH</button>
+          </div>
+          <div class="reg-grupo" id="reg-tipo">
+            <button type="button" data-t="eva" class="activo">Evaluaciones</button>
+            <button type="button" data-t="tema">Temas</button>
+          </div>
+          <div class="reg-leyenda"><i class="c-B">B</i> bien <i class="c-M">M</i> mal <i class="c-S">S</i> sin contestar</div>
+        </div>
+        <div id="registro" class="reg-scroll"></div>
+      </div>
     </section>
     <section id="tab-asig" class="oculto"></section>
   </main>
@@ -152,7 +183,7 @@ function mostrar(){
   const t = telefono();
   $("acceso").classList.toggle("oculto", !!t);
   $("app").classList.toggle("oculto", !t);
-  if (t) { $("mi-tel").innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/></svg><span></span>'; $("mi-tel").lastChild.textContent = t; abrir(location.hash.slice(1) || "inicio"); cargarNotas(); }
+  if (t) { $("mi-tel").innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/></svg><span></span>'; $("mi-tel").lastChild.textContent = t; abrir(location.hash.slice(1) || "inicio"); cargarNotas(); cargarRegistro(); }
   else setTimeout(() => $("acceso-tel").focus(), 50);
 }
 $("form-acceso").addEventListener("submit", async ev => {
@@ -218,10 +249,71 @@ function cargarNotas(){
   document.head.appendChild(s);
   setTimeout(() => { if (!hecho) $("notas-estado").textContent = "Sin respuesta del registro"; }, 15000);
 }
+/* ---------- Mi registro: la cuadrícula B / M / S del Sheet personal ---------- */
+let REGISTRO = null;
+const REG = { k: "contabilidad", t: "eva" };
+const PESTANA = { contabilidad: "CONTABILIDAD", financiera: "GESTIÓN FINANCIERA", rrhh: "GESTIÓN DE RRHH" };
+function cargarRegistro(){
+  if (!URL_HOJA) return;
+  $("reg-estado").textContent = "Cargando…";
+  const cb = "miRegistro" + Date.now();
+  window[cb] = r => { REGISTRO = (r && r.pestanas) || {}; $("reg-estado").textContent = ""; pintarRegistro(); delete window[cb]; };
+  const s = document.createElement("script");
+  s.src = URL_HOJA + "?accion=registro&telefono=" + encodeURIComponent(telefono()) + "&callback=" + cb;
+  s.onerror = () => { $("reg-estado").textContent = "No se pudo cargar el registro"; };
+  document.head.appendChild(s);
+  setTimeout(() => { if (!REGISTRO) { $("reg-estado").textContent = "Sin respuesta del registro"; REGISTRO = {}; pintarRegistro(); } }, 20000);
+}
+function pintarRegistro(){
+  const caja = $("registro");
+  if (!REGISTRO) { caja.innerHTML = '<p class="reg-vacio">Cargando tu registro…</p>'; return; }
+  const esEva = REG.t === "eva";
+  const nombre = (esEva ? "EVA. " : "") + PESTANA[REG.k];
+  const datos = new Map((REGISTRO[nombre] || []).map(b => [b.n, b.intentos]));
+  const total = esEva ? (DATOS[REG.k].evas.length || 8) : (DATOS[REG.k].temas.length || 15);
+  const maxInt = esEva ? 4 : 5;
+  let html = "";
+  for (let n = 1; n <= total; n++) {
+    const ints = datos.get(n) || [];
+    const titulo = (esEva ? "EVALUACIÓN " : "TEMA ") + String(n).padStart(2, "0");
+    let h = `<table class="reg-bloque"><thead><tr><th colspan="${maxInt + 1}">${titulo}</th></tr><tr><th>N.º</th>`;
+    for (let k = 1; k <= maxInt; k++) h += `<th>INT. ${String(k).padStart(2, "0")}</th>`;
+    h += "</tr></thead><tbody>";
+    for (let q = 0; q < 30; q++) {
+      h += `<tr><td class="num">${String(q + 1).padStart(2, "0")}</td>`;
+      for (let k = 0; k < maxInt; k++) {
+        const x = ((ints[k] || {}).r || "")[q] || "-";
+        h += x === "-" ? "<td></td>" : `<td class="c-${x}">${x}</td>`;
+      }
+      h += "</tr>";
+    }
+    h += '</tbody><tfoot><tr class="nota"><td>Nota</td>';
+    for (let k = 0; k < maxInt; k++) {
+      const r = (ints[k] || {}).r || "";
+      if (!r.replace(/-/g, "")) { h += "<td></td>"; continue; }
+      const b = (r.match(/B/g) || []).length, m = (r.match(/M/g) || []).length;
+      const nota = Math.max(0, (b - m / 3) / 30 * 10);
+      h += `<td style="background:${color(nota)};color:#fff">${nota.toFixed(2).replace(".", ",")}</td>`;
+    }
+    h += "</tr><tr><td>Fecha</td>";
+    for (let k = 0; k < maxInt; k++) h += `<td>${esc((ints[k] || {}).f || "")}</td>`;
+    h += "</tr></tfoot></table>";
+    html += h;
+  }
+  caja.innerHTML = html;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("#reg-asig button, #reg-tipo button");
+  if (!b) return;
+  const grupo = b.parentElement;
+  grupo.querySelectorAll("button").forEach(x => x.classList.toggle("activo", x === b));
+  if (b.dataset.k) REG.k = b.dataset.k;
+  if (b.dataset.t) REG.t = b.dataset.t;
+  pintarRegistro();
+});
+
 function pintarNotas(filas, urlHoja){
-  $("notas-estado").innerHTML = urlHoja && /^https:\/\/docs\.google\.com\//.test(urlHoja)
-    ? `<a class="mi-hoja" href="${esc(urlHoja)}" target="_blank" rel="noopener">📊 Abrir mi hoja de registro</a>`
-    : (filas.length ? "Actualizado" : "");
+  $("notas-estado").textContent = filas.length ? "Actualizado" : "";
   if (!filas.length) { $("notas").innerHTML = '<p class="vacio">Todavía no hay intentos guardados con tu número. Haz un test y aparecerá aquí.</p>'; return; }
   const notas = filas.map(f => Number(String(f[5]).replace(",", "."))).filter(x => !isNaN(x));
   const media = notas.reduce((s,x) => s+x, 0) / (notas.length || 1);
