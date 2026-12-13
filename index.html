@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Recuperación · Administración y Finanzas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<style>
+:root{--bg:#060b16;--panel:rgba(10,18,34,.82);--linea:rgba(118,209,255,.16);--txt:#e9f3ff;--sub:#93a7c2;
+  --con:#ffb547;--fin:#2fffb2;--rrhh:#c06bff;--cian:#38d9ff;--radio:16px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;color:var(--txt);font:400 15px/1.5 'Outfit',system-ui,'Segoe UI',sans-serif;
+  background:radial-gradient(1200px 600px at 10% -10%,rgba(56,217,255,.14),transparent 60%),radial-gradient(900px 500px at 100% 0%,rgba(192,107,255,.12),transparent 60%),var(--bg)}
+a{color:inherit}
+.oculto{display:none!important}
+/* ---------- Acceso ---------- */
+#acceso{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(800px 500px at 50% 30%,rgba(56,217,255,.16),transparent 70%),var(--bg)}
+.tarjeta-acceso{width:min(420px,100%);padding:34px 30px 28px;border-radius:22px;text-align:center;background:var(--panel);
+  border:1px solid rgba(56,217,255,.35);box-shadow:0 30px 80px -30px rgba(0,0,0,.9),0 0 40px rgba(56,217,255,.12);backdrop-filter:blur(10px)}
+.tarjeta-acceso .icono{font-size:42px;line-height:1;margin-bottom:10px}
+.tarjeta-acceso h1{margin:0 0 4px;font-size:22px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.tarjeta-acceso p{margin:0 0 22px;color:var(--sub);font-size:14px}
+.tarjeta-acceso label{display:block;text-align:left;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);margin:0 0 6px}
+.tarjeta-acceso input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(56,217,255,.4);background:rgba(4,10,20,.8);
+  color:#fff;font:600 20px/1 'Outfit',sans-serif;letter-spacing:.12em;text-align:center;outline:none}
+.tarjeta-acceso input:focus{border-color:var(--cian);box-shadow:0 0 0 3px rgba(56,217,255,.2)}
+.tarjeta-acceso button{width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;cursor:pointer;color:#03202a;
+  font:700 14px/1 'Outfit',sans-serif;letter-spacing:.16em;text-transform:uppercase;background:linear-gradient(135deg,#38d9ff,#2fffb2);
+  box-shadow:0 10px 24px -10px rgba(56,217,255,.7)}
+.tarjeta-acceso button[disabled]{opacity:.6;cursor:progress}
+#acceso-error{min-height:20px;margin-top:12px;color:#ff7a90;font-size:13px}
+/* ---------- Cabecera ---------- */
+header{position:sticky;top:0;z-index:20;padding:12px clamp(12px,3vw,28px);background:rgba(6,11,22,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+.barra{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1400px;margin:0 auto}
+.marca{font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:15px}
+.marca small{display:block;font-weight:400;letter-spacing:.06em;text-transform:none;color:var(--sub);font-size:12px}
+.cuenta{display:flex;align-items:center;gap:8px}
+.tel{padding:8px 14px;border-radius:999px;font-weight:600;letter-spacing:.06em;font-size:13px;background:rgba(56,217,255,.1);border:1px solid rgba(56,217,255,.5)}
+.salir{padding:8px 12px;border-radius:999px;border:1px solid rgba(255,122,144,.5);background:transparent;color:#ffb3c0;cursor:pointer;font:500 12px/1 'Outfit',sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.pestanas{display:flex;flex-wrap:wrap;gap:10px;max-width:1400px;margin:12px auto 0}
+.pestana{--c:var(--cian);--t:#03202a;flex:1 1 170px;min-height:44px;padding:10px 14px;border-radius:12px;cursor:pointer;color:#fff;
+  font:600 13px/1.1 'Outfit',sans-serif;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--c);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 20%,#0b1424),#0a1220);transition:transform .15s ease,filter .2s ease}
+.pestana:hover{transform:translateY(-2px);filter:brightness(1.15)}
+.pestana.on{background:var(--c);color:var(--t);box-shadow:0 0 22px color-mix(in srgb,var(--c) 50%,transparent)}
+.pestana[data-tab=contabilidad]{--c:var(--con);--t:#2a1a00}.pestana[data-tab=financiera]{--c:var(--fin);--t:#04261b}.pestana[data-tab=rrhh]{--c:var(--rrhh);--t:#1e0633}
+/* ---------- Contenido ---------- */
+main{max-width:1400px;margin:0 auto;padding:20px clamp(12px,3vw,28px) 60px}
+.panel{background:var(--panel);border:1px solid var(--linea);border-radius:var(--radio);padding:16px 18px 18px;margin:0 0 18px}
+.panel-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}
+.panel-cab h2{margin:0;font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.panel-cab span{color:var(--sub);font-size:13px}
+.fila{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.fila>.panel{margin:0}
+@media (max-width:900px){.fila{grid-template-columns:1fr}}
+.botones{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.btn{--ac:var(--cian);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:8px 6px;border-radius:16px;
+  text-decoration:none;text-align:center;line-height:1;color:#fff;
+  background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--ac) 30%,transparent),transparent 60%),linear-gradient(160deg,color-mix(in srgb,var(--ac) 16%,#101a2e),#0a1120);
+  border:1px solid color-mix(in srgb,var(--ac) 40%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 22px -14px rgba(0,0,0,.9);
+  transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,border-color .25s ease}
+.btn:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--ac) 85%,#fff);box-shadow:0 14px 28px -12px color-mix(in srgb,var(--ac) 60%,transparent)}
+.btn:active{transform:scale(.97)}
+.btn .k{font-size:9.5px;font-weight:500;letter-spacing:.32em;padding-left:.32em;text-transform:uppercase;color:color-mix(in srgb,var(--ac) 70%,#fff)}
+.btn .n{font-size:21px;font-weight:600}
+.eva .btn{--ac:#c06bff}.temas .btn{--ac:#2fffb2}.resumenes .btn{--ac:#38d9ff}
+.acciones{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.accion{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border-radius:999px;text-decoration:none;text-align:center;
+  font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#ffe2a8;background:linear-gradient(160deg,rgba(255,181,71,.16),rgba(255,181,71,.04));border:1px solid rgba(255,181,71,.45)}
+.accion:hover{border-color:#ffc56b}
+.res-item{display:flex;flex-direction:column;gap:6px}
+.res-item small{font-size:11.5px;line-height:1.3;color:#cfeeff;opacity:.8;text-align:center}
+.resumenes .botones{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.pildora{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:999px;text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
+  color:#fff;background:linear-gradient(160deg,rgba(56,217,255,.28),rgba(56,217,255,.08));border:1px solid rgba(127,220,255,.7)}
+/* Mis notas */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:0 0 16px}
+.kpi{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--linea)}
+.kpi b{display:block;font-size:26px;font-weight:700}.kpi span{color:var(--sub);font-size:13px}
+.asig-notas{margin:0 0 16px}
+.asig-notas h3{margin:0 0 8px;font-size:14px;font-weight:600;letter-spacing:.04em}
+.casillas{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.casilla{padding:8px 6px;border-radius:12px;text-align:center;background:rgba(255,255,255,.04);border:1px solid var(--linea)}
+.casilla .t{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--sub)}
+.casilla .v{font-size:19px;font-weight:700;margin:2px 0}
+.casilla .m{font-size:10.5px;color:var(--sub)}
+.vacio{color:var(--sub);font-size:14px}
+footer{max-width:1400px;margin:0 auto;padding:0 clamp(12px,3vw,28px) 30px;color:var(--sub);font-size:12px}
+</style>
+</head>
+<body>
+
+<section id="acceso" class="oculto" aria-label="Acceso">
+  <form class="tarjeta-acceso" id="form-acceso" autocomplete="on">
+    <div class="icono">🛡️</div>
+    <h1>Acceso privado</h1>
+    <p>Recuperación · Técnico Superior en Administración y Finanzas</p>
+    <label for="acceso-tel">Tu número de teléfono</label>
+    <input id="acceso-tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="600 000 000">
+    <button id="acceso-btn" type="submit">Entrar</button>
+    <div id="acceso-error" role="alert"></div>
+  </form>
+</section>
+
+<div id="app" class="oculto">
+  <header>
+    <div class="barra">
+      <div class="marca">Recuperación<small>Administración y Finanzas · Contabilidad, Gestión financiera y RRHH</small></div>
+      <div class="cuenta"><span class="tel" id="mi-tel"></span><button class="salir" id="salir" type="button">Salir</button></div>
+    </div>
+    <nav class="pestanas" role="tablist">
+      <button class="pestana on" data-tab="inicio" role="tab">Mis notas</button>
+      <button class="pestana" data-tab="contabilidad" role="tab">Contabilidad y fiscalidad</button>
+      <button class="pestana" data-tab="financiera" role="tab">Gestión financiera</button>
+      <button class="pestana" data-tab="rrhh" role="tab">Gestión de RRHH</button>
+    </nav>
+  </header>
+  <main>
+    <section id="tab-inicio">
+      <div class="panel">
+        <div class="panel-cab"><h2>Mis notas</h2><span id="notas-estado">Cargando…</span></div>
+        <div id="notas"></div>
+      </div>
+    </section>
+    <section id="tab-asig" class="oculto"></section>
+  </main>
+  <footer>Cada test que hagas se guarda con tu número de teléfono. Uso exclusivo de la clase.</footer>
+</div>
+
+<script>
+const DATOS = {"contabilidad": {"nombre": "Contabilidad y fiscalidad", "evas": [{"n": 1, "ruta": "evaluacion/contabilidad y fiscalidad/contabilidad_evaluacion01.html"}, {"n": 2, "ruta": "evaluacion/contabilidad y fiscalidad/contabilidad_evaluacion02.html"}, {"n": 3, "ruta": "evaluacion/contabilidad y fiscalidad/contabilidad_evaluacion03.html"}, {"n": 4, "ruta": "evaluacion/contabilidad y fiscalidad/contabilidad_evaluacion04.html"}, {"n": 5, "ruta": "evaluacion/contabilidad y fiscalidad/contabilidad_evaluacion05.html"}, {"n": 6, "ruta": "evaluacion/contabilidad y fiscalidad/contabilidad_evaluacion06.html"}, {"n": 7, "ruta": "evaluacion/contabilidad y fiscalidad/contabilidad_evaluacion07.html"}, {"n": 8, "ruta": "evaluacion/contabilidad y fiscalidad/contabilidad_evaluacion08.html"}], "temas": [{"n": 1, "ruta": "test/html/contabilidad/contabilidad_tema01_funcionalidades_mejoradas.html", "titulo": "Creación de empresas. Fondos propios y financiación"}, {"n": 2, "ruta": "test/html/contabilidad/contabilidad_tema02_funcionalidades_mejoradas.html", "titulo": "El inmovilizado y las amortizaciones"}, {"n": 3, "ruta": "test/html/contabilidad/contabilidad_tema03_funcionalidades_mejoradas.html", "titulo": "Las cuentas comerciales y financieras"}, {"n": 4, "ruta": "test/html/contabilidad/contabilidad_tema04_funcionalidades_mejoradas.html", "titulo": "Los impuestos de las empresas"}, {"n": 5, "ruta": "test/html/contabilidad/contabilidad_tema05_funcionalidades_mejoradas.html", "titulo": "El impuesto sobre el valor añadido"}, {"n": 6, "ruta": "test/html/contabilidad/contabilidad_tema06_funcionalidades_mejoradas.html", "titulo": "El cierre contable"}, {"n": 7, "ruta": "test/html/contabilidad/contabilidad_tema07_funcionalidades_mejoradas.html", "titulo": "Las cuentas anuales"}, {"n": 8, "ruta": "test/html/contabilidad/contabilidad_tema08_funcionalidades_mejoradas.html", "titulo": "La auditoría"}, {"n": 9, "ruta": "test/html/contabilidad/contabilidad_tema09_funcionalidades_mejoradas.html", "titulo": "Análisis y clasificación de costes"}, {"n": 10, "ruta": "test/html/contabilidad/contabilidad_tema10_funcionalidades_mejoradas.html", "titulo": "Estudio de la producción en la"}, {"n": 11, "ruta": "test/html/contabilidad/contabilidad_tema11_funcionalidades_mejoradas.html", "titulo": "Modelos full cost y direct cost. Análisis de desviaciones"}, {"n": 12, "ruta": "test/html/contabilidad/contabilidad_tema12_funcionalidades_mejoradas.html", "titulo": "Análisis de estados contables"}, {"n": 13, "ruta": "test/html/contabilidad/contabilidad_tema13_funcionalidades_mejoradas.html", "titulo": "Análisis patrimonial y financiero"}, {"n": 14, "ruta": "test/html/contabilidad/contabilidad_tema14_funcionalidades_mejoradas.html", "titulo": "Análisis económico e indicadores de calidad"}, {"n": 15, "ruta": "test/html/contabilidad/contabilidad_tema15_funcionalidades_mejoradas.html", "titulo": "Aplicaciones informáticas para el análisis de los estados contables"}], "resumenes": [{"n": 1, "titulo": "Creación de empresas. Fondos propios y financiación", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 01 - Creación de empresas. Fondos propios y financiación.pdf"}, {"n": 2, "titulo": "El inmovilizado y las amortizaciones", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 02 - El inmovilizado y las amortizaciones.pdf"}, {"n": 3, "titulo": "Las cuentas comerciales y financieras", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 03 - Las cuentas comerciales y financieras.pdf"}, {"n": 4, "titulo": "Los impuestos de las empresas", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 04 - Los impuestos de las empresas.pdf"}, {"n": 5, "titulo": "El impuesto sobre el valor añadido", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 05 - El impuesto sobre el valor añadido.pdf"}, {"n": 6, "titulo": "El cierre contable", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 06 - El cierre contable.pdf"}, {"n": 7, "titulo": "Las cuentas anuales", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 07 - Las cuentas anuales.pdf"}, {"n": 8, "titulo": "La auditoría", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 08 - La auditoría.pdf"}, {"n": 9, "titulo": "Análisis y clasificación de costes", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 09 - Análisis y clasificación de costes.pdf"}, {"n": 10, "titulo": "Estudio de la producción en la", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 10 - Estudio de la producción en la.pdf"}, {"n": 11, "titulo": "Modelos full cost y direct cost. Análisis de desviaciones", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 11 - Modelos full cost y direct cost. Análisis de desviaciones.pdf"}, {"n": 12, "titulo": "Análisis de estados contables", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 12 - Análisis de estados contables.pdf"}, {"n": 13, "titulo": "Análisis patrimonial y financiero", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 13 - Análisis patrimonial y financiero.pdf"}, {"n": 14, "titulo": "Análisis económico e indicadores de calidad", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 14 - Análisis económico e indicadores de calidad.pdf"}, {"n": 15, "titulo": "Aplicaciones informáticas para el análisis de los estados contables", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 15 - Aplicaciones informáticas para el análisis de los estados contables.pdf"}], "fallos": "evaluacion/repaso-fallos/repaso_fallos.html?asignatura=contabilidad", "casos": "evaluacion/casos-practicos/casos_practicos.html#a=contabilidad", "completo": "resumenes-pdf/Contabilidad y fiscalidad - Resúmenes completos.pdf"}, "financiera": {"nombre": "Gestión financiera", "evas": [{"n": 1, "ruta": "evaluacion/gestion financiera/gestion_financiera_evaluacion01.html"}, {"n": 2, "ruta": "evaluacion/gestion financiera/gestion_financiera_evaluacion02.html"}, {"n": 3, "ruta": "evaluacion/gestion financiera/gestion_financiera_evaluacion03.html"}, {"n": 4, "ruta": "evaluacion/gestion financiera/gestion_financiera_evaluacion04.html"}, {"n": 5, "ruta": "evaluacion/gestion financiera/gestion_financiera_evaluacion05.html"}, {"n": 6, "ruta": "evaluacion/gestion financiera/gestion_financiera_evaluacion06.html"}, {"n": 7, "ruta": "evaluacion/gestion financiera/gestion_financiera_evaluacion07.html"}], "temas": [{"n": 1, "ruta": "test/html/gestion-financiera/gestion_financiera_tema01_funcionalidades_mejoradas.html", "titulo": "El sistema financiero"}, {"n": 2, "ruta": "test/html/gestion-financiera/gestion_financiera_tema02_funcionalidades_mejoradas.html", "titulo": "Necesidades financieras de la empresa"}, {"n": 3, "ruta": "test/html/gestion-financiera/gestion_financiera_tema03_funcionalidades_mejoradas.html", "titulo": "Ayudas y subvenciones"}, {"n": 4, "ruta": "test/html/gestion-financiera/gestion_financiera_tema04_funcionalidades_mejoradas.html", "titulo": "Productos de pasivo"}, {"n": 5, "ruta": "test/html/gestion-financiera/gestion_financiera_tema05_funcionalidades_mejoradas.html", "titulo": "Productos de activo"}, {"n": 6, "ruta": "test/html/gestion-financiera/gestion_financiera_tema06_funcionalidades_mejoradas.html", "titulo": "Servicios bancarios"}, {"n": 7, "ruta": "test/html/gestion-financiera/gestion_financiera_tema07_funcionalidades_mejoradas.html", "titulo": "Factoring y confirming"}, {"n": 8, "ruta": "test/html/gestion-financiera/gestion_financiera_tema08_funcionalidades_mejoradas.html", "titulo": "Valoración de productos y servicios financieros"}, {"n": 9, "ruta": "test/html/gestion-financiera/gestion_financiera_tema09_funcionalidades_mejoradas.html", "titulo": "Financiación ajena a largo plazo"}, {"n": 10, "ruta": "test/html/gestion-financiera/gestion_financiera_tema10_funcionalidades_mejoradas.html", "titulo": "El contrato de seguro"}, {"n": 11, "ruta": "test/html/gestion-financiera/gestion_financiera_tema11_funcionalidades_mejoradas.html", "titulo": "Mercados financieros"}, {"n": 12, "ruta": "test/html/gestion-financiera/gestion_financiera_tema12_funcionalidades_mejoradas.html", "titulo": "Derivados financieros"}, {"n": 13, "ruta": "test/html/gestion-financiera/gestion_financiera_tema13_funcionalidades_mejoradas.html", "titulo": "Análisis de inversiones"}, {"n": 14, "ruta": "test/html/gestion-financiera/gestion_financiera_tema14_funcionalidades_mejoradas.html", "titulo": "Presupuestos"}, {"n": 15, "ruta": "test/html/gestion-financiera/gestion_financiera_tema15_funcionalidades_mejoradas.html", "titulo": "Aplicaciones financieras de la hoja de cálculo"}], "resumenes": [{"n": 1, "titulo": "El sistema financiero", "ruta": "resumenes-pdf/Gestión financiera/Tema 01 - El sistema financiero.pdf"}, {"n": 2, "titulo": "Necesidades financieras de la empresa", "ruta": "resumenes-pdf/Gestión financiera/Tema 02 - Necesidades financieras de la empresa.pdf"}, {"n": 3, "titulo": "Ayudas y subvenciones", "ruta": "resumenes-pdf/Gestión financiera/Tema 03 - Ayudas y subvenciones.pdf"}, {"n": 4, "titulo": "Productos de pasivo", "ruta": "resumenes-pdf/Gestión financiera/Tema 04 - Productos de pasivo.pdf"}, {"n": 5, "titulo": "Productos de activo", "ruta": "resumenes-pdf/Gestión financiera/Tema 05 - Productos de activo.pdf"}, {"n": 6, "titulo": "Servicios bancarios", "ruta": "resumenes-pdf/Gestión financiera/Tema 06 - Servicios bancarios.pdf"}, {"n": 7, "titulo": "Factoring y confirming", "ruta": "resumenes-pdf/Gestión financiera/Tema 07 - Factoring y confirming.pdf"}, {"n": 8, "titulo": "Valoración de productos y servicios financieros", "ruta": "resumenes-pdf/Gestión financiera/Tema 08 - Valoración de productos y servicios financieros.pdf"}, {"n": 9, "titulo": "Financiación ajena a largo plazo", "ruta": "resumenes-pdf/Gestión financiera/Tema 09 - Financiación ajena a largo plazo.pdf"}, {"n": 10, "titulo": "El contrato de seguro", "ruta": "resumenes-pdf/Gestión financiera/Tema 10 - El contrato de seguro.pdf"}, {"n": 11, "titulo": "Mercados financieros", "ruta": "resumenes-pdf/Gestión financiera/Tema 11 - Mercados financieros.pdf"}, {"n": 12, "titulo": "Derivados financieros", "ruta": "resumenes-pdf/Gestión financiera/Tema 12 - Derivados financieros.pdf"}, {"n": 13, "titulo": "Análisis de inversiones", "ruta": "resumenes-pdf/Gestión financiera/Tema 13 - Análisis de inversiones.pdf"}, {"n": 14, "titulo": "Presupuestos", "ruta": "resumenes-pdf/Gestión financiera/Tema 14 - Presupuestos.pdf"}, {"n": 15, "titulo": "Aplicaciones financieras de la hoja de cálculo", "ruta": "resumenes-pdf/Gestión financiera/Tema 15 - Aplicaciones financieras de la hoja de cálculo.pdf"}], "fallos": "evaluacion/repaso-fallos/repaso_fallos.html?asignatura=financiera", "casos": "evaluacion/casos-practicos/casos_practicos.html#a=financiera", "completo": "resumenes-pdf/Gestión financiera - Resúmenes completos.pdf"}, "rrhh": {"nombre": "Gestión de recursos humanos", "evas": [{"n": 1, "ruta": "evaluacion/gestion rrhh/gestion_rrhh_evaluacion01.html"}, {"n": 2, "ruta": "evaluacion/gestion rrhh/gestion_rrhh_evaluacion02.html"}, {"n": 3, "ruta": "evaluacion/gestion rrhh/gestion_rrhh_evaluacion03.html"}, {"n": 4, "ruta": "evaluacion/gestion rrhh/gestion_rrhh_evaluacion04.html"}, {"n": 5, "ruta": "evaluacion/gestion rrhh/gestion_rrhh_evaluacion05.html"}, {"n": 6, "ruta": "evaluacion/gestion rrhh/gestion_rrhh_evaluacion06.html"}, {"n": 7, "ruta": "evaluacion/gestion rrhh/gestion_rrhh_evaluacion07.html"}, {"n": 8, "ruta": "evaluacion/gestion rrhh/gestion_rrhh_evaluacion08.html"}], "temas": [{"n": 1, "ruta": "test/html/rrhh/rrhh_tema01_funcionalidades_mejoradas.html", "titulo": "La relación laboral y la normativa reguladora"}, {"n": 2, "ruta": "test/html/rrhh/rrhh_tema02_funcionalidades_mejoradas.html", "titulo": "El contrato de trabajo"}, {"n": 3, "ruta": "test/html/rrhh/rrhh_tema03_funcionalidades_mejoradas.html", "titulo": "Modalidades de contratación"}, {"n": 4, "ruta": "test/html/rrhh/rrhh_tema04_funcionalidades_mejoradas.html", "titulo": "Organismos públicos en la contratación laboral. Ayudas y subvenciones"}, {"n": 5, "ruta": "test/html/rrhh/rrhh_tema05_funcionalidades_mejoradas.html", "titulo": "Documentación en el proceso de contratación"}, {"n": 6, "ruta": "test/html/rrhh/rrhh_tema06_funcionalidades_mejoradas.html", "titulo": "El sistema de la Seguridad Social"}, {"n": 7, "ruta": "test/html/rrhh/rrhh_tema07_funcionalidades_mejoradas.html", "titulo": "El régimen especial de trabajadores autónomos"}, {"n": 8, "ruta": "test/html/rrhh/rrhh_tema08_funcionalidades_mejoradas.html", "titulo": "El sistema complementario de previsión social"}, {"n": 9, "ruta": "test/html/rrhh/rrhh_tema09_funcionalidades_mejoradas.html", "titulo": "Incidencias en la relación laboral. Modificaciones y suspensión del contrato"}, {"n": 10, "ruta": "test/html/rrhh/rrhh_tema10_funcionalidades_mejoradas.html", "titulo": "Extinción del contrato de trabajo"}, {"n": 11, "ruta": "test/html/rrhh/rrhh_tema11_funcionalidades_mejoradas.html", "titulo": "El recibo de salario. La nómina"}, {"n": 12, "ruta": "test/html/rrhh/rrhh_tema12_funcionalidades_mejoradas.html", "titulo": "Cálculo y confección de nóminas"}, {"n": 13, "ruta": "test/html/rrhh/rrhh_tema13_funcionalidades_mejoradas.html", "titulo": "Cálculo e ingreso de las cuotas a la Seguridad Social"}, {"n": 14, "ruta": "test/html/rrhh/rrhh_tema14_funcionalidades_mejoradas.html", "titulo": "Cálculo e ingreso de las retenciones de IRPF"}, {"n": 15, "ruta": "test/html/rrhh/rrhh_tema15_funcionalidades_mejoradas.html", "titulo": "Gestión informatizada de los RR.HH. NOMINASOL"}], "resumenes": [{"n": 1, "titulo": "La relación laboral y la normativa reguladora", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 01 - La relación laboral y la normativa reguladora.pdf"}, {"n": 2, "titulo": "El contrato de trabajo", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 02 - El contrato de trabajo.pdf"}, {"n": 3, "titulo": "Modalidades de contratación", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 03 - Modalidades de contratación.pdf"}, {"n": 4, "titulo": "Organismos públicos en la contratación laboral. Ayudas y subvenciones", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 04 - Organismos públicos en la contratación laboral. Ayudas y subvenciones.pdf"}, {"n": 5, "titulo": "Documentación en el proceso de contratación", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 05 - Documentación en el proceso de contratación.pdf"}, {"n": 6, "titulo": "El sistema de la Seguridad Social", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 06 - El sistema de la Seguridad Social.pdf"}, {"n": 7, "titulo": "El régimen especial de trabajadores autónomos", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 07 - El régimen especial de trabajadores autónomos.pdf"}, {"n": 8, "titulo": "El sistema complementario de previsión social", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 08 - El sistema complementario de previsión social.pdf"}, {"n": 9, "titulo": "Incidencias en la relación laboral. Modificaciones y suspensión del contrato", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 09 - Incidencias en la relación laboral. Modificaciones y suspensión del contrato.pdf"}, {"n": 10, "titulo": "Extinción del contrato de trabajo", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 10 - Extinción del contrato de trabajo.pdf"}, {"n": 11, "titulo": "El recibo de salario. La nómina", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 11 - El recibo de salario. La nómina.pdf"}, {"n": 12, "titulo": "Cálculo y confección de nóminas", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 12 - Cálculo y confección de nóminas.pdf"}, {"n": 13, "titulo": "Cálculo e ingreso de las cuotas a la Seguridad Social", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 13 - Cálculo e ingreso de las cuotas a la Seguridad Social.pdf"}, {"n": 14, "titulo": "Cálculo e ingreso de las retenciones de IRPF", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 14 - Cálculo e ingreso de las retenciones de IRPF.pdf"}, {"n": 15, "titulo": "Gestión informatizada de los RR.HH. NOMINASOL", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 15 - Gestión informatizada de los RR.HH. NOMINASOL.pdf"}], "fallos": "evaluacion/repaso-fallos/repaso_fallos.html?asignatura=rrhh", "casos": "evaluacion/casos-practicos/casos_practicos.html#a=rrhh", "completo": "resumenes-pdf/Gestión de recursos humanos - Resúmenes completos.pdf"}};
+const SUPABASE_URL = "https://qksojpxbmktozaiaqyhu.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFrc29qcHhibWt0b3phaWFxeWh1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjMzMDg2OTIsImV4cCI6MjA3ODg4NDY5Mn0.5PGy-bbK-P2iRGgbEoK2vEpoPzbnRsq1_kbyQsuCmKQ";
+const URL_HOJA = (window.AGENTE_ADMIN_CONFIG || {}).googleSheetsWebAppUrl || "";
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const enc = p => p.split("/").map(encodeURIComponent).join("/");
+
+/* ---------- Acceso por teléfono (misma lista autorizada que la página de inicio) ---------- */
+function telefono(){ try { return localStorage.getItem("clase_telefono") || ""; } catch(e){ return ""; } }
+function mostrar(){
+  const t = telefono();
+  $("acceso").classList.toggle("oculto", !!t);
+  $("app").classList.toggle("oculto", !t);
+  if (t) { $("mi-tel").textContent = "📱 " + t; abrir(location.hash.slice(1) || "inicio"); cargarNotas(); }
+  else setTimeout(() => $("acceso-tel").focus(), 50);
+}
+$("form-acceso").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const valor = $("acceso-tel").value.trim();
+  if (!valor) return;
+  $("acceso-btn").disabled = true; $("acceso-btn").textContent = "Comprobando…"; $("acceso-error").textContent = "";
+  try {
+    const cli = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const { data, error } = await cli.rpc("check_phone_access", { phone_input: valor });
+    if (error) throw new Error("No se pudo conectar con el servidor.");
+    if (data === true) { localStorage.setItem("clase_telefono", valor); mostrar(); }
+    else $("acceso-error").textContent = "❌ Número no autorizado. Pide acceso al administrador.";
+  } catch (e) { $("acceso-error").textContent = "⚠️ " + e.message; }
+  finally { $("acceso-btn").disabled = false; $("acceso-btn").textContent = "Entrar"; }
+});
+$("salir").addEventListener("click", () => { localStorage.removeItem("clase_telefono"); location.hash = ""; mostrar(); });
+
+/* ---------- Pestañas ---------- */
+function abrir(tab){
+  if (!["inicio","contabilidad","financiera","rrhh"].includes(tab)) tab = "inicio";
+  document.querySelectorAll(".pestana").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  $("tab-inicio").classList.toggle("oculto", tab !== "inicio");
+  $("tab-asig").classList.toggle("oculto", tab === "inicio");
+  if (tab !== "inicio") pintarAsignatura(tab);
+  history.replaceState(null, "", "#" + tab);
+}
+document.querySelectorAll(".pestana").forEach(b => b.addEventListener("click", () => { abrir(b.dataset.tab); scrollTo({top:0}); }));
+
+function boton(href, k, n, titulo){ return `<a class="btn" href="${enc(href)}" title="${esc(titulo)}"><span class="k">${k}</span><span class="n">${n}</span></a>`; }
+function pintarAsignatura(k){
+  const a = DATOS[k];
+  const evas = a.evas.map(e => boton(e.ruta, "EVA", String(e.n).padStart(2,"0"), a.nombre + " · Evaluación " + e.n)).join("");
+  const temas = a.temas.map(t => boton(t.ruta, "TEMA", String(t.n).padStart(2,"0"), a.nombre + " · Tema " + t.n + (t.titulo ? ": " + t.titulo : "") + " (30 preguntas)")).join("");
+  const res = a.resumenes.map(r => `<div class="res-item">${boton(r.ruta, "TEMA", String(r.n).padStart(2,"0"), "Resumen en PDF · " + r.titulo).replace('class="btn"','class="btn" target="_blank"')}<small>${esc(r.titulo)}</small></div>`).join("");
+  $("tab-asig").innerHTML = `
+    <div class="fila">
+      <section class="panel eva"><div class="panel-cab"><h2>Evaluaciones</h2><span>${a.evas.length} exámenes</span></div>
+        <div class="botones">${evas}</div>
+        <div class="acciones"><a class="accion" href="${enc(a.fallos)}">↻ Test de fallos</a><a class="accion" href="${enc(a.casos)}">✎ Casos prácticos</a></div>
+      </section>
+      <section class="panel temas"><div class="panel-cab"><h2>Tests por tema</h2><span>${a.temas.length} tests de 30 preguntas</span></div>
+        <div class="botones">${temas}</div>
+      </section>
+    </div>
+    <section class="panel resumenes" style="margin-top:18px"><div class="panel-cab"><h2>Resúmenes por tema</h2>
+      ${a.completo ? `<a class="pildora" href="${enc(a.completo)}" target="_blank">📄 Todos en PDF</a>` : ""}</div>
+      <div class="botones">${res}</div>
+    </section>`;
+}
+
+/* ---------- Mis notas (desde el Google Sheet de la clase) ---------- */
+function claveAsig(n){ n = String(n||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,""); return n.includes("contab") ? "contabilidad" : n.includes("financ") ? "financiera" : (n.includes("recursos") || n.includes("rrhh")) ? "rrhh" : ""; }
+function color(x){ return x>=9?"#1f8a5b":x>=8?"#3f7d3a":x>=7?"#8a6d1f":x>=5?"#8a3a1f":"#8a1f2e"; }
+function cargarNotas(){
+  if (!URL_HOJA) { $("notas-estado").textContent = ""; $("notas").innerHTML = '<p class="vacio">El registro de notas se activará en breve. Mientras tanto, puedes hacer los tests con normalidad.</p>'; return; }
+  const cb = "misNotas" + Date.now();
+  let hecho = false;
+  window[cb] = r => { hecho = true; pintarNotas((r && r.filas) || []); delete window[cb]; };
+  const s = document.createElement("script");
+  s.src = URL_HOJA + "?accion=misnotas&telefono=" + encodeURIComponent(telefono()) + "&callback=" + cb;
+  s.onerror = () => { $("notas-estado").textContent = "No se pudieron cargar las notas"; };
+  document.head.appendChild(s);
+  setTimeout(() => { if (!hecho) $("notas-estado").textContent = "Sin respuesta del registro"; }, 15000);
+}
+function pintarNotas(filas){
+  $("notas-estado").textContent = filas.length ? "Actualizado" : "";
+  if (!filas.length) { $("notas").innerHTML = '<p class="vacio">Todavía no hay intentos guardados con tu número. Haz un test y aparecerá aquí.</p>'; return; }
+  const notas = filas.map(f => Number(String(f[5]).replace(",", "."))).filter(x => !isNaN(x));
+  const media = notas.reduce((s,x) => s+x, 0) / (notas.length || 1);
+  let html = `<div class="kpis"><div class="kpi"><b>${filas.length}</b><span>tests realizados</span></div><div class="kpi"><b>${media.toFixed(2).replace(".",",")}</b><span>media de todos los intentos</span></div><div class="kpi"><b>${notas.filter(x=>x>=10).length}</b><span>dieces</span></div></div>`;
+  ["contabilidad","financiera","rrhh"].forEach(k => {
+    const grupo = new Map();
+    filas.filter(f => claveAsig(f[1]) === k).forEach(f => {
+      const eva = /evalu/i.test(f[3]);
+      const n = parseInt(String(f[2]).replace(/\D/g,""), 10) || 0;
+      const clave = (eva ? "EVA " : "TEMA ") + String(n).padStart(2,"0");
+      if (!grupo.has(clave)) grupo.set(clave, { eva, n, notas: [] });
+      grupo.get(clave).notas.push(Number(String(f[5]).replace(",", ".")) || 0);
+    });
+    if (!grupo.size) return;
+    const items = [...grupo.entries()].sort((a,b) => (a[1].eva === b[1].eva ? a[1].n - b[1].n : a[1].eva ? -1 : 1));
+    html += `<div class="asig-notas"><h3>${esc(DATOS[k].nombre)}</h3><div class="casillas">` + items.map(([c, g]) => {
+      const ult = g.notas[g.notas.length - 1], mejor = Math.max(...g.notas);
+      return `<div class="casilla" style="border-color:${color(ult)};background:${color(ult)}33"><div class="t">${c}</div><div class="v">${ult.toFixed(2).replace(".",",")}</div><div class="m">mejor ${mejor.toFixed(2).replace(".",",")} · ${g.notas.length}×</div></div>`;
+    }).join("") + `</div></div>`;
+  });
+  $("notas").innerHTML = html;
+}
+
+mostrar();
+</script>
+</body>
+</html>

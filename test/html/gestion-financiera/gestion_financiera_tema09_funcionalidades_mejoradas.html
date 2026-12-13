@@ -1,0 +1,1492 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GESTIÓN FINANCIERA - TEMA 09 · Examen Online</title>
+    <style>
+    
+    /* General Setup & Mobile First */
+    :root{ --bg:#120e26;--panel:rgba(15,12,41,.88);--text:#e0e0e0;--muted:#b9b9c6;--cyan:#00ffff;--magenta:#c0f;--violet:#8e2de2;--blue:#1e90ff;--amber:#ffd700;--orange:#ffa500;--green:#00ff7f;--red:#ff4500; --shadow:0 0 15px rgba(0,255,255,.3),0 0 25px rgba(75,0,130,.4) } body{background-image:linear-gradient(30deg,rgba(0,220,220,.06) 12%,transparent 12.5%,transparent 87%,rgba(0,220,220,.06) 87.5%,rgba(0,220,220,.06)),linear-gradient(90deg,rgba(0,220,220,.08) 12%,transparent 12.5%,transparent 87%,rgba(0,220,220,.08) 87.5%,rgba(0,220,220,.08)),linear-gradient(-30deg,rgba(0,220,220,.06) 12%,transparent 12.5%,transparent 87%,rgba(0,220,220,.06) 87.5%,rgba(0,220,220,.06));background-size:44px 76px;background-attachment:fixed;}
+    html{scrollbar-width:none;scroll-behavior:smooth}
+    body::-webkit-scrollbar{display:none}
+    body{margin:0;padding:12px;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;min-height:100vh;display:flex;flex-direction:column;gap:18px;overflow-x:hidden}
+    aside#dashboard{order:2;background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;padding:0;display:flex;flex-direction:column;gap:14px}
+    aside#dashboard{scrollbar-width:thin;scrollbar-color:var(--cyan) rgba(10,8,30,.6)}aside#dashboard::-webkit-scrollbar{width:8px}aside#dashboard::-webkit-scrollbar-track{background:rgba(10,8,30,.6);border-radius:10px}aside#dashboard::-webkit-scrollbar-thumb{background-color:var(--cyan);border-radius:10px;border:2px solid transparent;background-clip:content-box}aside#dashboard::-webkit-scrollbar-thumb:hover{background-color:var(--violet)}
+    .card{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px;background:rgba(10,8,30,.6)}
+    .row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+    .muted{color:var(--muted);font-size:.9rem}
+    .ring{width:120px;height:120px;margin:4px auto;position:relative}
+    .ring svg{transform:rotate(-90deg);width:120px;height:120px;display:block}
+    .ring .label{position:absolute;inset:0;display:grid;place-items:center;font-weight:800}
+    .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .badge{border-radius:8px;padding:8px 10px;text-align:center;font-weight:800}
+    .ok{color:var(--green);border:1px solid rgba(0,255,127,.5);text-shadow:0 0 6px rgba(0,255,127,.6)}
+    .ko{color:var(--red);border:1px solid rgba(255,69,0,.5);text-shadow:0 0 6px rgba(255,69,0,.6)}
+    .sk{color:var(--amber);border:1px solid rgba(255,215,0,.5);text-shadow:0 0 6px rgba(255,215,0,.6)}
+    .sc{color:var(--cyan);border:1px solid rgba(0,255,255,.5);text-shadow:0 0 6px rgba(0,255,255,.6)}
+    .controls{display:none !important} .settings{display:none!important}
+    button{padding:10px 14px;font-size:.98rem;font-weight:800;border:none;border-radius:10px;color:#fff;cursor:pointer;transition:transform .15s,box-shadow .2s;text-shadow:0 0 5px rgba(255,255,255,.7);background:linear-gradient(145deg,#4a00e0,#8e2de2);box-shadow:0 4px 0 rgba(30,0,60,.8),0 6px 15px rgba(0,0,0,.4)}
+    button:hover{transform:translateY(-2px);box-shadow:0 4px 0 rgba(30,0,60,.8),0 6px 20px rgba(0,0,0,.5),0 0 15px var(--magenta),0 0 25px var(--magenta)}
+    .btn-blue{background:linear-gradient(145deg,#00bfff,#1e90ff)}.btn-amber{background:linear-gradient(145deg,#ff8c00,#ffa500)}.btn-red{background:linear-gradient(145deg,#ff4b2b,#ff416c)}
+    main{order:1;display:flex;justify-content:center;align-items:flex-start}
+    #quiz-container{background:var(--panel);padding:18px 14px;border-radius:15px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.3);width:100%;backdrop-filter:blur(6px);box-sizing:border-box}
+    h1{text-align:center;color:#fff;margin:0 0 8px;font-weight:900;letter-spacing:.4px;text-shadow:0 0 8px var(--primary-shadow,.7),0 0 12px var(--primary-shadow,.5);font-size:1.5rem;}
+    #live-stats-container{display:flex;flex-wrap:wrap;justify-content:space-around;gap:8px;border:1px solid rgba(255,255,255,.15);border-radius:8px;background:rgba(10,8,30,.7);padding:8px;margin-bottom:16px;font-size:.9rem}
+    #question-counter{font-size:.95rem;color:var(--cyan);text-align:right;margin:6px 0 10px;text-shadow:0 0 5px rgba(0,255,255,.5)}
+    #question-text{font-size:1.1rem;font-weight:800;margin-bottom:12px;color:#f5f5f5;text-shadow:1px 1px 2px rgba(0,0,0,.5)}
+    #options-container{display:grid;gap:10px;margin-bottom:10px}
+    .option{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid rgba(75,0,130,.7);border-radius:10px;cursor:pointer;background:rgba(48,43,99,.6);transition:.2s}
+    .option:hover{background:rgba(75,0,130,.7);border-color:var(--cyan);box-shadow:0 0 8px rgba(0,255,255,.4)}
+    .option input[type=radio]{accent-color:var(--cyan);transform:scale(1.2)}
+    #timer-bar{height:6px;border-radius:6px;background:rgba(255,255,255,.15);overflow:hidden;margin:6px 0 0}
+    #timer-fill{height:100%;width:100%;background:linear-gradient(90deg,var(--cyan),var(--green));box-shadow:0 0 10px rgba(0,255,255,.6)}
+    #feedback-container{margin-top:10px;padding:14px;border-radius:10px;font-weight:800;border:2px solid transparent;box-shadow:0 0 10px rgba(255,255,255,.15)}
+    .feedback-correct{background:rgba(0,255,127,.12);border-color:var(--green);color:var(--green)}
+    .feedback-incorrect{background:rgba(255,69,0,.12);border-color:var(--red);color:var(--red)}
+    .feedback-skipped{background:rgba(255,215,0,.12);border-color:var(--amber);color:var(--amber)}
+    .feedback-explanation{font-weight:600;margin-top:10px;font-size:.95rem;color:#f0f0f0;text-shadow:none}
+    .feedback-fundamento{display:block;margin-top:6px}
+    #navigation-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:14px;align-items:center;}
+    .hidden{display:none!important}
+    .option.disabled{cursor:default;background:rgba(60,60,60,.6)!important;color:#aaa!important;border-color:#555!important;box-shadow:none!important}
+    #score-container{text-align:center;font-size:1.05rem;margin-top:10px;padding:18px;background:rgba(15,12,41,.9);border-radius:14px;border:1px solid var(--violet);box-shadow:0 0 15px rgba(142,45,226,.35)}
+    #final-score{display:inline-block;font-size:3.8rem;line-height:1;font-weight:900;margin:10px 0;text-shadow:0 0 16px currentColor,0 0 28px rgba(129,199,132,.45)}
+    #score-container p:has(#final-score){font-size:1.2rem;margin:14px 0 18px}
+    #score-breakdown{margin-top:12px;text-align:left;font-size:.95rem;max-height:none;overflow:visible;border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:10px}
+    .navigator{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:6px;margin:8px 0 12px}
+    .pill{font-size:.9rem;padding:6px;border-radius:8px;text-align:center;border:1px solid rgba(255,255,255,.12);background:rgba(20,16,48,.6);color:var(--muted)}
+    .pill.ok{color:var(--green);border-color:rgba(0,255,127,.4)}.pill.ko{color:var(--red);border-color:rgba(255,69,0,.4)}.pill.sk{color:var(--amber);border-color:rgba(255,215,0,.4)}.pill.cur{outline:2px solid var(--cyan);color:#fff}
+    .toast{position:fixed;bottom:16px;right:16px;background:rgba(20,16,48,.95);color:var(--text);border:1px solid rgba(0,255,255,.35);border-radius:10px;padding:10px 12px;box-shadow:var(--shadow);z-index:99}
+    #final-overlay{position:fixed;inset:0;background:radial-gradient(1200px 600px at 50% 10%,rgba(0,255,255,.25),transparent 60%),radial-gradient(1200px 600px at 50% 90%,rgba(193,53,132,.25),transparent 60%),rgba(8,6,24,.96);display:grid;place-items:center;z-index:200;padding:12px}
+    #final-card{border:1px solid rgba(0,255,255,.5);border-radius:18px;padding:24px 16px;background:rgba(15,12,41,.88);box-shadow:0 0 30px rgba(0,255,255,.2),0 0 45px rgba(193,53,132,.18);text-align:center;max-width:720px;width:min(92%,720px)}
+    #final-title{font-size:1.8rem;font-weight:900;letter-spacing:.4px;text-shadow:0 0 12px rgba(0,255,255,.7)}
+    #final-score-big{font-size:3.5rem;font-weight:900;margin:6px 0 12px}
+    #final-msg{color:var(--muted);margin-bottom:14px}
+    #final-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+    .grade-green{color:var(--green);text-shadow:0 0 18px rgba(0,255,127,.6)}.grade-cyan{color:var(--cyan);text-shadow:0 0 18px rgba(0,255,255,.6)}.grade-amber{color:var(--amber);text-shadow:0 0 18px rgba(255,215,0,.6)}.grade-red{color:var(--red);text-shadow:0 0 18px rgba(255,69,0,.6)}
+    .confetti{position:fixed;top:-10px;width:8px;height:14px;opacity:.9;transform:rotate(15deg);z-index:201}
+    @keyframes fallConfetti{to{transform:translateY(110vh) rotate(360deg)}}
+    
+    .option.option-correct{background:rgba(0,255,127,.15)!important;border-color:var(--green)!important;box-shadow:0 0 8px rgba(0,255,127,.5)!important}
+    .option.option-incorrect{background:rgba(255,69,0,.15)!important;border-color:var(--red)!important}
+    .breakdown-item{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.1)}.breakdown-item:last-child{border-bottom:none;margin-bottom:0}
+    .breakdown-item .q-text{font-weight:700;color:#fff;margin-bottom:8px}
+    .breakdown-item .chosen-ans{color:var(--red)}
+    .breakdown-item .correct-ans{color:var(--green)}
+    .breakdown-item .explanation{font-size:.9rem;color:var(--muted);margin-top:8px;background:rgba(0,0,0,.2);padding:8px;border-radius:6px}
+    #score-breakdown h3{margin:0 0 10px;color:var(--cyan);border-bottom:1px solid var(--cyan);padding-bottom:5px}
+
+
+    .agente-sync-panel{margin-top:12px;padding:12px;border:1px solid rgba(0,255,255,.25);border-radius:10px;background:rgba(0,0,0,.18);text-align:center}
+    .agente-sync-panel p{margin:0 0 10px;color:var(--muted);font-size:.92rem}
+    .agente-sync-status{display:block;margin-top:8px;color:var(--cyan);font-size:.9rem}
+
+    .agente-test-toolbar{display:flex;justify-content:flex-start;margin:0 0 12px}
+    .agente-home-link{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid rgba(0,255,255,.55);border-radius:10px;color:#fff;text-decoration:none;font-size:.9rem;font-weight:850;letter-spacing:.08em;background:linear-gradient(135deg,rgba(0,191,255,.2),rgba(142,45,226,.28));box-shadow:0 0 12px rgba(0,255,255,.16);transition:transform .15s,box-shadow .2s,border-color .2s}
+    .agente-home-link:hover{transform:translateY(-2px);border-color:var(--cyan);box-shadow:0 0 18px rgba(0,255,255,.4)}
+    .agente-home-link:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+
+    .agente-sync-panel{margin-top:12px;padding:12px;border:1px solid rgba(0,255,255,.25);border-radius:10px;background:rgba(0,0,0,.18);text-align:center}
+    .agente-sync-panel p{margin:0 0 10px;color:var(--muted);font-size:.92rem}
+    .agente-sync-status{display:block;margin-top:8px;color:var(--cyan);font-size:.9rem}
+    
+    /* Help Button Styles - Inline and Elegant */
+    .btn-help {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #fff;
+        padding: 10px 18px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 4px 15px rgba(118, 75, 162, 0.4);
+        text-decoration: none;
+        font-weight: 800;
+        font-size: .98rem;
+        transition: transform .2s, box-shadow .2s;
+        border: 1px solid rgba(255,255,255,0.1);
+        cursor: pointer;
+    }
+    .btn-help:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(118, 75, 162, 0.6);
+        color: #fff;
+    }
+    .btn-help svg { width: 20px; height: 20px; }
+
+    /* Desktop Layout */
+    @media (min-width:980px){
+        body{padding:18px;min-height:100vh;overflow-y:auto;display:grid;grid-template-columns:320px 1fr}
+        aside#dashboard{order:initial;overflow-y:auto}
+        main{order:initial}
+        #quiz-container{padding:22px 18px}
+        h1{font-size:1.7rem}
+        #question-text{font-size:1.2rem}
+        #final-card{padding:28px 24px}
+        #final-title{font-size:2.2rem}
+        #final-score-big{font-size:4rem}
+    }
+    
+    @media print{body{background:none;display:block;padding:0}aside#dashboard{display:none}#quiz-container{box-shadow:none;border:0}#final-overlay{display:none!important}.btn-help{display:none}}
+    #export-csv-final,#export-json-final,#ovl-export-csv,#ovl-export-json{display:none!important}
+
+    :root{--bg:#1a2b23;--panel:rgba(18,30,22,.88);--text:#d5e0d8;--muted:#a0b0a8;--cyan:#66bb6a;--magenta:#81c784;--violet:#4caf50;--blue:#2e7d32;--amber:#a5d6a7;--orange:#ffb74d;--green:#81c784;--red:#e57373;--shadow:0 0 15px rgba(102,187,106,.3),0 0 25px rgba(46,125,50,.4);} body{background-image:radial-gradient(rgba(120, 200, 120, 0.1) 1px, transparent 1.2px);background-size: 15px 15px;background-attachment:fixed;}
+  
+    /* Identidad visual exclusiva para evaluaciones: ciruela, cian y ámbar. */
+    :root{
+      --bg:#160d1d;
+      --panel:rgba(37,18,47,.94);
+      --text:#f7eef9;
+      --muted:#cbbbd1;
+      --cyan:#62e7f2;
+      --magenta:#ff55c8;
+      --violet:#9b63f4;
+      --blue:#4d8dff;
+      --amber:#ffc857;
+      --orange:#ff8a45;
+      --green:#63e69a;
+      --red:#ff667d;
+      --shadow:0 0 18px rgba(255,85,200,.20),0 0 30px rgba(98,231,242,.14);
+    }
+    body{
+      background-color:var(--bg);
+      background-image:
+        linear-gradient(rgba(255,200,87,.035) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(98,231,242,.04) 1px,transparent 1px),
+        radial-gradient(circle at 18% 10%,rgba(155,99,244,.16),transparent 32%),
+        radial-gradient(circle at 82% 0,rgba(255,85,200,.10),transparent 28%);
+      background-size:28px 28px,28px 28px,auto,auto;
+      background-attachment:fixed;
+    }
+    #quiz-container{
+      border-color:rgba(255,200,87,.34);
+      box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.05);
+    }
+    h1{color:#fff7dc;text-shadow:0 0 10px rgba(255,200,87,.34);}
+    #live-stats-container,.card{background:rgba(20,10,29,.72);}
+    .option{
+      background:rgba(70,37,86,.72);
+      border-color:rgba(155,99,244,.56);
+    }
+    .option:hover{
+      background:rgba(91,47,109,.82);
+      border-color:var(--amber);
+      box-shadow:0 0 10px rgba(255,200,87,.30);
+    }
+    #timer-fill{
+      background:linear-gradient(90deg,var(--magenta),var(--amber));
+      box-shadow:0 0 10px rgba(255,85,200,.42);
+    }
+
+      .exp-sec{display:block;margin-top:12px}.exp-sec:first-child{margin-top:6px}.exp-tit{display:block;font-weight:800;font-size:.92rem;margin-bottom:3px}.exp-txt{display:block;font-weight:500;line-height:1.55}.exp-porque .exp-tit{color:#7dd3fc}.exp-fallan .exp-tit{color:#fda4af}.exp-ejemplo .exp-tit{color:#fcd34d}.exp-truco .exp-tit{color:#c4b5fd}.exp-ojo .exp-tit{color:#fdba74}.exp-nota .exp-tit{color:#cbd5e1}.exp-fund .exp-tit{color:#86efac}
+      /* <<BOTON-SHEETS>> */
+    .agente-test-toolbar{display:grid!important;grid-template-columns:1fr auto 1fr}.agente-test-toolbar>.agente-home-link:first-child{justify-self:start}.agente-test-toolbar>#agente-sheet-link{justify-self:center}.agente-test-toolbar>#agente-next-exam{justify-self:end;grid-column:3}.agente-home-link.agente-sheet-link{border-color:rgba(52,211,153,.65)!important;background:linear-gradient(135deg,rgba(16,185,129,.24),rgba(59,130,246,.22));box-shadow:0 0 16px rgba(52,211,153,.22)!important}.agente-home-link.agente-sheet-link:hover{border-color:#34d399!important;box-shadow:0 0 20px rgba(52,211,153,.45)!important}@media(max-width:620px){.agente-test-toolbar{grid-template-columns:1fr 1fr}.agente-test-toolbar>#agente-sheet-link{grid-column:1/-1;grid-row:2;justify-self:stretch;justify-content:center}.agente-test-toolbar>#agente-next-exam{grid-column:2}}
+    /* <</BOTON-SHEETS>> */
+      /* <<TEMA-NEON>> */
+/* ==== TEMA NEON (capa visual) ====
+   Solo cambia el aspecto: no toca ids, clases ni lógica.
+   Se inserta al final del <style> de cada EVA con aplicar_tema_neon.py. */
+@property --nx-ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+:root{
+  --nx-bg:#07060f;
+  --nx-glass:rgba(16,12,34,.72);
+  --nx-glass-2:rgba(24,18,52,.78);
+  --nx-line:rgba(140,120,255,.22);
+  --nx-cyan:#3ef0ff;
+  --nx-pink:#ff3fd8;
+  --nx-violet:#8b5cff;
+  --nx-amber:#ffc24a;
+  --nx-green:#3dffa8;
+  --nx-red:#ff4d6d;
+  --nx-text:#eef0ff;
+  --nx-muted:#a9a6cf;
+  --nx-ease:cubic-bezier(.2,.8,.2,1);
+  --cyan:var(--nx-cyan);--magenta:var(--nx-pink);--violet:var(--nx-violet);--amber:var(--nx-amber);
+  --green:var(--nx-green);--red:var(--nx-red);--text:var(--nx-text);--muted:var(--nx-muted);
+}
+
+/* Fondo: degradado profundo, auroras en movimiento y rejilla en perspectiva */
+body{background:var(--nx-bg)!important;color:var(--nx-text);font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;position:relative;isolation:isolate}
+body::before{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(40% 35% at 20% 20%,rgba(139,92,255,.35),transparent 70%),
+    radial-gradient(35% 30% at 80% 15%,rgba(255,63,216,.22),transparent 70%),
+    radial-gradient(45% 40% at 70% 85%,rgba(62,240,255,.18),transparent 70%),
+    radial-gradient(30% 30% at 15% 85%,rgba(255,194,74,.10),transparent 70%);
+  filter:blur(20px);animation:nx-aurora 26s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;left:-50%;right:-50%;bottom:-10%;height:55vh;z-index:-1;pointer-events:none;opacity:.35;
+  background:
+    linear-gradient(rgba(62,240,255,.45) 1px,transparent 1px) 0 0/100% 46px,
+    linear-gradient(90deg,rgba(139,92,255,.45) 1px,transparent 1px) 0 0/46px 100%;
+  transform:perspective(420px) rotateX(62deg);transform-origin:50% 100%;
+  -webkit-mask-image:linear-gradient(to top,#000 0%,transparent 85%);mask-image:linear-gradient(to top,#000 0%,transparent 85%);
+  animation:nx-grid 6s linear infinite}
+@keyframes nx-aurora{0%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}50%{transform:translate3d(-4%,3%,0) rotate(8deg) scale(1.08)}100%{transform:translate3d(3%,-3%,0) rotate(-6deg) scale(1.04)}}
+@keyframes nx-grid{to{background-position:0 46px,0 0}}
+
+/* Paneles de cristal con borde de neón giratorio */
+#quiz-container,.card,#final-card{position:relative;background:var(--nx-glass)!important;border:1px solid var(--nx-line)!important;
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
+  box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)!important;border-radius:18px!important}
+#quiz-container::before,#final-card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:conic-gradient(from var(--nx-ang),transparent 0 55%,var(--nx-cyan) 68%,var(--nx-pink) 80%,var(--nx-violet) 90%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:nx-spin 7s linear infinite;opacity:.9}
+@keyframes nx-spin{to{--nx-ang:360deg}}
+#quiz-container{animation:nx-rise .7s var(--nx-ease) both}
+aside#dashboard .card{animation:nx-rise .7s var(--nx-ease) both}
+aside#dashboard .card:nth-child(2){animation-delay:.08s}
+aside#dashboard .card:nth-child(3){animation-delay:.16s}
+@keyframes nx-rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+
+/* Título con degradado animado y brillo */
+h1{background:linear-gradient(90deg,#fff 0%,var(--nx-cyan) 25%,var(--nx-pink) 50%,var(--nx-amber) 75%,#fff 100%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;
+  text-shadow:none!important;filter:drop-shadow(0 0 14px rgba(62,240,255,.35));letter-spacing:.06em!important;text-transform:uppercase;
+  animation:nx-shine 9s linear infinite}
+@keyframes nx-shine{to{background-position:250% 0}}
+
+/* Marcador en vivo */
+#live-stats-container{background:rgba(8,6,22,.65)!important;border:1px solid var(--nx-line)!important;border-radius:14px!important;padding:10px!important}
+#live-stats-container .stat-item{padding:2px 10px;border-radius:999px;transition:background .3s}
+#live-stats-container strong{font-variant-numeric:tabular-nums;font-size:1.05em}
+#live-correct{color:var(--nx-green);text-shadow:0 0 10px rgba(61,255,168,.6)}
+#live-incorrect{color:var(--nx-red);text-shadow:0 0 10px rgba(255,77,109,.6)}
+#live-skipped{color:var(--nx-amber);text-shadow:0 0 10px rgba(255,194,74,.6)}
+#live-score{color:var(--nx-cyan);text-shadow:0 0 10px rgba(62,240,255,.6)}
+#question-counter{color:var(--nx-cyan)!important;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem!important}
+
+/* Pregunta y opciones */
+#question-text{font-size:1.22rem!important;line-height:1.45;letter-spacing:.01em;text-shadow:0 0 18px rgba(139,92,255,.35)!important}
+.option{position:relative;overflow:hidden;background:var(--nx-glass-2)!important;border:1px solid rgba(139,92,255,.35)!important;border-radius:14px!important;
+  padding:14px 16px 14px 18px!important;transition:transform .25s var(--nx-ease),border-color .25s,box-shadow .25s,background .25s!important}
+.option::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--nx-cyan),var(--nx-pink));
+  transform:scaleY(0);transform-origin:top;transition:transform .3s var(--nx-ease)}
+.option::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.08) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s var(--nx-ease)}
+.option:not(.disabled):hover{transform:translateX(4px);border-color:var(--nx-cyan)!important;box-shadow:0 0 0 1px rgba(62,240,255,.25),0 0 22px rgba(62,240,255,.22)!important;background:rgba(36,26,78,.85)!important}
+.option:hover::before,.option:not(.disabled):has(input:checked)::before{transform:scaleY(1)}
+.option:hover::after{transform:translateX(120%)}
+.option:not(.disabled):not(.option-correct):not(.option-incorrect):has(input:checked){border-color:var(--nx-pink)!important;background:linear-gradient(90deg,rgba(255,63,216,.16),rgba(139,92,255,.12))!important;
+  box-shadow:0 0 0 1px rgba(255,63,216,.35),0 0 26px rgba(255,63,216,.25)!important}
+.option input[type=radio]{accent-color:var(--nx-pink)}
+.option.option-correct{background:linear-gradient(90deg,rgba(61,255,168,.18),rgba(61,255,168,.06))!important;border-color:var(--nx-green)!important;
+  box-shadow:0 0 0 1px rgba(61,255,168,.4),0 0 26px rgba(61,255,168,.3)!important;animation:nx-pulse-ok 1.6s ease-in-out 2}
+.option.option-incorrect{background:linear-gradient(90deg,rgba(255,77,109,.18),rgba(255,77,109,.05))!important;border-color:var(--nx-red)!important;
+  box-shadow:0 0 22px rgba(255,77,109,.28)!important;animation:nx-shake .45s ease-in-out}
+.option.disabled{transform:none!important;opacity:.75}
+@keyframes nx-pulse-ok{50%{box-shadow:0 0 0 1px rgba(61,255,168,.6),0 0 40px rgba(61,255,168,.45)}}
+@keyframes nx-shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+
+/* Botones: cristal, brillo que barre y relieve suave */
+button:not(.pill),.btn-help,.agente-home-link{position:relative;overflow:hidden;border-radius:12px!important;letter-spacing:.03em;
+  transition:transform .2s var(--nx-ease),box-shadow .25s,filter .25s!important}
+button:not(.pill)::after,.btn-help::after,.agente-home-link::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .7s var(--nx-ease)}
+button:not(.pill):hover::after,.btn-help:hover::after,.agente-home-link:hover::after{left:130%}
+button:not(.pill){background:linear-gradient(135deg,#5b2bff,#b12cff)!important;box-shadow:0 6px 20px rgba(139,92,255,.45),inset 0 1px 0 rgba(255,255,255,.25)!important;text-shadow:none!important}
+button:not(.pill):hover{transform:translateY(-2px)!important;box-shadow:0 10px 28px rgba(177,44,255,.55),0 0 22px rgba(255,63,216,.35),inset 0 1px 0 rgba(255,255,255,.3)!important}
+button:not(.pill):active{transform:translateY(0) scale(.98)!important}
+button.btn-amber:not(.pill),.btn-amber{background:linear-gradient(135deg,#ff7a18,#ffb800)!important;box-shadow:0 6px 20px rgba(255,150,30,.45),inset 0 1px 0 rgba(255,255,255,.3)!important}
+button.btn-blue:not(.pill),.btn-blue{background:linear-gradient(135deg,#0072ff,#00d4ff)!important;box-shadow:0 6px 20px rgba(0,180,255,.45),inset 0 1px 0 rgba(255,255,255,.3)!important}
+button.btn-red:not(.pill),.btn-red{background:linear-gradient(135deg,#ff2e63,#ff6a3d)!important;box-shadow:0 6px 20px rgba(255,46,99,.45),inset 0 1px 0 rgba(255,255,255,.3)!important}
+.btn-help{background:linear-gradient(135deg,rgba(62,240,255,.18),rgba(139,92,255,.35))!important;border:1px solid rgba(62,240,255,.45)!important;
+  box-shadow:0 0 18px rgba(62,240,255,.18)!important}
+.btn-help:hover{box-shadow:0 0 26px rgba(62,240,255,.4)!important}
+.agente-home-link{backdrop-filter:blur(8px);border-color:rgba(62,240,255,.55)!important;box-shadow:0 0 16px rgba(62,240,255,.2)!important}
+.agente-home-link.agente-next-link{border-color:rgba(255,194,74,.7)!important;box-shadow:0 0 16px rgba(255,194,74,.22)!important;
+  background:linear-gradient(135deg,rgba(255,150,30,.22),rgba(255,63,216,.18))!important;animation:nx-beckon 3.2s ease-in-out infinite}
+@keyframes nx-beckon{50%{box-shadow:0 0 26px rgba(255,194,74,.45)}}
+
+/* Panel lateral */
+/* Anillo de progreso: trazo con degradado (lo pone el script visual), halo redondo y órbita que gira */
+.ring{isolation:isolate}
+.ring svg,.ring svg circle{filter:none!important}
+.ring svg circle:not(#ring-progress){stroke:rgba(139,92,255,.16)!important;stroke-width:7!important}
+.ring svg circle#ring-progress{stroke-width:7!important;transition:stroke-dashoffset .8s var(--nx-ease)}
+.ring::before{content:"";position:absolute;inset:12px;border-radius:50%;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle,rgba(62,240,255,.12) 0%,rgba(139,92,255,.08) 45%,transparent 70%);
+  box-shadow:0 0 28px rgba(62,240,255,.20),0 0 52px rgba(139,92,255,.16),inset 0 0 18px rgba(62,240,255,.10)}
+.ring::after{content:"";position:absolute;inset:-7px;border-radius:50%;pointer-events:none;
+  border:1px dashed rgba(62,240,255,.35);border-left-color:transparent;border-right-color:rgba(255,63,216,.35);
+  animation:nx-orbit 16s linear infinite}
+@keyframes nx-orbit{to{transform:rotate(360deg)}}
+.ring .label span{font-size:1.55rem;font-weight:900;letter-spacing:.02em;font-variant-numeric:tabular-nums;
+  background:linear-gradient(135deg,#fff,var(--nx-cyan) 60%,var(--nx-pink));-webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 8px rgba(62,240,255,.35))}
+.badge{border-radius:12px!important;background:rgba(8,6,22,.55);transition:transform .25s var(--nx-ease),box-shadow .25s}
+.badge:hover{transform:translateY(-2px)}
+.badge.ok{box-shadow:inset 0 0 18px rgba(61,255,168,.12)}.badge.ko{box-shadow:inset 0 0 18px rgba(255,77,109,.12)}
+.badge.sk{box-shadow:inset 0 0 18px rgba(255,194,74,.12)}.badge.sc{box-shadow:inset 0 0 18px rgba(62,240,255,.12)}
+.pill{border-radius:10px!important;background:rgba(14,10,34,.7)!important;transition:transform .2s var(--nx-ease),box-shadow .2s,border-color .2s}
+.pill:hover{transform:translateY(-2px) scale(1.05);border-color:var(--nx-cyan)!important}
+.pill.ok{box-shadow:0 0 10px rgba(61,255,168,.3)}.pill.ko{box-shadow:0 0 10px rgba(255,77,109,.3)}.pill.sk{box-shadow:0 0 10px rgba(255,194,74,.3)}
+.pill.cur{outline:none!important;border-color:var(--nx-cyan)!important;box-shadow:0 0 0 2px rgba(62,240,255,.6),0 0 18px rgba(62,240,255,.5)!important;animation:nx-blink 1.8s ease-in-out infinite}
+@keyframes nx-blink{50%{box-shadow:0 0 0 2px rgba(62,240,255,.25),0 0 8px rgba(62,240,255,.2)}}
+
+/* Respuesta, explicación y resultados */
+#score-breakdown .pill{display:inline-flex!important;width:auto!important;min-height:0!important;padding:3px 12px!important;margin-right:6px;vertical-align:middle;border-radius:999px!important;animation:none!important;font-size:.8rem!important;letter-spacing:.04em}
+#feedback-container:not(.hidden){animation:nx-rise .45s var(--nx-ease) both;border-radius:14px!important;backdrop-filter:blur(8px)}
+.feedback-correct{box-shadow:0 0 26px rgba(61,255,168,.22)!important}
+.feedback-incorrect{box-shadow:0 0 26px rgba(255,77,109,.22)!important}
+#score-container{background:var(--nx-glass)!important;border:1px solid var(--nx-line)!important;border-radius:18px!important;animation:nx-rise .6s var(--nx-ease) both}
+#final-score,#final-score-big{animation:nx-glow 2.4s ease-in-out infinite}
+@keyframes nx-glow{50%{filter:brightness(1.25) drop-shadow(0 0 18px currentColor)}}
+#score-breakdown{border-color:var(--nx-line)!important;border-radius:14px!important;background:rgba(8,6,22,.45)}
+.breakdown-item .explanation{background:rgba(139,92,255,.08)!important;border-left:3px solid var(--nx-violet);border-radius:8px!important}
+#final-overlay{background:radial-gradient(60% 50% at 50% 0%,rgba(139,92,255,.35),transparent 70%),radial-gradient(60% 50% at 50% 100%,rgba(255,63,216,.25),transparent 70%),rgba(5,4,14,.94)!important;
+  backdrop-filter:blur(6px)}
+#final-overlay:not(.hidden) #final-card{animation:nx-pop .6s var(--nx-ease) both}
+@keyframes nx-pop{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:none}}
+.toast{border-radius:14px!important;backdrop-filter:blur(10px);border-color:rgba(62,240,255,.45)!important}
+
+/* Entrada animada de cada pregunta (la activa el script visual) */
+.nx-in{animation:nx-slide .45s var(--nx-ease) both}
+#options-container.nx-in>*{animation:nx-slide .45s var(--nx-ease) both}
+#options-container.nx-in>*:nth-child(2){animation-delay:.05s}
+#options-container.nx-in>*:nth-child(3){animation-delay:.1s}
+#options-container.nx-in>*:nth-child(4){animation-delay:.15s}
+@keyframes nx-slide{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+
+/* Barra de desplazamiento */
+html{scrollbar-color:var(--nx-violet) transparent}
+
+/* Accesibilidad: sin movimiento si el sistema lo pide */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media print{body::before,body::after,#quiz-container::before{display:none!important}h1{color:#000!important;-webkit-text-fill-color:#000;background:none}}
+    /* <</TEMA-NEON>> */
+  </style>
+</head>
+<body>
+  <aside id="dashboard" aria-label="Panel de control del examen">
+    <div class="card">
+        <div class="ring" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="10"></circle><circle id="ring-progress" cx="60" cy="60" r="52" fill="none" stroke="var(--cyan)" stroke-width="10" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="327" style="filter:drop-shadow(0 0 6px var(--primary-shadow, .8))"></circle></svg>
+            <div class="label"><span id="ring-label">0%</span></div>
+        </div>
+        <div class="row"><span class="muted">Pregunta</span><strong id="ring-step">1 / 0</strong></div>
+        <div class="row"><span class="muted">Precisión</span><strong id="ring-acc">0%</strong></div>
+</div>
+    <div class="card">
+      <div class="stat-grid">
+        <div class="badge ok">Aciertos <span id="s-ok">0</span></div>
+        <div class="badge ko">Fallos <span id="s-ko">0</span></div>
+        <div class="badge sk">Omitidas <span id="s-sk">0</span></div>
+        <div class="badge sc">Puntuación <span id="s-sc">0.00</span></div>
+      </div>
+    </div>
+    <div class="card">
+        <div id="mini-nav" class="navigator" aria-label="Estado de preguntas"></div>
+    </div>
+  </aside>
+
+  <main>
+    <section id="quiz-container" role="region" aria-label="Examen">
+      <nav class="agente-test-toolbar" aria-label="Navegacion del test">
+        <a class="agente-home-link" href="../../../index.html" aria-label="Volver al inicio del plan de estudio">⌂ INICIO</a>
+        <!-- <<MEJORAS-EVA>> -->
+      </nav>
+      <h1>GESTIÓN FINANCIERA - TEMA 09</h1>
+      <div id="live-stats-container" aria-live="polite">
+        <span class="stat-item">Aciertos: <strong id="live-correct" class="stat-correct">0</strong></span>
+        <span class="stat-item">Fallos: <strong id="live-incorrect" class="stat-incorrect">0</strong></span>
+        <span class="stat-item">Omitidas: <strong id="live-skipped" class="stat-skipped">0</strong></span>
+        <span class="stat-item">Puntuación: <strong id="live-score" class="stat-score">0.00</strong></span>
+      </div>
+      <div id="question-counter"></div>
+      <div id="question-text"></div>
+      <div id="options-container" role="radiogroup" aria-label="Opciones de respuesta"></div>
+      <div id="timer-bar" class="hidden"><div id="timer-fill"></div></div>
+      <div id="feedback-container" class="hidden" aria-live="polite"></div>
+      <div id="navigation-buttons">
+        <button id="submit-btn">Responder</button>
+        <button id="skip-btn" class="btn-amber">Pasar Pregunta</button>
+        <button id="next-btn" class="hidden btn-blue">Siguiente Pregunta</button>
+        <button id="restart-btn" class="hidden btn-blue">Reiniciar Examen</button>
+        
+<a href="https://notebooklm.google.com/notebook/699ef97e-a8a7-4a2a-b963-1327cb258d70/preview" target="_blank" aria-label="Resolver dudas con IA" class="btn-help">
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 5.25h.008v.008H12v-.008Z" />
+  </svg>
+  <span>... Pregúntame si tienes dudas</span>
+</a>
+
+      </div>
+      <div id="score-container" class="hidden" aria-live="polite">
+        <h2>¡Examen finalizado!</h2>
+        <p>Aciertos: <strong id="counts-correct">0</strong></p>
+        <p>Fallos: <strong id="counts-incorrect">0</strong></p>
+        <p>Omitidas: <strong id="counts-skipped">0</strong></p>
+        <p>Tu puntuación final es: <strong id="final-score">0.00</strong></p>
+        <div id="score-breakdown"></div>
+        <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button id="restart-btn-2">Reiniciar</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="final-overlay" class="hidden" role="dialog" aria-modal="true">
+    <div id="final-card">
+      <div id="final-title">Resultado del examen</div>
+      <div id="final-score-big" class="grade-cyan">0.00</div>
+      <div id="final-msg">Buen trabajo.</div>
+      <div id="final-actions">
+        <a class="agente-home-link" href="../../../index.html">⌂ INICIO</a>
+        <button id="ovl-restart" class="btn-red">Reiniciar</button>
+        <button id="ovl-close">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="../../../js/config.js"></script><script src="../../../js/clase.js"></script>
+  <script type="application/json" id="quiz-data">
+{
+  "title": "GESTIÓN FINANCIERA - TEMA 09",
+  "items": [
+    {
+      "question": "Según el texto, ¿cuál es la definición esencial de un préstamo?",
+      "options": [
+        "Una operación financiera entre dos partes donde una, el prestamista, presta dinero a la otra, el prestatario, quien se compromete a devolver el capital más los intereses en un periodo determinado.",
+        "Una operación donde el prestatario otorga dinero al prestamista, quien se compromete a devolver el capital.",
+        "Una operación donde el capital se devuelve sin intereses a lo largo del tiempo.",
+        "Una operación donde solo se pagan intereses, sin devolver el capital original."
+      ],
+      "correctAnswer": 0,
+      "explanation": "El préstamo consiste en una operación financiera donde el prestamista otorga dinero al prestatario, quien se compromete a devolver el capital más los intereses. Fundamento: Página 5, sección 2."
+    },
+    {
+      "question": "¿Cuál de las siguientes afirmaciones describe correctamente los 'Términos amortizativos (as)' en el cálculo financiero?",
+      "options": [
+        "La suma total de todos los pagos de amortización de capital.",
+        "Pagos de cada uno de los períodos, destinados a pagar los intereses y amortizar el capital.",
+        "La parte del pago destinada únicamente a amortizar el capital.",
+        "El capital restante por amortizar en un período dado."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Los términos amortizativos (as) son los pagos de cada período, destinados a cubrir tanto los intereses como la amortización del capital. Fundamento: Página 5, sección 2.1."
+    },
+    {
+      "question": "¿Cómo se calcula la 'Cuota de interés (Is)' en un préstamo según los elementos para el cálculo financiero?",
+      "options": [
+        "Se calcula sobre el capital pendiente en cada periodo (Cs-1).",
+        "Se calcula sobre el capital inicial (C0) del préstamo.",
+        "Se calcula sobre el capital amortizado en el período anterior (Ms-1).",
+        "Se calcula como un porcentaje fijo del importe total del préstamo, sin considerar el capital pendiente."
+      ],
+      "correctAnswer": 0,
+      "explanation": "La cuota de interés (Is) se calcula sobre el capital pendiente en cada período (Cs-1). Fundamento: Página 5, sección 2.1."
+    },
+    {
+      "question": "¿Cuál es la fórmula para calcular el 'Capital amortizado (Ms)' en el cálculo financiero de un préstamo?",
+      "options": [
+        "Cs = Cs-1 - As",
+        "Ms = C0 - Cs",
+        "Is = Cs-1 * i",
+        "as = Is + As"
+      ],
+      "correctAnswer": 1,
+      "explanation": "El capital amortizado (Ms) se calcula restando al capital inicial (C0) el capital pendiente (Cs). Fundamento: Página 6, sección 2.1."
+    },
+    {
+      "question": "¿Cuál es el propósito principal de la tabla de amortización en la gestión financiera de un préstamo?",
+      "options": [
+        "Calcular el interés total que se pagará al final del préstamo.",
+        "Determinar el capital inicial del préstamo antes de iniciar los pagos.",
+        "Facilitar la recogida de datos y la realización de los cálculos para la amortización del préstamo.",
+        "Clasificar los préstamos en diferentes categorías según su tipo de interés."
+      ],
+      "correctAnswer": 2,
+      "explanation": "La tabla de amortización se utiliza para facilitar la recogida de los datos y la realización de los cálculos relacionados con la amortización del préstamo. Fundamento: Página 6, sección 3."
+    },
+    {
+      "question": "¿Cuál de las siguientes opciones NO se clasifica como una forma de devolver o reembolsar el dinero en un préstamo, según el documento?",
+      "options": [
+        "Reembolso único.",
+        "Pagos que conforman una renta.",
+        "Cuotas de interés decrecientes.",
+        "Préstamo simple."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Las cuotas de interés decrecientes son una característica que puede presentarse en algunos métodos, no una clasificación de las formas de reembolso de un préstamo. Los métodos de reembolso mencionados son Reembolso único y Pagos que conforman una renta. Fundamento: Página 6, sección 3.2."
+    },
+    {
+      "question": "En una operación de 'préstamo simple', ¿cuándo se devuelven tanto el capital como los intereses?",
+      "options": [
+        "Ambos se devuelven a la vez, coincidiendo con la cancelación del préstamo.",
+        "Los intereses se pagan periódicamente a lo largo de la vida del préstamo, y el capital al final.",
+        "Ambos se pagan en cuotas constantes y periódicas desde el inicio hasta el final del préstamo.",
+        "Solo se devuelve el capital; los intereses se deducen del monto inicial prestado."
+      ],
+      "correctAnswer": 0,
+      "explanation": "En un préstamo simple, tanto el capital como los intereses se devuelven a la vez, coincidiendo con la cancelación del préstamo. Fundamento: Página 7, sección 4.1."
+    },
+    {
+      "question": "Una característica distintiva del 'Sistema americano' de amortización es que:",
+      "options": [
+        "Tanto el capital como los intereses se devuelven al final del período.",
+        "El capital se devuelve en plazos periódicos, mientras que los intereses se pagan al final.",
+        "Tanto el capital como los intereses se pagan en términos amortizativos constantes.",
+        "El capital se devuelve íntegramente en el momento de la cancelación del préstamo, pero los intereses se pagan en cada uno de los períodos."
+      ],
+      "correctAnswer": 3,
+      "explanation": "En el sistema americano, el capital se devuelve íntegramente en el momento de la cancelación, pero los intereses se van pagando en cada uno de los períodos. Fundamento: Página 7, sección 4.2."
+    },
+    {
+      "question": "En el 'Método de cuotas de amortización constantes', ¿cómo se comportan las cuotas de interés a lo largo de los períodos?",
+      "options": [
+        "Son constantes, ya que la amortización de capital es constante.",
+        "Son decrecientes, porque se calculan sobre el capital pendiente que va disminuyendo.",
+        "Son crecientes, debido al efecto del interés compuesto.",
+        "Se pagan únicamente al final del préstamo, acumulándose durante los períodos."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Las cuotas de interés son decrecientes porque se calculan sobre el capital pendiente de amortizar, el cual va decreciendo con cada pago periódico. Fundamento: Página 9, sección 6."
+    },
+    {
+      "question": "En el 'Método de cuotas de amortización constantes', ¿cuál es la fórmula para calcular la cuota de amortización (A)?",
+      "options": [
+        "A = C0 * n",
+        "A = C0 * (n - s)",
+        "A = C0 / n",
+        "A = Is + as"
+      ],
+      "correctAnswer": 2,
+      "explanation": "La cuota de amortización (A) se calcula como el capital inicial (C0) dividido por el número de períodos (n), es decir, A = C0 / n. Fundamento: Página 9, sección 6."
+    },
+    {
+      "question": "En el 'Método francés' de amortización, ¿qué elemento permanece constante a lo largo de la vida del préstamo?",
+      "options": [
+        "Las cuotas de amortización del capital (Ak).",
+        "Las cuotas de interés (Ik).",
+        "El capital amortizado (Mk).",
+        "Los términos amortizativos (ak)."
+      ],
+      "correctAnswer": 3,
+      "explanation": "En el método francés, los términos amortizativos (ak) son constantes a lo largo de la vida del préstamo. Fundamento: Página 9, sección 7."
+    },
+    {
+      "question": "¿Cómo evoluciona la relación entre la cuota de intereses y la cuota de amortización en el Método francés?",
+      "options": [
+        "Las cuotas de interés son siempre mayores que las cuotas de amortización.",
+        "Las cuotas de amortización son siempre mayores que las cuotas de interés.",
+        "Al principio, la cuota de intereses es mayor que la de amortización, pero esta relación se invierte al avanzar en el préstamo.",
+        "Ambas cuotas permanecen constantes e iguales a lo largo de todo el período del préstamo."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Al principio, la cuota de intereses es mayor a la de amortización, pero conforme avanza el préstamo, esta relación se invierte y la cuota de amortización llega a ser mayor. Fundamento: Página 10, sección 7."
+    },
+    {
+      "question": "¿Qué característica define el arrendamiento financiero o leasing, según lo estudiado previamente?",
+      "options": [
+        "Es un tipo de préstamo a corto plazo para adquirir activos.",
+        "Es un contrato de alquiler de un bien sin ninguna opción de compra futura.",
+        "Es un arrendamiento con opción de compra al final del contrato.",
+        "Es una forma de financiación propia o de capital de la empresa."
+      ],
+      "correctAnswer": 2,
+      "explanation": "El arrendamiento financiero (leasing) se define como un arrendamiento con opción de compra. Fundamento: Página 10, sección 8."
+    },
+    {
+      "question": "En el arrendamiento financiero donde todas las cuotas son iguales, ¿cuál es la fórmula para el valor al contado del bien (Vc)?",
+      "options": [
+        "Vc = k * a n¬i",
+        "Vc = k / a n+1¬i",
+        "Vc = k * (1+i)^n",
+        "Vc = k * a n+1¬i"
+      ],
+      "correctAnswer": 3,
+      "explanation": "Cuando todas las cuotas son iguales en un arrendamiento financiero, el valor al contado del bien (Vc) se calcula como k multiplicado por a n+1¬i. Fundamento: Página 11, sección 8.1."
+    },
+    {
+      "question": "Si en un arrendamiento financiero la opción de compra (Vr) no coincide con el resto de los pagos, ¿cuál es la fórmula para el valor al contado (Vc)?",
+      "options": [
+        "Vc = k * a n¬i + Vr * (1+i)^-n",
+        "Vc = k * a n+1¬i",
+        "Vc = k0 + k * a n¬i",
+        "Vc = k0 + k * a n-1¬i + OC * (1+i)^-n"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Cuando la opción de compra (Vr) no coincide con el resto de los pagos, la fórmula para el valor al contado (Vc) es Vc = k * a n¬i + Vr * (1+i)^-n. Fundamento: Página 11, sección 8.2."
+    },
+    {
+      "question": "En un arrendamiento financiero donde la cuota inicial (k0) no coincide con el resto de los pagos, ¿cuál es la expresión gráfica de Vc?",
+      "options": [
+        "Vc = k * a n+1¬i",
+        "Vc = k0 + k * a n¬i",
+        "Vc = k * a n¬i + Vr * (1+i)^-n",
+        "Vc = k0 + k * a n-1¬i + OC * (1+i)^-n"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Si la cuota inicial (k0) no coincide con el resto de pagos, la fórmula para el valor al contado (Vc) es Vc = k0 + k * a n¬i. Fundamento: Página 11, sección 8.3."
+    },
+    {
+      "question": "Cuando ni la opción de compra (OC) ni la cuota inicial (k0) coinciden con el resto de los pagos en un arrendamiento financiero, ¿cuál es la expresión para el valor al contado (Vc)?",
+      "options": [
+        "Vc = k * a n+1¬i",
+        "Vc = k * a n¬i + Vr * (1+i)^-n",
+        "Vc = k0 + k * a n¬i",
+        "Vc = k0 + k * a n-1¬i + OC * (1+i)^-n"
+      ],
+      "correctAnswer": 3,
+      "explanation": "Si ni la opción de compra ni la cuota inicial coinciden con el resto de pagos, la fórmula para Vc es Vc = k0 + k * a n-1¬i + OC * (1+i)^-n. Fundamento: Página 12, sección 8.4."
+    },
+    {
+      "question": "En la aplicación del cálculo financiero al empréstito, ¿qué representa la variable 'V'?",
+      "options": [
+        "El precio de emisión de un título, es decir, la cantidad realmente pagada por el obligacionista cuando adquiere el título.",
+        "El valor nominal de un título en el mercado.",
+        "El número de títulos que han sido emitidos por la entidad.",
+        "La prima de emisión, que es la diferencia entre el valor nominal y el precio de emisión."
+      ],
+      "correctAnswer": 0,
+      "explanation": "La variable 'V' representa el precio de emisión de un título, la cantidad realmente pagada por el obligacionista cuando adquiere el título. Fundamento: Página 12, sección 9."
+    },
+    {
+      "question": "¿Cómo se calcula la 'prima de emisión (Pe)' de un título de empréstito?",
+      "options": [
+        "Multiplicando el valor nominal (C) por el número de títulos emitidos (N1).",
+        "Multiplicando el precio de emisión (V) por el número de títulos emitidos (N1).",
+        "Multiplicando el valor nominal (C) por el tipo de interés del empréstito (i).",
+        "Restando el precio de emisión (V) al valor nominal (C)."
+      ],
+      "correctAnswer": 3,
+      "explanation": "La prima de emisión (Pe) se calcula restando el precio de emisión (V) al valor nominal (C), es decir, Pe = C - V. Fundamento: Página 12, sección 9."
+    },
+    {
+      "question": "Según el documento, ¿qué tipo de empréstito, atendiendo al pago de intereses, se menciona como 'muy poco utilizado'?",
+      "options": [
+        "Prepagable.",
+        "Pospagable.",
+        "Acumulados o cupón cero.",
+        "Tipo I."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Al clasificar los empréstitos atendiendo al pago de intereses, se menciona que los prepagables son muy poco utilizados. Fundamento: Página 13, sección 9.1."
+    },
+    {
+      "question": "¿Qué características definen a un empréstito de 'Tipo I'?",
+      "options": [
+        "El término amortizativo (a) es constante y el tipo de interés (i) es variable.",
+        "Tanto los términos amortizativos (a) como el tipo de interés (i) son constantes.",
+        "El término amortizativo (a) es variable y el tipo de interés (i) es constante.",
+        "Tanto los términos amortizativos (a) como el tipo de interés (i) son variables."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Un empréstito de Tipo I se caracteriza porque tanto los términos amortizativos (a) como el tipo de interés (i) son constantes. Fundamento: Página 13, sección 9.1 y 10.1."
+    },
+    {
+      "question": "En un empréstito de 'Tipo II', ¿cómo se comportan los términos amortizativos y el tipo de interés?",
+      "options": [
+        "Ambos son constantes.",
+        "Los términos amortizativos son constantes, mientras que el tipo de interés es variable.",
+        "Los términos amortizativos son variables, mientras que el tipo de interés es constante.",
+        "Ambos son variables."
+      ],
+      "correctAnswer": 2,
+      "explanation": "En un empréstito de Tipo II, el tipo de interés se mantiene constante, pero los términos amortizativos son variables. Fundamento: Página 13, sección 9.1 y 10.2."
+    },
+    {
+      "question": "¿Cuál es la característica principal de un empréstito de 'Tipo III'?",
+      "options": [
+        "Solo la tasa de interés es variable, manteniendo los términos amortizativos constantes.",
+        "Los términos amortizativos y la tasa de interés son ambos constantes.",
+        "Solo los términos amortizativos son variables, manteniendo la tasa de interés constante.",
+        "Tanto los términos amortizativos (a) como el tipo de interés (i) son variables."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Un empréstito de Tipo III se define por el caso en que tanto los términos amortizativos (a) como el tipo de interés (i) son variables. Fundamento: Página 13, sección 9.1 y 10.3."
+    },
+    {
+      "question": "Para un 'Empréstito Puro con pago de intereses pospagables Tipo I', ¿cuál es la fórmula para calcular el número de títulos amortizados en cada período (Mk+1)?",
+      "options": [
+        "Mk+1 = N1 - mk",
+        "Mk+1 = M1 * (1+i)^k",
+        "Mk+1 = M1 * sk¬i",
+        "Mk+1 = N1 / sk¬i"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Para un empréstito Tipo I, la fórmula para calcular el número de títulos amortizados en cada período es M k+1 = M 1 * (1+i) k. Fundamento: Página 14, sección 10.1."
+    },
+    {
+      "question": "¿Cómo se calcula el 'Cupón por títulos en circulación' en un empréstito?",
+      "options": [
+        "Multiplicando el valor nominal (C) por el tipo de interés (i) y el número de títulos emitidos (N1).",
+        "Multiplicando el valor nominal (C) por el número de obligaciones amortizadas (Mk).",
+        "Multiplicando el valor nominal (C) por el tipo de interés (i) y el número de títulos vivos en circulación (Nk).",
+        "Simplemente multiplicando el valor nominal (C) por el tipo de interés (i)."
+      ],
+      "correctAnswer": 2,
+      "explanation": "El 'Cupón por títulos en circulación' se calcula como C * i * N k, donde C es el valor nominal, i el tipo de interés y N k el número de títulos vivos en circulación. Fundamento: Página 14, sección 10.1."
+    },
+    {
+      "question": "En un 'Empréstito Puro Tipo I', ¿cuál de las siguientes es una forma de calcular los títulos vivos a principio del período k+1 (Nk+1) utilizando el 'Método retrospectivo' por títulos amortizados?",
+      "options": [
+        "Nk+1 = N1 - mk",
+        "Nk+1 = M k+1 * sn-k¬i",
+        "Nk+1 = Nk - M1 * sk¬i",
+        "Nk+1 = a * an-k¬i"
+      ],
+      "correctAnswer": 0,
+      "explanation": "El método retrospectivo para calcular los títulos vivos a principio de k+1 (Nk+1) es N k+1 = N 1 -m k, donde m k es el total de títulos amortizados. Fundamento: Página 14, sección 10.1."
+    },
+    {
+      "question": "En un 'Empréstito Puro Tipo II', ¿qué característica permanece constante mientras los términos amortizativos son variables?",
+      "options": [
+        "El capital amortizado total del empréstito.",
+        "El número de títulos amortizados en cada período.",
+        "El precio de emisión de cada título.",
+        "El tipo de interés del empréstito."
+      ],
+      "correctAnswer": 3,
+      "explanation": "En el empréstito Puro Tipo II, el tipo de interés (i) se mantiene constante, mientras que los términos amortizativos (a) son variables. Fundamento: Página 14, sección 10.2."
+    },
+    {
+      "question": "Para un 'Empréstito Tipo III', ¿cuál es la fórmula del término amortizativo 'a'?",
+      "options": [
+        "a = C * i * N1",
+        "a = C * i * N1 + C * M1",
+        "a = c * i * N k + c * M k",
+        "a = C * Nk"
+      ],
+      "correctAnswer": 2,
+      "explanation": "En un empréstito Tipo III, la fórmula del término amortizativo es a = c * i * N k + c * M k. Fundamento: Página 15, sección 10.3."
+    },
+    {
+      "question": "En un 'Empréstito Tipo III', ¿cómo se calcula el total de títulos amortizados (mk)?",
+      "options": [
+        "mk = N1 - Nk+1",
+        "mk = M1 + M2 + ... + Mk",
+        "mk = M1 * sk¬i",
+        "mk = Nk+1"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Para el empréstito Tipo III, el total de títulos amortizados (mk) se calcula como N 1 - N k+1. Fundamento: Página 15, sección 10.3."
+    },
+    {
+      "question": "En el contexto de un préstamo, ¿quién es la persona física o jurídica que recibe el dinero y se compromete a devolverlo?",
+      "options": [
+        "El Prestamista.",
+        "El Prestatario.",
+        "El Interés.",
+        "El Capital Inicial."
+      ],
+      "correctAnswer": 1,
+      "explanation": "El prestatario es la persona física o jurídica que recibe el dinero y se compromete a devolverlo en el plazo acordado. Fundamento: Página 5, sección 2."
+    }
+  ]
+}
+</script>
+  <script>
+
+    function readEmbeddedJSON(){
+      try{
+        const source=document.getElementById("quiz-data");
+        if(!source) return null;
+        let rawText=(source.textContent||source.innerHTML||"").trim();
+        if(rawText.includes("&quot;") || rawText.includes("&amp;")){
+          const txt=document.createElement("textarea");
+          txt.innerHTML=rawText;
+          rawText=txt.value;
+        }
+        const payload=JSON.parse(rawText);
+        if(!payload || !Array.isArray(payload.items) || payload.items.length===0) return null;
+        const title=payload.title||"Examen Online";
+        const heading=document.querySelector("h1");
+        if(heading && title) heading.textContent=title;
+        if(title) document.title=title+" · Examen Online";
+        const validItems=payload.items.map((item,index)=>({
+          id:index,
+          question:String(item.question||""),
+          options:Array.isArray(item.options)?item.options.map(String):[],
+          correctAnswer:Number(item.correctAnswer),
+          explanation:String(item.explanation||"")
+        })).filter(item=>item.question && item.options.length>0 && Number.isInteger(item.correctAnswer) && item.correctAnswer>=0 && item.correctAnswer<item.options.length);
+
+        return validItems.length>0 ? validItems : null;
+      }catch(error){
+        console.warn("JSON embebido invalido",error);
+        return null;
+      }
+    }
+
+    
+
+    let quizData=readEmbeddedJSON()||[{question:"Demo. Sustituye el JSON embebido.",options:["Opción A","Opción B"],correctAnswer:0,explanation:""}];
+    const settings={penaltyMode:"auto",customT:3,timerEnabled:false,timerSeconds:60,shuffleQ:false,shuffleO:false,autoExplain:true};
+    const maxScore=10,totalQuestions=quizData.length,storageKey="exam-progress:"+document.title.toLowerCase().replace(/[^a-z0-9]+/gi,"-");
+    const quizSignature=JSON.stringify(quizData.map(item=>({q:item.question,options:item.options,correct:item.correctAnswer})));
+    let order=Array.from({length:totalQuestions},(_,index)=>index),currentQuestionIndex=0,correctCount=0,incorrectCount=0,skippedCount=0,results=[],qStartTime=null,countdown=null,timeLeft=settings.timerSeconds,reviewMode=false;
+    const $=selector=>document.querySelector(selector),$$=selector=>Array.from(document.querySelectorAll(selector));
+
+    const questionCounterEl=$("#question-counter"),questionTextEl=$("#question-text"),optionsContainerEl=$("#options-container"),feedbackContainerEl=$("#feedback-container"),submitBtn=$("#submit-btn"),skipBtn=$("#skip-btn"),nextBtn=$("#next-btn"),scoreContainerEl=$("#score-container"),finalScoreEl=$("#final-score"),correctCountsEl=$("#counts-correct"),incorrectCountsEl=$("#counts-incorrect"),skippedCountsEl=$("#counts-skipped"),finalOverlay=$("#final-overlay"),finalScoreBig=$("#final-score-big"),finalMsg=$("#final-msg");
+
+    function toast(message,duration=1800){
+      const node=$("#toast");
+      if(!node) return;
+      node.textContent=message;
+      node.classList.remove("hidden");
+      setTimeout(()=>node.classList.add("hidden"),duration);
+    }
+    function shuffleInPlace(items){
+      for(let index=items.length-1;index>0;index--){
+        const swap=Math.floor(Math.random()*(index+1));
+        [items[index],items[swap]]=[items[swap],items[index]];
+      }
+    }
+    function getPenaltyT(){
+      return settings.penaltyMode==="manual"?Math.max(1,Number(settings.customT||3)):totalQuestions===30?3:totalQuestions===20?4:totalQuestions===10?6:3;
+    }
+    function computeLiveScore(){
+      const raw=Math.max(0,correctCount-incorrectCount/getPenaltyT());
+      return Math.min(maxScore,raw/totalQuestions*maxScore);
+    }
+    function currentQ(){return quizData[order[currentQuestionIndex]]}
+    function currentOriginalIndex(){return order[currentQuestionIndex]}
+    function normalizeExplanation(text){
+      const clean=String(text||"").trim();
+      return clean.replace(/^explicaci[o?]n:\s*/i,"");
+    }
+    function escapeHtml(value){
+      return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    }
+    function formatExplanation(texto,correcta,opciones){
+      const ESC=escapeHtml;
+      const quitarTildes=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+      let raw=String(texto||"").trim().replace(/^explicaci[oó]n:\s*/i,"");
+      let fundamento="";
+      const fm=raw.match(/\s*fundamento:\s*/i);
+      if(fm){fundamento=raw.slice(fm.index+fm[0].length).trim();raw=raw.slice(0,fm.index).trim();}
+      let frases=raw.split(/(?<=[.!?…»])\s+(?=[«"¿¡(A-ZÁÉÍÓÚÑ0-9])/).filter(f=>f.trim());
+      const resp=quitarTildes(correcta);
+      if(resp&&frases.length>1){
+        const primera=quitarTildes(frases[0]).replace(/^(la )?respuesta correcta( es)? /,"");
+        const extra=primera.split(" ").length-resp.split(" ").length;
+        const clave=primera.split(" ").filter(w=>w.length>3);const enResp=clave.length>0&&clave.every(w=>(" "+resp+" ").includes(" "+w+" "));if((primera.includes(resp)&&extra<=3)||(enResp&&extra<=1)) frases.shift();
+      }
+      const todas=(opciones||[]).map(o=>quitarTildes(o).split(" "));let comun=0;while(todas.length>1&&todas.every(w=>w.length>comun+1&&w[comun]===todas[0][comun]))comun++;const malas=(opciones||[]).map((o,i)=>[o,todas[i].slice(comun).join(" ")]).filter(x=>x[0]!==correcta).map(x=>x[1]).filter(o=>o.length>=4).map(o=>o.split(" ").slice(0,6).join(" "));
+      const MARCAS=[[/^truco\s*:\s*/i,"Truco","truco"],[/^clave\s*:\s*/i,"Clave","truco"],[/^recuerda\s*:\s*/i,"Recuerda","truco"],[/^ejemplos?(\s+del\s+(tema|caso|PDF))?\s*:\s*/i,"Ejemplo","ejemplo"],[/^ojo\s*[:,]\s*/i,"Ojo","ojo"],[/^nota\s*:\s*/i,"Nota","nota"]];
+      const FALLAN=/^(las|los)\s+(otras|otros|dem[aá]s|restantes|tres|dos|cuatro)\b|^(por (eso|tanto|ello)|as[ií] que),?\s+(es|son)\s+fals|^(por (eso|tanto|ello)),?\s+(fallan|no\s|las\s+(otras|dem[aá]s))|^(es|son)\s+fals|^en cambio\b|^ninguna de las otras|^(la|el)\s+(primera|segunda|tercera|cuarta|otra|opci[oó]n)\b|^tampoco\b|^ni\s/i;
+      const secciones=[{tipo:"porque",titulo:"Por qué",frases:[]}];
+      let hayFallan=false;
+      frases.forEach(f=>{
+        const actual=secciones[secciones.length-1];
+        const marca=MARCAS.find(m=>m[0].test(f));
+        if(marca){secciones.push({tipo:marca[2],titulo:marca[1],frases:[f.replace(marca[0],"")]});return;}
+        const nf=quitarTildes(f);
+        const nombraMala=actual.tipo==="porque"&&actual.frases.length>0&&!(resp.length>=3&&nf.includes(resp))&&malas.some(m=>nf.includes(m));
+        if(!hayFallan&&(FALLAN.test(f)||nombraMala)){hayFallan=true;secciones.push({tipo:"fallan",titulo:"Por qué fallan las otras",frases:[f]});return;}
+        actual.frases.push(f);
+      });
+      if(!secciones[0].frases.length){const k=secciones.findIndex(s=>s.tipo==="fallan");if(k>0){secciones[k].tipo="porque";secciones[k].titulo="Por qué";}}
+      if(fundamento) secciones.push({tipo:"fund",titulo:"Fundamento",frases:[fundamento]});
+      return secciones.filter(s=>s.tipo!=="fallan"&&s.frases.join(" ").trim()).map(s=>'<span class="exp-sec exp-'+s.tipo+'"><span class="exp-tit">'+ESC(s.titulo)+'</span><span class="exp-txt">'+ESC((t=>t.charAt(0).toUpperCase()+t.slice(1))(s.frases.join(" ")))+'</span></span>').join("");
+    }
+    function getResultForQuestion(originalIndex){
+      return results.find(result=>result.qIndex===originalIndex)||null;
+    }
+    function saveProgress(){
+      try{
+        localStorage.setItem(storageKey,JSON.stringify({signature:quizSignature,order,currentQuestionIndex,results,reviewMode}));
+      }catch(error){}
+    }
+    function restoreProgress(){
+      clearProgress();
+      return false;
+    }
+    function clearProgress(){
+      try{localStorage.removeItem(storageKey)}catch(error){}
+    }
+    function recalculateCounts(){
+      correctCount=results.filter(result=>result.outcome==="ok").length;
+      incorrectCount=results.filter(result=>result.outcome==="ko").length;
+      skippedCount=results.filter(result=>result.outcome==="sk").length;
+    }
+    function updateRing(){
+      const answered=correctCount+incorrectCount+skippedCount;
+      const progress=Math.max(0,Math.min(1,answered/totalQuestions));
+      const circumference=326.728;
+      $("#ring-progress")?.setAttribute("stroke-dashoffset",(circumference-circumference*progress).toFixed(2));
+      if($("#ring-label")) $("#ring-label").textContent=Math.round(100*progress)+"%";
+      if($("#ring-step")) $("#ring-step").textContent=(currentQuestionIndex+1)+" / "+order.length;
+      if($("#ring-acc")) $("#ring-acc").textContent=Math.round(100*(answered?correctCount/answered:0))+"%";
+      if($("#ring-T")) $("#ring-T").textContent=getPenaltyT();
+      if($("#ring-time")) $("#ring-time").textContent=settings.timerEnabled?String(timeLeft)+"s":"?";
+    }
+    function updateMiniNav(){
+      const nav=$("#mini-nav");
+      if(!nav) return;
+      nav.innerHTML="";
+      order.forEach((originalIndex,visibleIndex)=>{
+        const pill=document.createElement("button");
+        pill.type="button";
+        pill.className="pill";
+        pill.textContent=String(visibleIndex+1);
+        pill.setAttribute("aria-label","Ir a la pregunta "+(visibleIndex+1));
+        const result=getResultForQuestion(originalIndex);
+        if(result) pill.classList.add(result.outcome==="ok"?"ok":result.outcome==="ko"?"ko":"sk");
+        if(visibleIndex===currentQuestionIndex) pill.classList.add("cur");
+        pill.addEventListener("click",()=>goToQuestion(visibleIndex));
+        nav.appendChild(pill);
+      });
+    }
+    function updateLiveStatsBars(){
+      const score=computeLiveScore();
+      $("#live-correct").textContent=correctCount;
+      $("#live-incorrect").textContent=incorrectCount;
+      $("#live-skipped").textContent=skippedCount;
+      $("#live-score").textContent=score.toFixed(2);
+      $("#s-ok").textContent=correctCount;
+      $("#s-ko").textContent=incorrectCount;
+      $("#s-sk").textContent=skippedCount;
+      $("#s-sc").textContent=score.toFixed(2);
+    }
+    function prepareQuestionOptions(question){
+      if(!question._order){
+        question._order=question.options.map((_,index)=>index);
+        if(settings.shuffleO) shuffleInPlace(question._order);
+      }
+      return question._order;
+    }
+    function selectedVisibleIndex(){
+      const checked=$('#options-container input[name="answer"]:checked');
+      return checked?Number(checked.value):null;
+    }
+    function disableOptions(){
+      $$('#options-container input[type="radio"]').forEach(input=>input.disabled=true);
+      $$("#options-container .option").forEach(option=>option.classList.add("disabled"));
+    }
+    function applyStoredResult(){
+      const result=getResultForQuestion(currentOriginalIndex());
+      if(!result) return false;
+      const visibleChosen=result.chosen==null?null:currentQ()._order.indexOf(result.chosen);
+      if(visibleChosen!==null && visibleChosen>=0){
+        const input=$("#opt"+visibleChosen);
+        if(input) input.checked=true;
+      }
+      showFeedback(result.outcome==="ok",result.outcome==="sk",visibleChosen,false);
+      return true;
+    }
+    function loadQuestion(){
+      questionCounterEl.classList.remove("hidden");
+      questionTextEl.classList.remove("hidden");
+      optionsContainerEl.classList.remove("hidden");
+      $("#navigation-buttons").classList.remove("hidden");
+      scoreContainerEl.classList.add("hidden");
+      feedbackContainerEl.className="hidden";
+      feedbackContainerEl.textContent="";
+      const question=currentQ();
+      questionCounterEl.textContent="Pregunta "+(currentQuestionIndex+1)+" de "+order.length;
+      questionTextEl.textContent=question.question;
+      optionsContainerEl.innerHTML="";
+      prepareQuestionOptions(question).forEach((optionIndex,visibleIndex)=>{
+        const option=document.createElement("div");
+        option.className="option";
+        const input=document.createElement("input");
+        input.type="radio";
+        input.name="answer";
+        input.value=String(visibleIndex);
+        input.id="opt"+visibleIndex;
+        const label=document.createElement("label");
+        label.htmlFor=input.id;
+        label.textContent=question.options[optionIndex];
+        option.append(input,label);
+        option.addEventListener("click",event=>{
+          if(event.target!==input && event.target!==label && !input.disabled) input.checked=true;
+        });
+        optionsContainerEl.appendChild(option);
+      });
+      submitBtn.classList.remove("hidden");
+      skipBtn.classList.remove("hidden");
+      nextBtn.classList.add("hidden");
+      submitBtn.disabled=false;
+      skipBtn.disabled=false;
+      nextBtn.disabled=true;
+      qStartTime=performance.now();
+      const alreadyAnswered=applyStoredResult();
+      if(alreadyAnswered){
+        submitBtn.classList.add("hidden");
+        skipBtn.classList.add("hidden");
+        nextBtn.classList.remove("hidden");
+        nextBtn.disabled=false;
+      }
+      updateMiniNav();
+      updateRing();
+      updateLiveStatsBars();
+      saveProgress();
+    }
+    function commitResult(outcome,visibleChoice=null){
+      const originalIndex=currentOriginalIndex();
+      const question=quizData[originalIndex];
+      const chosen=visibleChoice!==null?(question._order?question._order[visibleChoice]:visibleChoice):null;
+      const seconds=qStartTime?Math.max(0,Math.round((performance.now()-qStartTime)/1000)):null;
+      const existing=results.findIndex(result=>result.qIndex===originalIndex);
+      const entry={qIndex:originalIndex,outcome,chosen,correct:question.correctAnswer,time:seconds};
+      if(existing>=0) results[existing]=entry;
+      else results.push(entry);
+      recalculateCounts();
+      saveProgress();
+    }
+    function showFeedback(correct,skipped=false,visibleChoice=null,shouldDisable=true){
+      const question=currentQ();
+      feedbackContainerEl.classList.remove("hidden","feedback-correct","feedback-incorrect","feedback-skipped");
+      let headline="";
+      if(skipped){feedbackContainerEl.classList.add("feedback-skipped");headline="Pregunta omitida."}
+      else if(correct){feedbackContainerEl.classList.add("feedback-correct");headline="¡Correcto!"}
+      else{feedbackContainerEl.classList.add("feedback-incorrect");headline="Incorrecto."}
+      if(shouldDisable) disableOptions();
+      const correctVisible=question._order.indexOf(question.correctAnswer);
+      const correctNode=document.querySelector("#opt"+correctVisible);
+      if(correctNode) correctNode.parentElement.classList.add("option-correct");
+      if(!correct && !skipped && visibleChoice!==null){
+        const wrongNode=document.querySelector("#opt"+visibleChoice);
+        if(wrongNode) wrongNode.parentElement.classList.add("option-incorrect");
+      }
+      const explanation=document.createElement("div");
+      explanation.className="feedback-explanation";
+      let html="<strong>"+headline+"</strong>";
+      if(skipped) html+="<br><strong>Respuesta correcta:</strong> "+escapeHtml(question.options[question.correctAnswer]);
+      const body=formatExplanation(question.explanation,question.options[question.correctAnswer],question.options);
+      feedbackContainerEl.innerHTML=html;
+      if(body){
+        explanation.innerHTML=body;
+        feedbackContainerEl.appendChild(explanation);
+      }
+      submitBtn.classList.add("hidden");
+      skipBtn.classList.add("hidden");
+      nextBtn.classList.remove("hidden");
+      nextBtn.disabled=false;
+      updateMiniNav();
+      updateRing();
+      updateLiveStatsBars();
+    }
+    function submitAnswer(){
+      const choice=selectedVisibleIndex();
+      if(choice===null){alert("Por favor, selecciona una respuesta.");return}
+      submitBtn.disabled=true;
+      skipBtn.disabled=true;
+      const question=currentQ();
+      const realChoice=question._order?question._order[choice]:choice;
+      const correct=realChoice===question.correctAnswer;
+      commitResult(correct?"ok":"ko",choice);
+      showFeedback(correct,false,choice);
+    }
+    function skipQuestion(){
+      submitBtn.disabled=true;
+      skipBtn.disabled=true;
+      commitResult("sk",null);
+      showFeedback(false,true,null);
+    }
+    function goToQuestion(index){
+      if(index<0 || index>=order.length) return;
+      currentQuestionIndex=index;
+      loadQuestion();
+    }
+    function nextQuestion(){
+      nextBtn.disabled=true;
+      if(currentQuestionIndex<order.length-1){
+        currentQuestionIndex++;
+        loadQuestion();
+      }else{
+        showFinalScore();
+      }
+    }
+    function gradeClass(score){
+      return score>=5?"grade-green":"grade-red";
+    }
+    function showFinalScore(){
+      const score=computeLiveScore();
+      questionTextEl.textContent="";
+      optionsContainerEl.innerHTML="";
+      $("#timer-bar").classList.add("hidden");
+      questionCounterEl.textContent="";
+      feedbackContainerEl.className="hidden";
+      finalScoreEl.textContent=score.toFixed(2);
+      finalScoreEl.classList.remove("grade-green","grade-red","grade-cyan","grade-amber");
+      finalScoreEl.classList.add(gradeClass(score));
+      correctCountsEl.textContent=correctCount;
+      incorrectCountsEl.textContent=incorrectCount;
+      skippedCountsEl.textContent=skippedCount;
+      questionCounterEl.classList.add("hidden");
+      questionTextEl.classList.add("hidden");
+      optionsContainerEl.classList.add("hidden");
+      $("#navigation-buttons").classList.add("hidden");
+      scoreContainerEl.classList.remove("hidden");
+      $("#restart-btn-2").onclick=restartQuiz;
+      renderReview();
+      updateRing();
+      finalScoreBig.textContent=score.toFixed(2);
+      finalScoreBig.className="";
+      finalScoreBig.classList.add(gradeClass(score));
+      finalMsg.textContent=score>=9?"Excelente rendimiento.":score>=7?"Muy buen trabajo.":score>=5?"Aprobado. Puedes mejorar.":"No alcanzaste el aprobado esta vez.";
+      finalOverlay.classList.add("hidden");
+      confettiBurst(120);
+      saveProgress();
+    }
+    function renderReview(filter="all"){
+      const box=$("#score-breakdown");
+      const statusText={ok:"Bien",ko:"Mal",sk:"Sin contestar",pending:"Sin contestar"};
+      const statusClass={ok:"ok",ko:"ko",sk:"sk",pending:"sk"};
+      const allRows=quizData.map((question,index)=>{
+        const result=results.find(item=>item.qIndex===index);
+        return {question,index,result,outcome:result?result.outcome:"pending"};
+      });
+      const visibleRows=filter==="all"?allRows:allRows.filter(row=>row.outcome===filter || (filter==="sk" && row.outcome==="pending"));
+      const totals={
+        ok:allRows.filter(row=>row.outcome==="ok").length,
+        ko:allRows.filter(row=>row.outcome==="ko").length,
+        sk:allRows.filter(row=>row.outcome==="sk" || row.outcome==="pending").length
+      };
+      let html='<h3>Repaso completo de preguntas:</h3>';
+      html+='<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0 12px">';
+      html+='<button class="review-filter btn-blue" data-filter="all">Todas ('+allRows.length+')</button>';
+      html+='<button class="review-filter" data-filter="ok">Bien ('+totals.ok+')</button>';
+      html+='<button class="review-filter btn-red" data-filter="ko">Mal ('+totals.ko+')</button>';
+      html+='<button class="review-filter btn-amber" data-filter="sk">Sin contestar ('+totals.sk+')</button>';
+      html+='</div>';
+      html+='<p class="muted" style="text-align:center;margin:6px 0 12px">Acierto: '+Math.round(totals.ok/quizData.length*100)+'% · Fallos: '+Math.round(totals.ko/quizData.length*100)+'% · Sin contestar: '+Math.round(totals.sk/quizData.length*100)+'%</p>';
+      visibleRows.forEach(({question,index,result,outcome})=>{
+        const chosen=result&&result.chosen!==null?question.options[result.chosen]:"No respondida";
+        const correctIndex=result?result.correct:question.correctAnswer;
+        const correct=question.options[correctIndex];
+        html+='<div class="breakdown-item"><p class="q-text"><span class="pill '+statusClass[outcome]+'">'+statusText[outcome]+'</span> <strong>Pregunta '+(index+1)+':</strong> '+escapeHtml(question.question)+'</p><p class="chosen-ans"><strong>Tu respuesta:</strong> '+escapeHtml(chosen)+'</p><p class="correct-ans"><strong>Respuesta correcta:</strong> '+escapeHtml(correct)+'</p><div class="explanation">'+formatExplanation(question.explanation,question.options[question.correctAnswer],question.options)+'</div></div>';
+      });
+      if(!visibleRows.length) html+='<p style="text-align:center; padding: 20px 0;">No hay preguntas en este filtro.</p>';
+      html+='<div style="text-align:center;margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">';
+      if(totals.ko) html+='<button class="retry-mode btn-blue" data-mode="ko">Repetir solo falladas</button>';
+      if(totals.sk) html+='<button class="retry-mode btn-amber" data-mode="sk">Repetir omitidas</button>';
+      if(totals.ko || totals.sk) html+='<button class="retry-mode" data-mode="ko-sk">Repetir falladas + omitidas</button>';
+      html+='<button id="export-review-html" class="btn-blue">Exportar resumen HTML</button>';
+      html+='</div>';
+      box.innerHTML=html;
+      $$(".review-filter").forEach(button=>button.addEventListener("click",()=>renderReview(button.dataset.filter)));
+      $$(".retry-mode").forEach(button=>button.addEventListener("click",()=>startReviewMode(button.dataset.mode)));
+      $("#export-review-html")?.addEventListener("click",exportReviewHtml);
+    }
+    function startReviewMode(mode){
+      const selected=quizData.map((_,index)=>index).filter(index=>{
+        const result=results.find(item=>item.qIndex===index);
+        const outcome=result?result.outcome:"sk";
+        return mode==="ko"?outcome==="ko":mode==="sk"?outcome==="sk":outcome==="ko"||outcome==="sk";
+      });
+      if(!selected.length){toast("No hay preguntas para repetir en ese modo.");return}
+      order=selected;
+      results=[];
+      currentQuestionIndex=0;
+      reviewMode=true;
+      recalculateCounts();
+      scoreContainerEl.classList.add("hidden");
+      questionTextEl.parentElement.classList.remove("hidden");
+      finalOverlay.classList.add("hidden");
+      loadQuestion();
+      toast("Modo repaso iniciado.");
+    }
+    function startFailedOnly(){
+      const failed=results.filter(result=>result.outcome==="ko").map(result=>result.qIndex);
+      if(!failed.length){toast("No hay falladas para repetir.");return}
+      order=failed;
+      results=[];
+      currentQuestionIndex=0;
+      reviewMode=true;
+      recalculateCounts();
+      scoreContainerEl.classList.add("hidden");
+      questionTextEl.parentElement.classList.remove("hidden");
+      finalOverlay.classList.add("hidden");
+      loadQuestion();
+      toast("Modo repaso: solo falladas.");
+    }
+    function restartQuiz(){
+      if(!confirm("¿Reiniciar el examen y borrar el progreso guardado?")) return;
+      currentQuestionIndex=0;
+      results=[];
+      order=Array.from({length:quizData.length},(_,index)=>index);
+      reviewMode=false;
+      if(settings.shuffleQ) shuffleInPlace(order);
+      recalculateCounts();
+      clearProgress();
+      scoreContainerEl.classList.add("hidden");
+      questionTextEl.parentElement.classList.remove("hidden");
+      finalOverlay.classList.add("hidden");
+      loadQuestion();
+      updateLiveStatsBars();
+      updateRing();
+    }
+    function exportResults(){
+      const data={title:document.title,date:new Date().toISOString(),score:computeLiveScore(),correctCount,incorrectCount,skippedCount,results};
+      const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+      const url=URL.createObjectURL(blob);
+      const link=document.createElement("a");
+      link.href=url;
+      link.download="resultado-examen.json";
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+    function buildReviewRows(){
+      const statusText={ok:"Bien",ko:"Mal",sk:"Sin contestar",pending:"Sin contestar"};
+      return quizData.map((question,index)=>{
+        const result=results.find(item=>item.qIndex===index);
+        const outcome=result?result.outcome:"pending";
+        const chosen=result&&result.chosen!==null?question.options[result.chosen]:"No respondida";
+        const correctIndex=result?result.correct:question.correctAnswer;
+        return {number:index+1,status:statusText[outcome],question:question.question,chosen,correct:question.options[correctIndex],explanation:normalizeExplanation(question.explanation)};
+      });
+    }
+    function exportReviewHtml(){
+      const rows=buildReviewRows();
+      const score=computeLiveScore().toFixed(2);
+      const body=rows.map(row=>'<section><h2>Pregunta '+row.number+' · '+escapeHtml(row.status)+'</h2><p><strong>Pregunta:</strong> '+escapeHtml(row.question)+'</p><p><strong>Tu respuesta:</strong> '+escapeHtml(row.chosen)+'</p><p><strong>Respuesta correcta:</strong> '+escapeHtml(row.correct)+'</p><p><strong>Explicación:</strong> '+escapeHtml(row.explanation)+'</p></section>').join("");
+      const documentHtml='<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Resumen del examen</title><style>body{font-family:Arial,sans-serif;line-height:1.45;margin:24px;color:#172033}section{border-bottom:1px solid #ddd;padding:12px 0}h1{margin-bottom:4px}h2{font-size:1.05rem}</style></head><body><h1>'+escapeHtml(document.title)+'</h1><p><strong>Nota:</strong> '+score+' · <strong>Aciertos:</strong> '+correctCount+' · <strong>Fallos:</strong> '+incorrectCount+' · <strong>Sin contestar:</strong> '+skippedCount+'</p>'+body+'</body></html>';
+      const blob=new Blob([documentHtml],{type:"text/html"});
+      const url=URL.createObjectURL(blob);
+      const link=document.createElement("a");
+      link.href=url;
+      link.download="resumen-examen.html";
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+    function hasActiveProgress(){
+      const answered=correctCount+incorrectCount+skippedCount;
+      return answered>0 && answered<totalQuestions;
+    }
+    function confettiBurst(amount=100){
+      for(let index=0;index<amount;index++){
+        const piece=document.createElement("div");
+        piece.className="confetti";
+        piece.style.left=100*Math.random()+"vw";
+        piece.style.background="hsl("+Math.floor(360*Math.random())+",90%,60%)";
+        piece.style.animation="fallConfetti "+(3+2*Math.random())+"s linear forwards";
+        piece.style.width=6+6*Math.random()+"px";
+        piece.style.height=10+10*Math.random()+"px";
+        piece.style.transform="rotate("+360*Math.random()+"deg)";
+        document.body.appendChild(piece);
+        setTimeout(()=>piece.remove(),6000);
+      }
+    }
+    document.getElementById("submit-btn").addEventListener("click",submitAnswer);
+    document.getElementById("skip-btn").addEventListener("click",skipQuestion);
+    document.getElementById("next-btn").addEventListener("click",nextQuestion);
+    document.getElementById("ovl-restart").addEventListener("click",restartQuiz);
+    document.getElementById("ovl-close").addEventListener("click",()=>finalOverlay.classList.add("hidden"));
+    document.addEventListener("keydown",event=>{
+      const key=event.key.toLowerCase();
+      if(key==="enter") document.getElementById("submit-btn").classList.contains("hidden")?document.getElementById("next-btn").classList.contains("hidden")||nextQuestion():submitAnswer();
+      else if(key==="s" && !document.getElementById("skip-btn").classList.contains("hidden")) skipQuestion();
+      else if(key==="n" && !document.getElementById("next-btn").classList.contains("hidden")) nextQuestion();
+      else if(key==="r" && !document.getElementById("score-container").classList.contains("hidden")) restartQuiz();
+      else if(key==="arrowleft") goToQuestion(currentQuestionIndex-1);
+      else if(key==="arrowright") goToQuestion(currentQuestionIndex+1);
+      else if(/^[1-4]$/.test(key)){
+        const input=document.querySelector("#opt"+(Number(key)-1));
+        if(input && !input.disabled) input.checked=true;
+      }
+    });
+    window.addEventListener("beforeunload",event=>{
+      if(!hasActiveProgress()) return;
+      event.preventDefault();
+      event.returnValue="";
+    });
+
+    
+
+
+
+
+
+
+    /* AGENTE_TEST_DETAIL_SYNC_V1 */
+    const agenteGoogleSheetsWebAppUrl = window.AGENTE_ADMIN_CONFIG?.googleSheetsWebAppUrl || "";
+
+    function agenteInferTestMeta(){
+      const title = (document.title || "").replace(/\s+Examen Online\s*/i, "").trim();
+      const subjectMap = {
+        "INGLÉS": "Ingles profesional",
+        "INGLES": "Ingles profesional",
+        "RRHH": "Gestion de recursos humanos",
+        "GESTIÓN FINANCIERA": "Gestion financiera",
+        "GESTION FINANCIERA": "Gestion financiera",
+        "CONTABILIDAD": "Contabilidad y fiscalidad",
+        "SOSTENIBILIDAD": "Sostenibilidad aplicada al sistema productivo"
+      };
+      const normalized = title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+      const temaMatch = normalized.match(/TEMA\s*0?(\d+)|UNIT\s*0?(\d+)/);
+      const temaNumero = temaMatch ? Number(temaMatch[1] || temaMatch[2]) : "";
+      let asignatura = title.split("-")[0]?.trim() || "";
+      Object.keys(subjectMap).forEach(key => {
+        const cleanKey = key.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+        if (normalized.includes(cleanKey)) asignatura = subjectMap[key];
+      });
+      return {
+        fecha: new Date().toLocaleDateString("es-ES"),
+        asignatura,
+        tema: temaNumero ? "Tema " + temaNumero : "",
+        tipoTest: "Local",
+        temaNumero
+      };
+    }
+
+    function agenteNextAttemptNumber(meta){
+      const key = "agenteAdminTestAttemptCount:" + location.pathname;
+      const next = Number(localStorage.getItem(key) || "0") + 1;
+      localStorage.setItem(key, String(next));
+      return next;
+    }
+
+    function agenteBuildDetailedPayload(){
+      const meta = agenteInferTestMeta();
+      const attemptId = "local-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+      const intento = agenteNextAttemptNumber(meta);
+      const rows = buildReviewRows();
+      const detalles = rows
+        .filter(row => row.status === "Mal" || row.status === "Sin contestar")
+        .map(row => ({
+          estado: row.status,
+          numeroPregunta: row.number,
+          pregunta: row.question,
+          respuestaUsuario: row.chosen,
+          respuestaCorrecta: row.correct,
+          opciones: quizData[row.number - 1]?.options || [],
+          explicacion: row.explanation || ""
+        }));
+      return {
+        attemptId,
+        fecha: meta.fecha,
+        asignatura: meta.asignatura,
+        tema: meta.tema,
+        tipoTest: meta.tipoTest,
+        intento,
+        nota: computeLiveScore().toFixed(2),
+        aciertos: correctCount,
+        errores: incorrectCount,
+        sinContestar: skippedCount,
+        repetir: detalles.length ? "Si" : "No",
+        observaciones: document.title,
+        detalles
+      };
+    }
+
+    function agenteSaveDetailedPayloadLocal(payload){
+      const key = "agenteAdminTestResults";
+      const stored = JSON.parse(localStorage.getItem(key) || "[]");
+      stored.push(payload);
+      localStorage.setItem(key, JSON.stringify(stored));
+      window.AGENTE_LAST_TEST_RESULT = payload;
+    }
+
+    function agenteResultSignature(){
+      return [
+        location.pathname,
+        correctCount,
+        incorrectCount,
+        skippedCount,
+        computeLiveScore().toFixed(2),
+        results.length,
+        reviewMode ? "repaso" : "completo"
+      ].join("|");
+    }
+
+    async function agenteSendDetailedResult(source = "manual"){
+      const status = document.getElementById("agente-sync-status");
+      if (reviewMode) {
+        // Repetir falladas o en blanco al final del test es práctica, no un intento
+        // nuevo: no se envía a la hoja (contaría como «Sin contestar» el resto).
+        if (status) status.textContent = "Repaso de falladas: no se guarda como intento nuevo en la hoja.";
+        return;
+      }
+      const payload = agenteBuildDetailedPayload();
+      payload.origenGuardado = source;
+      agenteSaveDetailedPayloadLocal(payload);
+      if (!agenteGoogleSheetsWebAppUrl) {
+        if (status) status.textContent = "Guardado en este HTML. Falta configurar la URL de Apps Script para enviarlo a Google Sheets.";
+        toast("Resultado guardado en local.");
+        return;
+      }
+      if (status) status.textContent = "Enviando resultado y preguntas a Google Sheets...";
+      await fetch(agenteGoogleSheetsWebAppUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {"Content-Type": "text/plain;charset=utf-8"},
+        body: JSON.stringify(payload)
+      });
+      if (status) status.textContent = "Guardado en el registro de la clase.";
+      toast("Resultado enviado a Google Sheets.");
+    }
+
+    let agenteLastAutoSignature = "";
+    async function agenteAutoSendDetailedResult(){
+      const scoreBox = document.getElementById("score-container");
+      if (!scoreBox || scoreBox.classList.contains("hidden")) return;
+      const signature = agenteResultSignature();
+      if (signature === agenteLastAutoSignature) return;
+      agenteLastAutoSignature = signature;
+      const status = document.getElementById("agente-sync-status");
+      if (status) status.textContent = "Guardando automaticamente en Google Sheets...";
+      try {
+        await agenteSendDetailedResult("automatico");
+      } catch (error) {
+        if (status) status.textContent = "No se pudo enviar automaticamente. Queda guardado en local. " + error.message;
+      }
+    }
+
+    function agenteInstallSyncButton(){
+      if (document.getElementById("agente-save-google")) return;
+      const container = document.querySelector("#score-container > div:last-child");
+      if (!container) return;
+      const panel = document.createElement("div");
+      panel.className = "agente-sync-panel";
+      panel.innerHTML = '<p>El intento se guarda automaticamente al finalizar. Este boton permite reenviarlo si lo necesitas.</p><button id="agente-save-google" class="btn-blue" type="button">Reenviar intento completo</button><span id="agente-sync-status" class="agente-sync-status"></span>';
+      container.parentElement.appendChild(panel);
+      document.getElementById("agente-save-google").addEventListener("click", () => {
+        agenteSendDetailedResult().catch(error => {
+          const status = document.getElementById("agente-sync-status");
+          if (status) status.textContent = "No se pudo enviar. Queda guardado en local. " + error.message;
+        });
+      });
+    }
+
+    function agenteInstallAutoSync(){
+      const scoreBox = document.getElementById("score-container");
+      if (!scoreBox || scoreBox.dataset.agenteAutoSync === "1") return;
+      scoreBox.dataset.agenteAutoSync = "1";
+      const run = () => window.setTimeout(agenteAutoSendDetailedResult, 250);
+      new MutationObserver(run).observe(scoreBox, {attributes: true, attributeFilter: ["class"]});
+      document.addEventListener("click", run, true);
+      window.setInterval(agenteAutoSendDetailedResult, 1500);
+    }
+
+    document.addEventListener("DOMContentLoaded",()=>{
+      if(settings.shuffleQ) shuffleInPlace(order);
+      restoreProgress();
+      loadQuestion();
+      updateLiveStatsBars();
+      updateRing();
+      agenteInstallSyncButton();
+      agenteInstallAutoSync();
+      const finalActions=$("#final-actions");
+      if(finalActions && !$("#ovl-export-json")){
+        const button=document.createElement("button");
+        button.id="ovl-export-json";
+        button.textContent="Exportar resultado";
+        button.addEventListener("click",exportResults);
+        finalActions.appendChild(button);
+      }
+    });
+
+  </script>
+<!-- <<TEMA-NEON-JS>> -->
+<script>/* Tema neón: solo visual. Reanima la pregunta y las opciones cuando cambian. */
+(function(){var q=document.getElementById("question-text"),o=document.getElementById("options-container");if(!q||!o||!window.MutationObserver)return;
+var t;function anim(){clearTimeout(t);t=setTimeout(function(){[q,o].forEach(function(e){e.classList.remove("nx-in");void e.offsetWidth;e.classList.add("nx-in");});},10);}
+new MutationObserver(anim).observe(q,{childList:true,characterData:true,subtree:true});anim();})();
+(function(){var c=document.getElementById("ring-progress"),s=c&&c.ownerSVGElement;if(!s||document.getElementById("nx-ring-grad"))return;
+var ns="http://www.w3.org/2000/svg",d=document.createElementNS(ns,"defs"),g=document.createElementNS(ns,"linearGradient");
+g.id="nx-ring-grad";g.setAttribute("x1","0");g.setAttribute("y1","0");g.setAttribute("x2","1");g.setAttribute("y2","1");
+[["0","#3ef0ff"],["0.55","#8b5cff"],["1","#ff3fd8"]].forEach(function(x){var st=document.createElementNS(ns,"stop");st.setAttribute("offset",x[0]);st.setAttribute("stop-color",x[1]);g.appendChild(st);});
+d.appendChild(g);s.insertBefore(d,s.firstChild);c.setAttribute("stroke","url(#nx-ring-grad)");})();</script>
+<!-- <</TEMA-NEON-JS>> -->
+</body>
+</html>
+
