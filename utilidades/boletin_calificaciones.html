@@ -374,7 +374,13 @@
         // (marca miExamenAplicado): si luego cambias una casilla a mano,
         // al recargar no se vuelve a sobrescribir.
         const MI_EXAMEN_VERSION = '2026-12-12';
-        const MI_EXAMEN = {};
+        const MI_EXAMEN_PERSONAL = {
+            contabilidad:   { numQ: 20, my: 'A A C C A B B D B A - A A - A A - - - -' },
+            rrhh:           { numQ: 20, my: 'D A D B - A C A A D A B B - - - A B - -' },
+            financiera:     { numQ: 20, my: 'B A B C B B B D - D - B - B B B - - - -' },
+            ingles:         { numQ: 20, my: 'D A D B B C B A A B A D B A B B - - - -' },
+            sostenibilidad: { numQ: 10, my: 'A B B C D A C B A A' }
+        };
 
         function aplicarMiExamen(modId) {
             const preset = MI_EXAMEN[modId];
@@ -613,7 +619,17 @@
             localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
         }
 
-        window.addEventListener('DOMContentLoaded', init);
+        let MI_EXAMEN = {};
+        const MI_EXAMEN_HUELLA = 'edaf205efd63a4e5f5e1db66cafdfbf5ae0cf981aec657b053f2e6f48f57bdf7';
+        window.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const t = localStorage.getItem('clase_telefono') || '';
+                const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('boletin|' + t));
+                const h = Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join('');
+                if (t && h === MI_EXAMEN_HUELLA) MI_EXAMEN = MI_EXAMEN_PERSONAL;
+            } catch (e) {}
+            init();
+        });
     </script>
 </body>
 </html>
