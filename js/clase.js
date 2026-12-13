@@ -18,6 +18,7 @@
       if (URL_HOJA && String(u) === URL_HOJA && o && typeof o.body === "string") {
         var p = JSON.parse(o.body);
         p.telefono = TEL;
+        if (window.claseCrono) { p.tiempo = window.claseCrono.texto(); p.tiempoSegundos = window.claseCrono.segundos(); }
         o = Object.assign({}, o, { body: JSON.stringify(p) });
       }
     } catch (e) {}

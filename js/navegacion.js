@@ -36,6 +36,10 @@
     "background:rgba(8,16,30,.9);border:1px solid rgba(56,217,255,.4);box-shadow:none;transform:none;margin:0;width:auto;min-width:0;min-height:0;height:auto}" +
     "html button.nav-fondo svg{width:14px;height:14px}html button.nav-fondo[aria-pressed=false]{color:#7d8ba3;border-color:rgba(147,167,194,.3)}" +
     "html button.nav-fondo:hover{border-color:#38d9ff}" +
+    "html button.crono{font-variant-numeric:tabular-nums;letter-spacing:.04em;font-size:12.5px;color:#ffd27a;border-color:rgba(255,181,71,.5)}" +
+    "html button.crono.parado{color:#7d8ba3;border-color:rgba(147,167,194,.3);border-style:dashed}" +
+    "html button.crono.hecho{color:#2fffb2;border-color:rgba(47,255,178,.55)}" +
+    "#crono-final{font-size:1.05rem;margin:4px 0 14px;color:#e9f3ff}#crono-final strong{color:#ffd27a}" +
     // Fondo apagado: portada sin lienzo; páginas sin auroras ni rejilla en movimiento
     ".sin-fondo #fondo-vivo,.sin-fondo #fx{display:none!important}" +
     ".sin-fondo body::before,.sin-fondo body::after,.sin-fondo .aur,.sin-fondo .bg .grid{animation:none!important}" +
@@ -151,7 +155,93 @@
       pintar();
       var tel = document.getElementById("clase-tel");
       if (tel && tel.parentNode === sitio) sitio.insertBefore(f, tel); else sitio.insertBefore(f, sitio.firstChild);
+      cronometro(sitio, f);
     }
+  }
+
+  // 4) Cronómetro en los exámenes (cuenta hacia arriba). Empieza al abrir el test, se para al
+  //    terminar y vuelve a cero al reiniciar. Los tiempos se guardan en este navegador (clase_tiempos).
+  function cronometro(sitio, antesDe) {
+    var datos = document.getElementById("quiz-data");
+    var marcador = document.getElementById("score-container");
+    if (!datos || !marcador || document.getElementById("crono")) return;
+    var total = 0;
+    try { total = JSON.parse(datos.textContent).items.length; } catch (e) {}
+    var acum = 0, desde = Date.now(), pausado = false, fin = false, finalMs = 0;
+    function pad(x) { return (x < 10 ? "0" : "") + x; }
+    function fmt(t) {
+      var s = Math.floor(t / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+      return (h ? h + ":" + pad(m) : pad(m)) + ":" + pad(s % 60);
+    }
+    function ms() { return fin ? finalMs : acum + (pausado ? 0 : Date.now() - desde); }
+
+    var b = document.createElement("button");
+    b.type = "button";
+    b.id = "crono";
+    b.className = "nav-fondo crono";
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2h5M12 2v3"/></svg><span>00:00</span>';
+    var txt = b.querySelector("span");
+    sitio.insertBefore(b, antesDe);
+
+    function pintar() {
+      txt.textContent = fmt(ms());
+      b.classList.toggle("parado", pausado && !fin);
+      b.classList.toggle("hecho", fin);
+      b.setAttribute("aria-pressed", String(!pausado && !fin));
+      b.title = fin ? "Tiempo que has tardado en este examen" :
+        pausado ? "Cronómetro en pausa · pulsa para seguir" : "Cronómetro del examen · pulsa para pausar";
+    }
+    b.addEventListener("click", function () {
+      if (fin) return;
+      if (pausado) { desde = Date.now(); pausado = false; }
+      else { acum += Date.now() - desde; pausado = true; }
+      pintar();
+    });
+
+    function historial() { try { return JSON.parse(localStorage.getItem("clase_tiempos") || "{}") || {}; } catch (e) { return {}; } }
+    function terminar() {
+      finalMs = ms(); fin = true;
+      var seg = Math.floor(finalMs / 1000), todo = historial(), clave = location.pathname;
+      var antes = (todo[clave] || []).slice();
+      todo[clave] = antes.concat([{ f: Date.now(), s: seg, n: total }]).slice(-20);
+      try { localStorage.setItem("clase_tiempos", JSON.stringify(todo)); } catch (e) {}
+      var linea = "⏱ Tiempo: <strong>" + fmt(finalMs) + "</strong>";
+      if (total) linea += " · unos " + Math.round(seg / total) + " s por pregunta";
+      if (antes.length) {
+        var media = antes.reduce(function (a, x) { return a + x.s; }, 0) / antes.length;
+        linea += "<br><span style='opacity:.75;font-size:.9em'>Media de tus " + antes.length + " intento" + (antes.length > 1 ? "s" : "") +
+          " anteriores: " + fmt(media * 1000) + "</span>";
+      }
+      var p = document.getElementById("crono-final") || document.createElement("p");
+      p.id = "crono-final";
+      p.innerHTML = linea;
+      var nota = document.getElementById("final-score");
+      var ref = nota && nota.closest("p");
+      if (ref && ref.parentNode === marcador) marcador.insertBefore(p, ref.nextSibling); else marcador.appendChild(p);
+    }
+    function reiniciar() {
+      acum = 0; desde = Date.now(); pausado = false; fin = false; finalMs = 0;
+      var p = document.getElementById("crono-final");
+      if (p) p.remove();
+      pintar();
+    }
+    // Reiniciar desde el botón (el test pide confirmación con «¿Reiniciar el examen…?»)
+    var confirmar = window.confirm;
+    window.confirm = function (m) {
+      var r = confirmar.apply(window, arguments);
+      if (r && /reiniciar/i.test(String(m || ""))) setTimeout(reiniciar, 0);
+      return r;
+    };
+    // Lo usa clase.js para mandar el tiempo junto con el intento
+    window.claseCrono = { texto: function () { return fmt(ms()); }, segundos: function () { return Math.floor(ms() / 1000); } };
+
+    setInterval(function () {
+      var visto = !marcador.classList.contains("hidden");
+      if (visto && !fin) terminar();
+      else if (!visto && fin) reiniciar();
+      pintar();
+    }, 500);
+    pintar();
   }
   // Fondo vivo (cifras, monedas, velas, gráficas y libros): el mismo en la portada y en todas las páginas
   (function () {
