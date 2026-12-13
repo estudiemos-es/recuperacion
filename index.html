@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Recuperación · Administración y Finanzas</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#060b16">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icono-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Recuperación">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -499,6 +507,86 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
   .tel{padding:5px 8px!important;font-size:11.5px!important;letter-spacing:.02em!important;gap:5px!important}.tel svg{width:12px;height:12px}
   .salir{padding:6px 7px!important;font-size:10px!important}
 }
+
+/* ---------- Tu camino al examen (14/12/2026): cuenta atrás, racha y evolución de notas ---------- */
+.hoy{display:grid;grid-template-columns:minmax(220px,280px) minmax(0,1fr);gap:16px;margin:0 0 18px}
+.hoy-tarjetas{display:grid;gap:12px}
+.hoy-t{position:relative;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:16px 18px;border-radius:16px;overflow:hidden;
+  background:linear-gradient(160deg,rgba(14,26,48,.88),rgba(6,12,24,.92));border:1px solid rgba(56,217,255,.18);box-shadow:0 20px 50px -26px rgba(0,0,0,.9)}
+.hoy-t::before{content:"";position:absolute;left:0;top:0;right:0;height:2px;background:linear-gradient(90deg,var(--a),transparent 85%)}
+.hoy-cuenta{--a:#38d9ff}.hoy-racha{--a:#ffb547}
+.hoy-l{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);font-weight:600}
+.hoy-t b{font:800 34px/1.05 'Outfit',sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.hoy-t b small{font-size:15px;font-weight:600;color:var(--sub);margin-left:6px}
+.hoy-t>small{color:var(--sub);font-size:13px}
+.hoy-graf{padding:14px 16px 10px;border-radius:16px;background:linear-gradient(160deg,rgba(14,26,48,.88),rgba(6,12,24,.92));border:1px solid rgba(56,217,255,.18);box-shadow:0 20px 50px -26px rgba(0,0,0,.9);min-width:0}
+.hoy-graf-cab{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.hoy-graf-cab h3{margin:0;font-size:15px;letter-spacing:.06em;color:#e9f3ff}
+.hoy-ley{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--sub)}
+.hoy-ley span{display:inline-flex;align-items:center;gap:6px}.hoy-ley i{width:14px;height:3px;border-radius:2px;background:var(--k)}
+.hoy-svg{position:relative}
+.hoy-svg svg{display:block;width:100%;height:auto;overflow:visible}
+.hoy-svg .vacio{margin:30px 0;text-align:center;color:var(--sub);font-size:14px}
+.hoy-tip{position:absolute;top:0;pointer-events:none;min-width:150px;padding:8px 10px;border-radius:10px;font-size:12px;color:#e9f3ff;
+  background:rgba(4,10,20,.96);border:1px solid rgba(56,217,255,.35);box-shadow:0 10px 24px -8px rgba(0,0,0,.9);transform:translateX(-50%);white-space:nowrap}
+.hoy-tip b{display:block;margin-bottom:4px;font-size:12px;color:#9fdcff}
+.hoy-tip div{display:flex;align-items:center;gap:6px;margin-top:2px}.hoy-tip i{width:8px;height:8px;border-radius:50%;background:var(--k)}
+.hoy-tip em{font-style:normal;margin-left:auto;padding-left:10px;font-weight:700;font-variant-numeric:tabular-nums}
+@media (max-width:700px){
+  .hoy{grid-template-columns:1fr;gap:10px}
+  .hoy-tarjetas{grid-template-columns:1fr 1fr;gap:10px}
+  .hoy-t{padding:12px 13px}.hoy-t b{font-size:26px}.hoy-t b small{font-size:12px;margin-left:4px}.hoy-t>small{font-size:11.5px}.hoy-l{font-size:9.5px}
+  .hoy-graf{padding:12px 10px 8px}
+}
+
+/* ---------- Buscador (14/12/2026): preguntas, temas y resúmenes ---------- */
+.buscar-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;cursor:pointer;font:600 11px/1 'Outfit',sans-serif;letter-spacing:.08em;
+  text-transform:uppercase;color:#bfefff;background:rgba(8,16,30,.9);border:1px solid rgba(56,217,255,.4)}
+.buscar-btn svg{width:14px;height:14px}.buscar-btn:hover{border-color:#38d9ff}
+#buscador{width:min(760px,calc(100vw - 20px));max-height:calc(100dvh - 40px);margin:20px auto auto;padding:0;border-radius:18px;color:var(--txt);
+  background:linear-gradient(160deg,rgba(14,26,48,.98),rgba(6,12,24,.98));border:1px solid rgba(56,217,255,.35);box-shadow:0 30px 80px -20px rgba(0,0,0,.95),0 0 40px -10px rgba(56,217,255,.35)}
+#buscador::backdrop{background:rgba(2,6,14,.72);backdrop-filter:blur(4px)}
+.bus-cab{position:sticky;top:0;z-index:1;display:flex;gap:8px;align-items:center;padding:14px;background:rgba(8,15,30,.98);border-bottom:1px solid var(--linea)}
+.bus-cab input{flex:1;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid rgba(56,217,255,.4);background:rgba(4,10,20,.85);color:#fff;font:500 16px 'Outfit',sans-serif;outline:none}
+.bus-cab input:focus{border-color:#38d9ff;box-shadow:0 0 0 3px rgba(56,217,255,.2)}
+.bus-cab button{flex:none;padding:10px 12px;border-radius:12px;border:1px solid rgba(147,167,194,.3);background:none;color:var(--sub);cursor:pointer;font:600 12px 'Outfit',sans-serif}
+.bus-filtros{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px 0}
+.bus-filtros button{padding:6px 12px;border-radius:999px;border:1px solid rgba(118,209,255,.25);background:none;color:var(--sub);cursor:pointer;font:600 12px 'Outfit',sans-serif}
+.bus-filtros button[aria-pressed=true]{color:#03202a;background:#38d9ff;border-color:#38d9ff}
+.bus-res{padding:10px 14px 16px;overflow:auto}
+.bus-info{color:var(--sub);font-size:13px;margin:6px 2px 10px}
+.bus-grupo{margin:12px 2px 6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);font-weight:700}
+.bus-tema{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:6px;border-radius:12px;text-decoration:none;background:rgba(255,255,255,.03);border:1px solid rgba(118,209,255,.14);border-left:3px solid var(--c)}
+.bus-tema span{flex:1}.bus-tema small{color:var(--sub)}
+.bus-preg{margin-bottom:8px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(118,209,255,.14);border-left:3px solid var(--c)}
+.bus-preg summary{cursor:pointer;list-style:none;padding:10px 12px}.bus-preg summary::-webkit-details-marker{display:none}
+.bus-preg[open]{border-color:rgba(56,217,255,.4)}
+.bus-q{font-weight:600;line-height:1.4}
+.bus-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.bus-meta a,.bus-meta span{font-size:11.5px;padding:2px 8px;border-radius:999px;text-decoration:none;background:rgba(255,255,255,.06);color:#cfe6ff}
+.bus-meta a:hover{background:rgba(56,217,255,.18)}
+.bus-meta .asig{color:#03202a;background:var(--c);font-weight:700}
+.bus-det{padding:0 12px 12px}
+.bus-det p{margin:6px 0 0;font-size:14px;line-height:1.5}.bus-det .ok{color:#2fffb2;font-weight:700}
+mark{background:rgba(255,214,74,.35);color:#fff;border-radius:3px;padding:0 1px}
+@media (max-width:700px){#buscador{margin:8px auto auto;max-height:calc(100dvh - 16px)}.buscar-btn{padding:6px 7px}.buscar-btn span{display:none}
+  .tel span{display:none}.tel{padding:6px 8px!important}}
+
+/* ---------- App en el móvil y sin conexión (14/12/2026) ---------- */
+.app-panel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.app-panel img{width:64px;height:64px;border-radius:16px;box-shadow:0 0 24px -6px rgba(56,217,255,.6)}
+.app-panel h3{margin:0 0 4px;font-size:16px;color:#e9f3ff}
+.app-panel p{margin:0;color:var(--sub);font-size:13.5px;line-height:1.45}
+.app-botones{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
+.app-botones button{padding:11px 16px;border-radius:12px;cursor:pointer;font:700 12.5px/1 'Outfit',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.app-botones .pri{border:0;color:#03202a;background:linear-gradient(135deg,#38d9ff,#2fffb2);box-shadow:0 8px 20px -10px rgba(56,217,255,.7)}
+.app-botones .sec{color:#cfe6ff;background:rgba(8,16,30,.9);border:1px solid rgba(56,217,255,.4)}
+.app-botones button[disabled]{opacity:.55;cursor:default}
+.app-estado{grid-column:1/-1;font-size:13px;color:var(--sub);min-height:18px}
+.app-estado b{color:#2fffb2}
+.app-barra{grid-column:1/-1;height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.app-barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38d9ff,#2fffb2);transition:width .2s}
+@media (max-width:700px){.app-panel{grid-template-columns:52px minmax(0,1fr);gap:12px}.app-panel img{width:52px;height:52px}.app-botones button{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -532,7 +620,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
         <span class="marca-texto" data-t="RECUPERACIÓN">RECUPERACIÓN</span>
       </div>
       <nav class="mis-hojas oculto" id="mis-hojas" aria-label="Mis Google Sheets"></nav>
-      <div class="cuenta"><span class="tel" id="mi-tel"></span><button class="salir" id="salir" type="button">Salir</button></div>
+      <div class="cuenta"><button type="button" class="buscar-btn" id="buscar-btn" title="Buscar en preguntas, temas y resúmenes (Ctrl+K)" onclick="abrirBuscador()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Buscar</span></button><span class="tel" id="mi-tel"></span><button class="salir" id="salir" type="button">Salir</button></div>
     </div>
     <nav class="pestanas" role="tablist">
       <button class="pestana on" data-tab="inicio" role="tab">Mis notas</button>
@@ -544,6 +632,16 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
   </header>
   <main>
     <section id="tab-inicio">
+      <section class="hoy" id="hoy" aria-label="Tu camino al examen">
+        <div class="hoy-tarjetas">
+          <div class="hoy-t hoy-cuenta"><span class="hoy-l">Examen de recuperación</span><b id="hoy-dias">–</b><small id="hoy-fecha">sábado, 16 de enero de 2027</small></div>
+          <div class="hoy-t hoy-racha"><span class="hoy-l">Racha estudiando</span><b id="hoy-racha">–</b><small id="hoy-racha-txt">Cargando…</small></div>
+        </div>
+        <div class="hoy-graf">
+          <div class="hoy-graf-cab"><h3>Evolución de tus notas</h3><div class="hoy-ley" id="hoy-ley"></div></div>
+          <div class="hoy-svg" id="hoy-svg"><p class="vacio">Cargando…</p></div>
+        </div>
+      </section>
       <section class="notas-strip" aria-label="Resumen de mis notas">
         <div class="notas-head"><h2>Resumen de mis notas</h2><small id="notas-estado">Cargando…</small>
           <div class="rn-vista" id="rn-vista" role="group" aria-label="Qué tests ver"><button type="button" data-v="eva" aria-pressed="true">Evaluaciones</button><button type="button" data-v="tema" aria-pressed="false">Temas</button></div></div>
@@ -575,6 +673,13 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
     </section>
     <section id="tab-asig" class="oculto"></section>
     <section id="tab-utilidades" class="oculto">
+      <div class="panel app-panel" id="app-panel">
+        <img src="icons/icono-192.png" alt="" width="64" height="64">
+        <div><h3>Tenla en el móvil como una app</h3><p>Instálala y tendrás su icono en la pantalla de inicio. Puedes guardar los tests para hacerlos sin conexión; los resultados se envían a tu Sheet cuando hay internet.</p></div>
+        <div class="app-botones"><button type="button" class="pri" id="app-instalar">Instalar la app</button><button type="button" class="sec" id="app-guardar">Guardar los tests sin conexión</button></div>
+        <div class="app-barra" id="app-barra" hidden><i></i></div>
+        <div class="app-estado" id="app-estado"></div>
+      </div>
       <div class="panel">
         <div class="panel-cab"><h2>Calculadoras de notas</h2>
           <div class="calc-tabs" role="tablist">
@@ -590,9 +695,14 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
   <footer>Cada test que hagas se guarda con tu número de teléfono. Uso exclusivo de la clase.</footer>
 </div>
 
+<dialog id="buscador" aria-label="Buscador">
+  <div class="bus-cab"><input id="bus-q" type="search" placeholder="Busca una palabra: amortización, nómina, VAN…" autocomplete="off" enterkeyhint="search"><button type="button" id="bus-cerrar">Cerrar</button></div>
+  <div class="bus-filtros" id="bus-filtros" role="group" aria-label="Asignatura"><button type="button" data-k="" aria-pressed="true">Todas</button><button type="button" data-k="contabilidad" aria-pressed="false">Contabilidad</button><button type="button" data-k="financiera" aria-pressed="false">Gestión financiera</button><button type="button" data-k="rrhh" aria-pressed="false">RRHH</button></div>
+  <div class="bus-res" id="bus-res"><p class="bus-info">Escribe al menos 3 letras. Busca en las preguntas de las EVA y de los tests por tema, en sus respuestas y en los títulos de los temas y resúmenes.</p></div>
+</dialog>
 <script>
 const DATOS = {"contabilidad": {"nombre": "Contabilidad y fiscalidad", "evas": [{"n": 1, "ruta": "evaluacion/contabilidad y fiscalidad/contabilidad_evaluacion01.html"}, {"n": 2, "ruta": "evaluacion/contabilidad y fiscalidad/contabilidad_evaluacion02.html"}, {"n": 3, "ruta": "evaluacion/contabilidad y fiscalidad/contabilidad_evaluacion03.html"}, {"n": 4, "ruta": "evaluacion/contabilidad y fiscalidad/contabilidad_evaluacion04.html"}, {"n": 5, "ruta": "evaluacion/contabilidad y fiscalidad/contabilidad_evaluacion05.html"}, {"n": 6, "ruta": "evaluacion/contabilidad y fiscalidad/contabilidad_evaluacion06.html"}, {"n": 7, "ruta": "evaluacion/contabilidad y fiscalidad/contabilidad_evaluacion07.html"}, {"n": 8, "ruta": "evaluacion/contabilidad y fiscalidad/contabilidad_evaluacion08.html"}], "temas": [{"n": 1, "ruta": "test/html/contabilidad/contabilidad_tema01_funcionalidades_mejoradas.html", "titulo": "Creación de empresas. Fondos propios y financiación"}, {"n": 2, "ruta": "test/html/contabilidad/contabilidad_tema02_funcionalidades_mejoradas.html", "titulo": "El inmovilizado y las amortizaciones"}, {"n": 3, "ruta": "test/html/contabilidad/contabilidad_tema03_funcionalidades_mejoradas.html", "titulo": "Las cuentas comerciales y financieras"}, {"n": 4, "ruta": "test/html/contabilidad/contabilidad_tema04_funcionalidades_mejoradas.html", "titulo": "Los impuestos de las empresas"}, {"n": 5, "ruta": "test/html/contabilidad/contabilidad_tema05_funcionalidades_mejoradas.html", "titulo": "El impuesto sobre el valor añadido"}, {"n": 6, "ruta": "test/html/contabilidad/contabilidad_tema06_funcionalidades_mejoradas.html", "titulo": "El cierre contable"}, {"n": 7, "ruta": "test/html/contabilidad/contabilidad_tema07_funcionalidades_mejoradas.html", "titulo": "Las cuentas anuales"}, {"n": 8, "ruta": "test/html/contabilidad/contabilidad_tema08_funcionalidades_mejoradas.html", "titulo": "La auditoría"}, {"n": 9, "ruta": "test/html/contabilidad/contabilidad_tema09_funcionalidades_mejoradas.html", "titulo": "Análisis y clasificación de costes"}, {"n": 10, "ruta": "test/html/contabilidad/contabilidad_tema10_funcionalidades_mejoradas.html", "titulo": "Estudio de la producción en la contabilidad de gestión o costes"}, {"n": 11, "ruta": "test/html/contabilidad/contabilidad_tema11_funcionalidades_mejoradas.html", "titulo": "Modelos full cost y direct cost. Análisis de desviaciones"}, {"n": 12, "ruta": "test/html/contabilidad/contabilidad_tema12_funcionalidades_mejoradas.html", "titulo": "Análisis de estados contables"}, {"n": 13, "ruta": "test/html/contabilidad/contabilidad_tema13_funcionalidades_mejoradas.html", "titulo": "Análisis patrimonial y financiero"}, {"n": 14, "ruta": "test/html/contabilidad/contabilidad_tema14_funcionalidades_mejoradas.html", "titulo": "Análisis económico e indicadores de calidad"}, {"n": 15, "ruta": "test/html/contabilidad/contabilidad_tema15_funcionalidades_mejoradas.html", "titulo": "Aplicaciones informáticas para el análisis de los estados contables"}], "resumenes": [{"n": 1, "titulo": "Creación de empresas. Fondos propios y financiación", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 01 - Creación de empresas. Fondos propios y financiación.pdf"}, {"n": 2, "titulo": "El inmovilizado y las amortizaciones", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 02 - El inmovilizado y las amortizaciones.pdf"}, {"n": 3, "titulo": "Las cuentas comerciales y financieras", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 03 - Las cuentas comerciales y financieras.pdf"}, {"n": 4, "titulo": "Los impuestos de las empresas", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 04 - Los impuestos de las empresas.pdf"}, {"n": 5, "titulo": "El impuesto sobre el valor añadido", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 05 - El impuesto sobre el valor añadido.pdf"}, {"n": 6, "titulo": "El cierre contable", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 06 - El cierre contable.pdf"}, {"n": 7, "titulo": "Las cuentas anuales", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 07 - Las cuentas anuales.pdf"}, {"n": 8, "titulo": "La auditoría", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 08 - La auditoría.pdf"}, {"n": 9, "titulo": "Análisis y clasificación de costes", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 09 - Análisis y clasificación de costes.pdf"}, {"n": 10, "titulo": "Estudio de la producción en la contabilidad de gestión o costes", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 10 - Estudio de la producción en la contabilidad de gestión o costes.pdf"}, {"n": 11, "titulo": "Modelos full cost y direct cost. Análisis de desviaciones", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 11 - Modelos full cost y direct cost. Análisis de desviaciones.pdf"}, {"n": 12, "titulo": "Análisis de estados contables", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 12 - Análisis de estados contables.pdf"}, {"n": 13, "titulo": "Análisis patrimonial y financiero", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 13 - Análisis patrimonial y financiero.pdf"}, {"n": 14, "titulo": "Análisis económico e indicadores de calidad", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 14 - Análisis económico e indicadores de calidad.pdf"}, {"n": 15, "titulo": "Aplicaciones informáticas para el análisis de los estados contables", "ruta": "resumenes-pdf/Contabilidad y fiscalidad/Tema 15 - Aplicaciones informáticas para el análisis de los estados contables.pdf"}], "fallos": "evaluacion/repaso-fallos/repaso_fallos.html?asignatura=contabilidad", "casos": "evaluacion/casos-practicos/casos_contabilidad.html", "completo": "resumenes-pdf/Contabilidad y fiscalidad - Resúmenes completos.pdf"}, "financiera": {"nombre": "Gestión financiera", "evas": [{"n": 1, "ruta": "evaluacion/gestion financiera/gestion_financiera_evaluacion01.html"}, {"n": 2, "ruta": "evaluacion/gestion financiera/gestion_financiera_evaluacion02.html"}, {"n": 3, "ruta": "evaluacion/gestion financiera/gestion_financiera_evaluacion03.html"}, {"n": 4, "ruta": "evaluacion/gestion financiera/gestion_financiera_evaluacion04.html"}, {"n": 5, "ruta": "evaluacion/gestion financiera/gestion_financiera_evaluacion05.html"}, {"n": 6, "ruta": "evaluacion/gestion financiera/gestion_financiera_evaluacion06.html"}, {"n": 7, "ruta": "evaluacion/gestion financiera/gestion_financiera_evaluacion07.html"}], "temas": [{"n": 1, "ruta": "test/html/gestion-financiera/gestion_financiera_tema01_funcionalidades_mejoradas.html", "titulo": "El sistema financiero"}, {"n": 2, "ruta": "test/html/gestion-financiera/gestion_financiera_tema02_funcionalidades_mejoradas.html", "titulo": "Necesidades financieras de la empresa"}, {"n": 3, "ruta": "test/html/gestion-financiera/gestion_financiera_tema03_funcionalidades_mejoradas.html", "titulo": "Ayudas y subvenciones"}, {"n": 4, "ruta": "test/html/gestion-financiera/gestion_financiera_tema04_funcionalidades_mejoradas.html", "titulo": "Productos de pasivo"}, {"n": 5, "ruta": "test/html/gestion-financiera/gestion_financiera_tema05_funcionalidades_mejoradas.html", "titulo": "Productos de activo"}, {"n": 6, "ruta": "test/html/gestion-financiera/gestion_financiera_tema06_funcionalidades_mejoradas.html", "titulo": "Servicios bancarios"}, {"n": 7, "ruta": "test/html/gestion-financiera/gestion_financiera_tema07_funcionalidades_mejoradas.html", "titulo": "Factoring y confirming"}, {"n": 8, "ruta": "test/html/gestion-financiera/gestion_financiera_tema08_funcionalidades_mejoradas.html", "titulo": "Valoración de productos y servicios financieros"}, {"n": 9, "ruta": "test/html/gestion-financiera/gestion_financiera_tema09_funcionalidades_mejoradas.html", "titulo": "Financiación ajena a largo plazo"}, {"n": 10, "ruta": "test/html/gestion-financiera/gestion_financiera_tema10_funcionalidades_mejoradas.html", "titulo": "El contrato de seguro"}, {"n": 11, "ruta": "test/html/gestion-financiera/gestion_financiera_tema11_funcionalidades_mejoradas.html", "titulo": "Mercados financieros"}, {"n": 12, "ruta": "test/html/gestion-financiera/gestion_financiera_tema12_funcionalidades_mejoradas.html", "titulo": "Derivados financieros"}, {"n": 13, "ruta": "test/html/gestion-financiera/gestion_financiera_tema13_funcionalidades_mejoradas.html", "titulo": "Análisis de inversiones"}, {"n": 14, "ruta": "test/html/gestion-financiera/gestion_financiera_tema14_funcionalidades_mejoradas.html", "titulo": "Presupuestos"}, {"n": 15, "ruta": "test/html/gestion-financiera/gestion_financiera_tema15_funcionalidades_mejoradas.html", "titulo": "Aplicaciones financieras de la hoja de cálculo"}], "resumenes": [{"n": 1, "titulo": "El sistema financiero", "ruta": "resumenes-pdf/Gestión financiera/Tema 01 - El sistema financiero.pdf"}, {"n": 2, "titulo": "Necesidades financieras de la empresa", "ruta": "resumenes-pdf/Gestión financiera/Tema 02 - Necesidades financieras de la empresa.pdf"}, {"n": 3, "titulo": "Ayudas y subvenciones", "ruta": "resumenes-pdf/Gestión financiera/Tema 03 - Ayudas y subvenciones.pdf"}, {"n": 4, "titulo": "Productos de pasivo", "ruta": "resumenes-pdf/Gestión financiera/Tema 04 - Productos de pasivo.pdf"}, {"n": 5, "titulo": "Productos de activo", "ruta": "resumenes-pdf/Gestión financiera/Tema 05 - Productos de activo.pdf"}, {"n": 6, "titulo": "Servicios bancarios", "ruta": "resumenes-pdf/Gestión financiera/Tema 06 - Servicios bancarios.pdf"}, {"n": 7, "titulo": "Factoring y confirming", "ruta": "resumenes-pdf/Gestión financiera/Tema 07 - Factoring y confirming.pdf"}, {"n": 8, "titulo": "Valoración de productos y servicios financieros", "ruta": "resumenes-pdf/Gestión financiera/Tema 08 - Valoración de productos y servicios financieros.pdf"}, {"n": 9, "titulo": "Financiación ajena a largo plazo", "ruta": "resumenes-pdf/Gestión financiera/Tema 09 - Financiación ajena a largo plazo.pdf"}, {"n": 10, "titulo": "El contrato de seguro", "ruta": "resumenes-pdf/Gestión financiera/Tema 10 - El contrato de seguro.pdf"}, {"n": 11, "titulo": "Mercados financieros", "ruta": "resumenes-pdf/Gestión financiera/Tema 11 - Mercados financieros.pdf"}, {"n": 12, "titulo": "Derivados financieros", "ruta": "resumenes-pdf/Gestión financiera/Tema 12 - Derivados financieros.pdf"}, {"n": 13, "titulo": "Análisis de inversiones", "ruta": "resumenes-pdf/Gestión financiera/Tema 13 - Análisis de inversiones.pdf"}, {"n": 14, "titulo": "Presupuestos", "ruta": "resumenes-pdf/Gestión financiera/Tema 14 - Presupuestos.pdf"}, {"n": 15, "titulo": "Aplicaciones financieras de la hoja de cálculo", "ruta": "resumenes-pdf/Gestión financiera/Tema 15 - Aplicaciones financieras de la hoja de cálculo.pdf"}], "fallos": "evaluacion/repaso-fallos/repaso_fallos.html?asignatura=financiera", "casos": "evaluacion/casos-practicos/casos_financiera.html", "completo": "resumenes-pdf/Gestión financiera - Resúmenes completos.pdf"}, "rrhh": {"nombre": "Gestión de recursos humanos", "evas": [{"n": 1, "ruta": "evaluacion/gestion rrhh/gestion_rrhh_evaluacion01.html"}, {"n": 2, "ruta": "evaluacion/gestion rrhh/gestion_rrhh_evaluacion02.html"}, {"n": 3, "ruta": "evaluacion/gestion rrhh/gestion_rrhh_evaluacion03.html"}, {"n": 4, "ruta": "evaluacion/gestion rrhh/gestion_rrhh_evaluacion04.html"}, {"n": 5, "ruta": "evaluacion/gestion rrhh/gestion_rrhh_evaluacion05.html"}, {"n": 6, "ruta": "evaluacion/gestion rrhh/gestion_rrhh_evaluacion06.html"}, {"n": 7, "ruta": "evaluacion/gestion rrhh/gestion_rrhh_evaluacion07.html"}, {"n": 8, "ruta": "evaluacion/gestion rrhh/gestion_rrhh_evaluacion08.html"}], "temas": [{"n": 1, "ruta": "test/html/rrhh/rrhh_tema01_funcionalidades_mejoradas.html", "titulo": "La relación laboral y la normativa reguladora"}, {"n": 2, "ruta": "test/html/rrhh/rrhh_tema02_funcionalidades_mejoradas.html", "titulo": "El contrato de trabajo"}, {"n": 3, "ruta": "test/html/rrhh/rrhh_tema03_funcionalidades_mejoradas.html", "titulo": "Modalidades de contratación"}, {"n": 4, "ruta": "test/html/rrhh/rrhh_tema04_funcionalidades_mejoradas.html", "titulo": "Organismos públicos en la contratación laboral. Ayudas y subvenciones"}, {"n": 5, "ruta": "test/html/rrhh/rrhh_tema05_funcionalidades_mejoradas.html", "titulo": "Documentación en el proceso de contratación"}, {"n": 6, "ruta": "test/html/rrhh/rrhh_tema06_funcionalidades_mejoradas.html", "titulo": "El sistema de la Seguridad Social"}, {"n": 7, "ruta": "test/html/rrhh/rrhh_tema07_funcionalidades_mejoradas.html", "titulo": "El régimen especial de trabajadores autónomos"}, {"n": 8, "ruta": "test/html/rrhh/rrhh_tema08_funcionalidades_mejoradas.html", "titulo": "El sistema complementario de previsión social"}, {"n": 9, "ruta": "test/html/rrhh/rrhh_tema09_funcionalidades_mejoradas.html", "titulo": "Incidencias en la relación laboral. Modificaciones y suspensión del contrato"}, {"n": 10, "ruta": "test/html/rrhh/rrhh_tema10_funcionalidades_mejoradas.html", "titulo": "Extinción del contrato de trabajo"}, {"n": 11, "ruta": "test/html/rrhh/rrhh_tema11_funcionalidades_mejoradas.html", "titulo": "El recibo de salario. La nómina"}, {"n": 12, "ruta": "test/html/rrhh/rrhh_tema12_funcionalidades_mejoradas.html", "titulo": "Cálculo y confección de nóminas"}, {"n": 13, "ruta": "test/html/rrhh/rrhh_tema13_funcionalidades_mejoradas.html", "titulo": "Cálculo e ingreso de las cuotas a la Seguridad Social"}, {"n": 14, "ruta": "test/html/rrhh/rrhh_tema14_funcionalidades_mejoradas.html", "titulo": "Cálculo e ingreso de las retenciones de IRPF"}, {"n": 15, "ruta": "test/html/rrhh/rrhh_tema15_funcionalidades_mejoradas.html", "titulo": "Gestión informatizada de los RR.HH. NOMINASOL"}], "resumenes": [{"n": 1, "titulo": "La relación laboral y la normativa reguladora", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 01 - La relación laboral y la normativa reguladora.pdf"}, {"n": 2, "titulo": "El contrato de trabajo", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 02 - El contrato de trabajo.pdf"}, {"n": 3, "titulo": "Modalidades de contratación", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 03 - Modalidades de contratación.pdf"}, {"n": 4, "titulo": "Organismos públicos en la contratación laboral. Ayudas y subvenciones", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 04 - Organismos públicos en la contratación laboral. Ayudas y subvenciones.pdf"}, {"n": 5, "titulo": "Documentación en el proceso de contratación", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 05 - Documentación en el proceso de contratación.pdf"}, {"n": 6, "titulo": "El sistema de la Seguridad Social", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 06 - El sistema de la Seguridad Social.pdf"}, {"n": 7, "titulo": "El régimen especial de trabajadores autónomos", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 07 - El régimen especial de trabajadores autónomos.pdf"}, {"n": 8, "titulo": "El sistema complementario de previsión social", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 08 - El sistema complementario de previsión social.pdf"}, {"n": 9, "titulo": "Incidencias en la relación laboral. Modificaciones y suspensión del contrato", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 09 - Incidencias en la relación laboral. Modificaciones y suspensión del contrato.pdf"}, {"n": 10, "titulo": "Extinción del contrato de trabajo", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 10 - Extinción del contrato de trabajo.pdf"}, {"n": 11, "titulo": "El recibo de salario. La nómina", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 11 - El recibo de salario. La nómina.pdf"}, {"n": 12, "titulo": "Cálculo y confección de nóminas", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 12 - Cálculo y confección de nóminas.pdf"}, {"n": 13, "titulo": "Cálculo e ingreso de las cuotas a la Seguridad Social", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 13 - Cálculo e ingreso de las cuotas a la Seguridad Social.pdf"}, {"n": 14, "titulo": "Cálculo e ingreso de las retenciones de IRPF", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 14 - Cálculo e ingreso de las retenciones de IRPF.pdf"}, {"n": 15, "titulo": "Gestión informatizada de los RR.HH. NOMINASOL", "ruta": "resumenes-pdf/Gestión de recursos humanos/Tema 15 - Gestión informatizada de los RR.HH. NOMINASOL.pdf"}], "fallos": "evaluacion/repaso-fallos/repaso_fallos.html?asignatura=rrhh", "casos": "evaluacion/casos-practicos/casos_rrhh.html", "completo": "resumenes-pdf/Gestión de recursos humanos - Resúmenes completos.pdf"}};
-const HOJAS_CIFRADAS = {"s": "Ur9rCspxTRSlI64dJXEHwA==", "iv": "2t1+POEIQXP3fmxY", "d": "lpHOHp9G6j/DIhisquArVr3ZbJQNQZzYmKIk/eBu5KYTWm38c7k13bFfhksfeAyLgtMexNwjUgXyd0+KT/+tvLt5M8w4BeFLCHqhzfRsdbiAKcZPndTf+xD7zkBVacRRtlK+gwELofIVNw9s9/hhHhoWDFAKmiDQhophw7v0oXMuzXdclTGxBOArvJmWIMUAn67B9L7eQNKC32g/ioIulVbe+Df7LWFuPq6ximHW5krXkarvzAURwXg+CtFiQ8c6exUroZqgABxp2E0cv79KNo7ganJuH9v7by2NzoEE3J+eQfegVeaaVNO4ZFFQciqByuJjp08GqZa+MgItXMFdo/0nJYmslEeRPPui+4MMZpsalhRj", "n": 600000};
+const HOJAS_CIFRADAS = {"s": "XoD5LK8g2Eb+DIsmcwKJEQ==", "iv": "Hd9nDi0kpYRSErh7", "d": "LFe4X9utN3GIGmK+Ss0dQPM+3hbbHndgTZZQcuQJ+DgsrNTQTXmoBBcRsC9LjEuBbqQTmpNSpyuL/70WjPK+X7P1RglfSSOZozC+r35HzZzXQMzmDsnhzg4ZmMyOY6nb+BfvV5ywCJdm/RuDPu0K2uWMM42iTjRIWrVlBE6sngSQ0jF4uHLTYznFReLQqx6uKa3gUwh0eichsFSERMsjirXEXzjdNLwdqE47VfyiHp8/PkOPTDHTw98hDJUhXH9lzx0NceaRMqngye5ieDh2Efu5j55uoIDNcVhylNDvjJHTFSghhRFD8OIzT2Fd6qli/g7LQo+pSsSP6jJW7/kpEVY/RhEeVzWgrxqAYGoK7CbyxNgW", "n": 600000};
 const SUPABASE_URL = "https://qksojpxbmktozaiaqyhu.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFrc29qcHhibWt0b3phaWFxeWh1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjMzMDg2OTIsImV4cCI6MjA3ODg4NDY5Mn0.5PGy-bbK-P2iRGgbEoK2vEpoPzbnRsq1_kbyQsuCmKQ";
 const URL_HOJA = (window.AGENTE_ADMIN_CONFIG || {}).googleSheetsWebAppUrl || "";
@@ -660,6 +770,7 @@ function abrir(tab){
   else if (tab !== "inicio") pintarAsignatura(tab);
   history.replaceState(null, "", "#" + tab);
   if (window.navMarcar) window.navMarcar(tab);
+  if (tab === "inicio" && typeof HOY_FILAS !== "undefined" && HOY_FILAS.length) setTimeout(dibujarEvolucion, 0);
 }
 document.querySelectorAll(".pestana").forEach(b => b.addEventListener("click", () => { abrir(b.dataset.tab); scrollTo({top:0}); }));
 function abrirCalc(b){
@@ -694,6 +805,238 @@ function pintarAsignatura(k){
       <div class="res-lineas">${res}</div>
     </section>`;
 }
+
+// ---------- Buscador (14/12/2026): preguntas de EVA y temas (js/buscador.json), temas y resúmenes ----------
+(function(){
+  const dlg = $("buscador"), inp = $("bus-q"), res = $("bus-res");
+  const COL = { contabilidad: "#ffb547", financiera: "#2fffb2", rrhh: "#c06bff" };
+  const NOM = { contabilidad: "Contabilidad", financiera: "Gestión financiera", rrhh: "RRHH" };
+  const nrm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  let BANCO = null, cargando = null, filtroK = "", t = 0;
+  const cargar = () => cargando || (cargando = fetch("js/buscador.json").then(r => r.json()).then(d => {
+    BANCO = d.map(x => Object.assign(x, { n: nrm(x.q + " " + x.r + " " + x.e) }));
+  }).catch(() => { BANCO = []; res.innerHTML = "<p class='bus-info'>No se pudo cargar el buscador. Comprueba la conexión.</p>"; }));
+  const marcar = (txt, ps) => {
+    let h = esc(txt);
+    ps.forEach(p => {
+      const n = nrm(h); let out = "", i = 0, j;
+      while ((j = n.indexOf(p, i)) >= 0) { out += h.slice(i, j) + "<mark>" + h.slice(j, j + p.length) + "</mark>"; i = j + p.length; }
+      h = out + h.slice(i);
+    });
+    return h;
+  };
+  function buscar(){
+    const q = nrm(inp.value).trim();
+    const ps = q.split(/\s+/).filter(p => p.length >= 2);
+    if (q.length < 3 || !ps.length) { res.innerHTML = "<p class='bus-info'>Escribe al menos 3 letras. Busca en las preguntas de las EVA y de los tests por tema, en sus respuestas y en los títulos de los temas y resúmenes.</p>"; return; }
+    if (!BANCO) { res.innerHTML = "<p class='bus-info'>Cargando preguntas…</p>"; cargar().then(buscar); return; }
+    const ok = x => ps.every(p => x.includes(p));
+    // Temas y resúmenes (de los datos de la portada)
+    const temas = [];
+    Object.keys(DATOS).forEach(k => {
+      if (filtroK && k !== filtroK) return;
+      (DATOS[k].temas || []).forEach(tm => {
+        if (!tm.titulo || !ok(nrm(tm.titulo))) return;
+        const r = (DATOS[k].resumenes || []).find(x => x.n === tm.n);
+        temas.push("<a class='bus-tema' style='--c:" + COL[k] + "' href='" + enc(r ? r.ruta : tm.ruta) + "'" + (r ? " target='_blank' rel='noopener'" : "") + "><span>" + marcar("Tema " + tm.n + " · " + tm.titulo, ps) + "</span><small>" + NOM[k] + (r ? " · resumen PDF" : " · test") + "</small></a>");
+      });
+    });
+    const hits = BANCO.filter(x => (!filtroK || x.a === filtroK) && ok(x.n));
+    const MAX = 60;
+    let h = "<p class='bus-info'>" + (hits.length + temas.length ? hits.length + (hits.length === 1 ? " pregunta" : " preguntas") + (temas.length ? " · " + temas.length + (temas.length === 1 ? " tema" : " temas") : "") : "Sin resultados. Prueba con otra palabra o quita alguna.") + "</p>";
+    if (temas.length) h += "<div class='bus-grupo'>Temas y resúmenes</div>" + temas.join("");
+    if (hits.length) h += "<div class='bus-grupo'>Preguntas</div>" + hits.slice(0, MAX).map(x =>
+      "<details class='bus-preg' style='--c:" + COL[x.a] + "'><summary><div class='bus-q'>" + marcar(x.q, ps) + "</div><div class='bus-meta'><span class='asig'>" + NOM[x.a] + "</span>"
+      + x.f.map(f => "<a href='" + enc(f[1]) + "'>" + esc(f[0]) + "</a>").join("") + "</div></summary>"
+      + "<div class='bus-det'><p class='ok'>✓ " + marcar(x.r, ps) + "</p>" + (x.e ? "<p>" + marcar(x.e, ps) + "</p>" : "") + "</div></details>").join("")
+      + (hits.length > MAX ? "<p class='bus-info'>Y " + (hits.length - MAX) + " más: añade otra palabra para afinar.</p>" : "");
+    res.innerHTML = h;
+  }
+  window.abrirBuscador = () => { if (!dlg.open) dlg.showModal(); cargar(); setTimeout(() => inp.focus(), 30); };
+  $("bus-cerrar").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  inp.addEventListener("input", () => { clearTimeout(t); t = setTimeout(buscar, 180); });
+  $("bus-filtros").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    filtroK = b.dataset.k;
+    document.querySelectorAll("#bus-filtros button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    buscar();
+  });
+  document.addEventListener("keydown", e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k" && !$("app").classList.contains("oculto")) { e.preventDefault(); window.abrirBuscador(); }
+  });
+})();
+
+// ---------- App instalable y tests sin conexión (14/12/2026) ----------
+(function(){
+  let aviso = null;
+  const btnI = $("app-instalar"), btnG = $("app-guardar"), est = $("app-estado"), barra = $("app-barra");
+  const instalada = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  function pintarInstalar(){
+    if (instalada()) { btnI.textContent = "✓ App instalada"; btnI.disabled = true; return; }
+    btnI.disabled = false;
+  }
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); aviso = e; pintarInstalar(); });
+  addEventListener("appinstalled", () => { aviso = null; est.innerHTML = "<b>✓ App instalada.</b> Ya la tienes en tu pantalla de inicio."; pintarInstalar(); });
+  btnI.addEventListener("click", async () => {
+    if (aviso) { aviso.prompt(); try { await aviso.userChoice; } catch (e) {} aviso = null; return; }
+    est.textContent = ios ? "En iPhone: abre esta web en Safari, toca Compartir (□↑) y elige «Añadir a pantalla de inicio»."
+      : "En el menú del navegador (⋮), elige «Instalar app» o «Añadir a pantalla de inicio».";
+  });
+  pintarInstalar();
+  // Lista de páginas para usar sin conexión: todas las EVA, temas, casos, repaso y calculadoras
+  function paginas(){
+    const l = ["index.html", "js/config.js", "js/clase.js", "js/navegacion.js", "js/buscador.json",
+      "evaluacion/repaso-fallos/repaso_fallos.html", "evaluacion/repaso-fallos/repaso_examen.html",
+      "utilidades/boletin_calificaciones.html", "utilidades/calculadora_examen_neon.html", "utilidades/calculadora_notas_asignatura.html"];
+    Object.values(DATOS).forEach(a => { (a.evas || []).concat(a.temas || []).forEach(x => l.push(x.ruta)); if (a.casos) l.push(a.casos); });
+    return l.map(enc);
+  }
+  async function contarGuardadas(){
+    if (!("caches" in window)) return;
+    const c = await caches.open("clase-web"), l = paginas();
+    let n = 0; for (const u of l) if (await c.match(u)) n++;
+    if (n >= l.length) { btnG.textContent = "✓ Tests guardados · actualizar"; est.innerHTML = "<b>✓ Todo guardado:</b> puedes hacer los tests sin conexión."; }
+    else if (n > 1) est.textContent = n + " de " + l.length + " páginas ya guardadas en este dispositivo.";
+  }
+  btnG.addEventListener("click", async () => {
+    if (!("caches" in window) || !("serviceWorker" in navigator)) { est.textContent = "Este navegador no permite guardar la web sin conexión."; return; }
+    const l = paginas(), c = await caches.open("clase-web");
+    btnG.disabled = true; barra.hidden = false; let ok = 0, mal = 0;
+    for (let i = 0; i < l.length; i++) {
+      try { const r = await fetch(l[i], { cache: "reload" }); if (r.ok) { await c.put(l[i], r); ok++; } else mal++; } catch (e) { mal++; }
+      barra.firstChild.style.width = Math.round(100 * (i + 1) / l.length) + "%";
+      est.textContent = "Guardando… " + (i + 1) + " de " + l.length;
+    }
+    btnG.disabled = false; setTimeout(() => { barra.hidden = true; }, 800);
+    est.innerHTML = mal ? "Guardadas " + ok + " páginas; " + mal + " no se pudieron (¿sin conexión?). Vuelve a intentarlo con internet."
+      : "<b>✓ " + ok + " páginas guardadas.</b> Ya puedes hacer los tests sin conexión. Los resúmenes PDF se guardan al abrirlos.";
+    btnG.textContent = "✓ Tests guardados · actualizar";
+  });
+  contarGuardadas();
+})();
+
+/* ---------- Tu camino al examen (14/12/2026) ---------- */
+const EXAMEN = new Date(2027, 0, 16);   // Exámenes de recuperación: 16 de enero de 2027
+function pintarCuentaAtras(){
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  const dias = Math.round((EXAMEN - hoy) / 86400000);
+  $("hoy-dias").innerHTML = dias > 1 ? dias + "<small>días</small>" : dias === 1 ? "1<small>día</small>" : dias === 0 ? "¡Hoy!" : "Hecho";
+  $("hoy-fecha").textContent = dias >= 0 ? "sábado, 16 de enero de 2027" : "El examen ya pasó: ¡enhorabuena por el esfuerzo!";
+}
+pintarCuentaAtras();
+// Fecha de un intento («13/12», «13/12/2026» o «2026-12-13») → Date local. Sin año: el más reciente que no sea futuro.
+function fechaIntento(s){
+  s = String(s || "");
+  let m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+  m = s.match(/^(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?/);
+  if (!m) return null;
+  const hoy = new Date();
+  let y = m[3] ? (+m[3] < 100 ? 2000 + +m[3] : +m[3]) : hoy.getFullYear();
+  let d = new Date(y, +m[2] - 1, +m[1]);
+  if (!m[3] && d > hoy) d = new Date(y - 1, +m[2] - 1, +m[1]);
+  return d;
+}
+const claveDia = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+let HOY_FILAS = [];
+function pintarCamino(filas){
+  HOY_FILAS = filas || [];
+  // Racha: días seguidos con algún test, contando hasta hoy (o hasta ayer si hoy aún no has hecho ninguno)
+  const dias = new Set();
+  HOY_FILAS.forEach(r => { const d = fechaIntento(r[0]); if (d) dias.add(claveDia(d)); });
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  const cursor = new Date(hoy);
+  if (!dias.has(claveDia(cursor))) cursor.setDate(cursor.getDate() - 1);
+  let racha = 0;
+  while (dias.has(claveDia(cursor))) { racha++; cursor.setDate(cursor.getDate() - 1); }
+  const orden = Array.from(dias).sort();
+  let mejor = 0, seguidos = 0, previo = null;
+  orden.forEach(k => {
+    const d = new Date(k + "T00:00:00");
+    seguidos = previo && Math.round((d - previo) / 86400000) === 1 ? seguidos + 1 : 1;
+    mejor = Math.max(mejor, seguidos); previo = d;
+  });
+  $("hoy-racha").innerHTML = racha + "<small>" + (racha === 1 ? "día" : "días") + "</small>";
+  $("hoy-racha-txt").textContent = !dias.size ? "Haz tu primer test para empezar"
+    : racha === 0 ? "Haz un test hoy para empezar otra · mejor: " + mejor
+    : (dias.has(claveDia(hoy)) ? "¡Hoy ya has estudiado!" : "Haz un test hoy para no perderla") + " · mejor: " + mejor;
+  dibujarEvolucion();
+}
+// Gráfica: nota media de cada día por asignatura (EVA y temas). Colores validados para fondo oscuro.
+const EVO_ASIG = [["contabilidad", "Contabilidad", "#d98420"], ["financiera", "Gestión financiera", "#0fb07c"], ["rrhh", "RRHH", "#b866ff"]];
+function dibujarEvolucion(){
+  const caja = $("hoy-svg");
+  if (!caja || (caja.offsetParent === null && caja.dataset.w)) return;
+  const porDia = {};
+  HOY_FILAS.forEach(r => {
+    const d = fechaIntento(r[0]), k = claveAsig(r[1]), n = parseFloat(String(r[5]).replace(",", "."));
+    if (!d || !k || isNaN(n)) return;
+    const c = claveDia(d);
+    ((porDia[c] = porDia[c] || {})[k] = porDia[c][k] || []).push(n);
+  });
+  const dias = Object.keys(porDia).sort();
+  $("hoy-ley").innerHTML = EVO_ASIG.map(a => "<span><i style='--k:" + a[2] + "'></i>" + a[1] + "</span>").join("") + "<span><i style='--k:rgba(255,255,255,.35)'></i>Aprobado (5)</span>";
+  if (!dias.length) { caja.innerHTML = "<p class='vacio'>Cuando hagas tests, aquí verás cómo evoluciona tu nota día a día.</p>"; return; }
+  const W = Math.max(280, Math.round(caja.clientWidth || 600)), H = W < 500 ? 190 : 220;
+  caja.dataset.w = W;
+  const m = { l: 30, r: W < 500 ? 12 : 92, t: 16, b: 26 };
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const x = i => m.l + (dias.length === 1 ? iw / 2 : i * iw / (dias.length - 1));
+  const y = v => m.t + ih - v / 10 * ih;
+  const corto = c => { const p = c.split("-"); return +p[2] + "/" + +p[1]; };
+  const media = a => a.reduce((s, v) => s + v, 0) / a.length;
+  const f2 = v => v.toFixed(2).replace(".", ",");
+  let s = "<svg viewBox='0 0 " + W + " " + H + "' role='img' aria-label='Evolución de la nota media por día y asignatura'>";
+  [0, 5, 10].forEach(v => {
+    s += "<line x1='" + m.l + "' x2='" + (W - m.r) + "' y1='" + y(v) + "' y2='" + y(v) + "' stroke='" + (v === 5 ? "rgba(255,255,255,.35)" : "rgba(255,255,255,.08)") + "'" + (v === 5 ? " stroke-dasharray='4 4'" : "") + "/>";
+    s += "<text x='" + (m.l - 8) + "' y='" + (y(v) + 4) + "' text-anchor='end' fill='#93a7c2' font-size='11'>" + v + "</text>";
+  });
+  const paso = Math.max(1, Math.ceil(dias.length / Math.floor(iw / 46)));
+  dias.forEach((c, i) => { if (i % paso === 0 || i === dias.length - 1) s += "<text x='" + x(i) + "' y='" + (H - 6) + "' text-anchor='middle' fill='#93a7c2' font-size='11'>" + corto(c) + "</text>"; });
+  const finales = [];
+  EVO_ASIG.forEach(a => {
+    const pts = dias.map((c, i) => porDia[c][a[0]] ? [x(i), y(media(porDia[c][a[0]])), media(porDia[c][a[0]])] : null).filter(Boolean);
+    if (!pts.length) return;
+    if (pts.length > 1) s += "<polyline fill='none' stroke='" + a[2] + "' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' points='" + pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ") + "'/>";
+    pts.forEach(p => { s += "<circle cx='" + p[0].toFixed(1) + "' cy='" + p[1].toFixed(1) + "' r='4' fill='" + a[2] + "' stroke='#0a1222' stroke-width='2'/>"; });
+    const u = pts[pts.length - 1];
+    finales.push({ y: u[1], x: u[0], t: a[1], v: u[2] });
+  });
+  // Etiquetas directas al final de cada línea (en el color del texto), separadas para que no se pisen
+  if (W >= 500) {
+    finales.sort((p, q) => p.y - q.y);
+    finales.forEach((p, i) => { if (i && p.y - finales[i - 1].y < 15) p.y = finales[i - 1].y + 15; });
+    finales.forEach(p => { s += "<text x='" + (W - m.r + 8) + "' y='" + (p.y + 4) + "' fill='#e9f3ff' font-size='11'>" + esc(p.t.replace("Gestión financiera", "Financiera")) + " " + f2(p.v) + "</text>"; });
+  }
+  s += "<line id='hoy-cruz' y1='" + m.t + "' y2='" + (m.t + ih) + "' stroke='rgba(159,220,255,.5)' visibility='hidden'/>";
+  s += "<rect id='hoy-zona' x='" + m.l + "' y='0' width='" + iw + "' height='" + H + "' fill='transparent'/>";
+  s += "</svg><div class='hoy-tip' id='hoy-tip' hidden></div>";
+  caja.innerHTML = s;
+  const svg = caja.querySelector("svg"), cruz = $("hoy-cruz"), tip = $("hoy-tip");
+  const mover = ev => {
+    const p = (ev.touches ? ev.touches[0] : ev);
+    const r = svg.getBoundingClientRect(), px = (p.clientX - r.left) * W / r.width;
+    const i = dias.length === 1 ? 0 : Math.max(0, Math.min(dias.length - 1, Math.round((px - m.l) / (iw / (dias.length - 1)))));
+    const c = dias[i], X = x(i);
+    cruz.setAttribute("x1", X); cruz.setAttribute("x2", X); cruz.setAttribute("visibility", "visible");
+    tip.innerHTML = "<b>" + corto(c) + "</b>" + EVO_ASIG.filter(a => porDia[c][a[0]]).map(a => {
+      const l = porDia[c][a[0]];
+      return "<div><i style='--k:" + a[2] + "'></i>" + a[1] + " <small>(" + l.length + (l.length === 1 ? " test" : " tests") + ")</small><em>" + f2(media(l)) + "</em></div>";
+    }).join("");
+    tip.hidden = false;
+    const left = X * r.width / W;
+    tip.style.left = Math.max(80, Math.min(r.width - 80, left)) + "px";
+    tip.style.top = (Math.min(...EVO_ASIG.filter(a => porDia[c][a[0]]).map(a => y(media(porDia[c][a[0]])))) * r.height / H - tip.offsetHeight - 10 < 0 ? 4 : 0) + "px";
+  };
+  const salir = () => { cruz.setAttribute("visibility", "hidden"); tip.hidden = true; };
+  const zona = $("hoy-zona");
+  zona.addEventListener("mousemove", mover); zona.addEventListener("mouseleave", salir);
+  zona.addEventListener("touchstart", mover, { passive: true }); zona.addEventListener("touchmove", mover, { passive: true });
+}
+let hoyTimer = 0;
+addEventListener("resize", () => { clearTimeout(hoyTimer); hoyTimer = setTimeout(() => { if (HOY_FILAS.length) dibujarEvolucion(); }, 200); });
 
 /* ---------- Mis notas (desde el Google Sheet de la clase) ---------- */
 function claveAsig(n){ n = String(n||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,""); return n.includes("contab") ? "contabilidad" : n.includes("financ") ? "financiera" : (n.includes("recursos") || n.includes("rrhh")) ? "rrhh" : ""; }
@@ -761,7 +1104,7 @@ function cargarRegistro(){
   window[cb] = r => { REGISTRO = (r && r.pestanas) || {}; $("reg-estado").textContent = ""; pintarRegistro(); pintarNotas(filasDesdeRegistro(REGISTRO), ""); delete window[cb]; };
   const s = document.createElement("script");
   s.src = URL_HOJA + "?accion=registro&telefono=" + encodeURIComponent(telefono()) + "&callback=" + cb;
-  s.onerror = () => { $("reg-estado").textContent = "No se pudo cargar el registro"; $("notas-estado").textContent = "No se pudo leer tu Google Sheet"; };
+  s.onerror = () => { $("reg-estado").textContent = "No se pudo cargar el registro"; $("notas-estado").textContent = "No se pudo leer tu Google Sheet"; $("hoy-racha-txt").textContent = "Sin conexión con tu Sheet"; $("hoy-svg").innerHTML = "<p class='vacio'>No se pudo leer tu Google Sheet.</p>"; };
   document.head.appendChild(s);
   setTimeout(() => { if (!REGISTRO) { $("reg-estado").textContent = "Sin respuesta del registro"; $("notas-estado").textContent = "Sin respuesta de tu Google Sheet"; REGISTRO = {}; pintarRegistro(); } }, 20000);
 }
@@ -871,6 +1214,7 @@ document.addEventListener("click", e => {
 });
 function pintarNotas(filas, urlHoja){
   // Resumen de notas (panel de analítica). Datos: filas del Sheet personal.
+  if (filas !== RN_FILAS) pintarCamino(filas);
   RN_FILAS = filas;
   const esEva = RN_VISTA === "eva";
   const ASIGS = [["contabilidad","Contabilidad y fiscalidad","#ffb547"],["financiera","Gestión financiera","#2fffb2"],["rrhh","Gestión de RRHH","#c06bff"]];

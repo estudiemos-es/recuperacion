@@ -60,6 +60,17 @@
     .exp .fund{color:var(--cyan)}
     .exp-sec{display:block;margin-top:12px}.exp-sec:first-child{margin-top:6px}.exp-tit{display:block;font-weight:800;font-size:.92rem;margin-bottom:3px}.exp-txt{display:block;font-weight:500;line-height:1.55}.exp-porque .exp-tit{color:#7dd3fc}.exp-fallan .exp-tit{color:#fda4af}.exp-ejemplo .exp-tit{color:#fcd34d}.exp-truco .exp-tit{color:#c4b5fd}.exp-ojo .exp-tit{color:#fdba74}.exp-nota .exp-tit{color:#cbd5e1}.exp-fund .exp-tit{color:#86efac}
     .vacio{color:var(--muted);text-align:center;padding:30px 10px}
+    /* Fallos que se curan (14/12/2026): progreso y sección plegada de curadas */
+    .progreso{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:rgba(99,230,154,.07);border:1px solid rgba(99,230,154,.28)}
+    .progreso-txt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.9rem;margin-bottom:8px}
+    .progreso-txt b{color:var(--green)}
+    .barra-prog{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+    .barra-prog i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#2fd27f,#63e69a);box-shadow:0 0 10px rgba(99,230,154,.6);transition:width .6s}
+    details.curadas{margin-top:16px;border:1px dashed rgba(99,230,154,.45);border-radius:12px;padding:10px 14px;background:rgba(99,230,154,.05)}
+    details.curadas>summary{cursor:pointer;font-weight:800;color:var(--green)}
+    details.curadas .lista{margin-top:10px}
+    .chip.racha{background:rgba(98,231,242,.16);color:#c9f7fc;font-weight:700}
+    .fiesta{text-align:center;padding:26px 10px;color:var(--green);font-weight:800;font-size:1.05rem}
     @media (max-width:560px){h1{font-size:1.35rem}.resumen{flex-direction:column;align-items:stretch}.botones-examen{flex-direction:column}button.examen{width:100%}}
   </style>
 </head>
@@ -76,10 +87,10 @@
     <div class="filtro" id="filtro" role="group" aria-label="Qué fallos"></div>
     <div class="resumen">
       <div class="cifras">
-        <div class="cifra"><strong id="n-preguntas">0</strong><span>preguntas falladas</span></div>
-        <div class="cifra"><strong id="n-fallos">0</strong><span>fallos acumulados</span></div>
+        <div class="cifra"><strong id="n-preguntas">0</strong><span>pendientes</span></div>
+        <div class="cifra"><strong id="n-dominadas">0</strong><span>curadas</span></div>
         <div class="cifra"><strong id="n-repasos">0</strong><span>aciertos en repaso</span></div>
-        <div class="cifra"><strong id="n-dominadas">0</strong><span>dominadas</span></div>
+        <div class="cifra"><strong id="n-fallos">0</strong><span>fallos acumulados</span></div>
       </div>
       <div class="botones-examen">
         <span class="etq-examen">Test solo con tus fallos:</span>
@@ -89,8 +100,10 @@
         <button class="examen todas" id="btn-examen-todas" data-n="todas" type="button">Con todas</button>
       </div>
     </div>
+    <div class="progreso" id="progreso" hidden></div>
     <p id="nota"></p>
     <div class="lista" id="lista"></div>
+    <div id="curadas"></div>
   </section>
 </main>
 <script src="../../js/config.js"></script><script src="../../js/clase.js"></script><script src="../../js/navegacion.js"></script>
@@ -222,7 +235,8 @@
       s.rAciertos = r.aciertos || 0;
       s.rFallos = r.fallos || 0;
       s.racha = r.racha || 0;
-      // Dominada: 3 exámenes de repaso seguidos acertándola, sin fallarla después en una EVA.
+      // Curada («dominada»): 3 exámenes de repaso seguidos acertándola, sin fallarla después en una EVA o tema.
+      // Sale de la lista de fallos; si se vuelve a fallar en un test, vuelve a entrar.
       s.dominada = s.racha >= DOMINIO && !(s.ultimaOrden > (r.ultimaOrden || ""));
       s.prioridad = s.mal + s.blanco + s.rFallos - 0.5 * s.rAciertos;
       s.b = a.banco[s.qid];
@@ -254,15 +268,10 @@
   // Con un número: entran primero las que más te cuestan (sin las dominadas, salvo
   // que lo estén todas). Con «todas»: cada pregunta fallada una vez, en orden aleatorio.
   function construirExamen(key, n){
-    const todas = estadisticas(key);
-    if (!todas.length) return;
-    let ids;
-    if (n === "todas") ids = barajar(todas.map(s => s.qid));
-    else {
-      const pendientes = todas.filter(s => !s.dominada);
-      const lista = pendientes.length ? pendientes : todas;
-      ids = barajar(lista.slice(0, Number(n)).map(s => s.qid));
-    }
+    // Las curadas ya no entran: el test es solo con las pendientes.
+    const pendientes = estadisticas(key).filter(s => !s.dominada);
+    if (!pendientes.length) return;
+    const ids = n === "todas" ? barajar(pendientes.map(s => s.qid)) : barajar(pendientes.slice(0, Number(n)).map(s => s.qid));
     location.href = "repaso_examen.html#a=" + encodeURIComponent(key) + "&q=" + ids.join(",");
   }
 
@@ -318,38 +327,41 @@
     const resumen = {};
     ORDEN.forEach(k => { resumen[k] = estadisticas(k); });
     if (!actual) actual = ORDEN.find(k => resumen[k].length) || ORDEN[0];
-    $("#tabs").innerHTML = ORDEN.map(k => '<button class="tab" role="tab" type="button" data-k="' + k + '" aria-selected="' + (k === actual) + '">' + escapar(DATOS.asignaturas[k].titulo) + '<small>' + resumen[k].length + ' preguntas</small></button>').join("");
+    $("#tabs").innerHTML = ORDEN.map(k => '<button class="tab" role="tab" type="button" data-k="' + k + '" aria-selected="' + (k === actual) + '">' + escapar(DATOS.asignaturas[k].titulo) + '<small>' + resumen[k].filter(s => !s.dominada).length + ' pendientes' + ((nc => nc ? ' · ' + nc + (nc === 1 ? ' curada' : ' curadas') : '')(resumen[k].filter(s => s.dominada).length)) + '</small></button>').join("");
     document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => {
       actual = b.dataset.k;
       history.replaceState(null, "", "?asignatura=" + actual);
       pintar();
     }));
-    const lista = resumen[actual];
-    const dominadas = lista.filter(s => s.dominada).length;
-    const pendientes = lista.length - dominadas;
+    const todasA = resumen[actual];
+    const curadas = todasA.filter(s => s.dominada);
+    const lista = todasA.filter(s => !s.dominada);
     $("#n-preguntas").textContent = lista.length;
-    $("#n-fallos").textContent = lista.reduce((n, s) => n + s.mal + s.blanco, 0);
-    $("#n-repasos").textContent = lista.reduce((n, s) => n + s.rAciertos, 0);
-    $("#n-dominadas").textContent = dominadas;
+    $("#n-fallos").textContent = todasA.reduce((n, s) => n + s.mal + s.blanco, 0);
+    $("#n-repasos").textContent = todasA.reduce((n, s) => n + s.rAciertos, 0);
+    $("#n-dominadas").textContent = curadas.length;
     $("#filtro").innerHTML = [["todo", "Todos"], ["eva", "Solo EVA"], ["tema", "Solo temas"]]
       .map(([k, t]) => '<button type="button" data-f="' + k + '" aria-pressed="' + (k === filtro) + '">' + t + '</button>').join("");
     document.querySelectorAll("#filtro button").forEach(b => b.addEventListener("click", () => { filtro = b.dataset.f; pintar(); }));
     document.querySelectorAll("button.examen[data-n]").forEach(b => {
       const n = b.dataset.n;
-      // Un tamaño solo se ofrece si hay más fallos que ese número; si no, «Con todas» ya los incluye.
+      // Un tamaño solo se ofrece si hay más pendientes que ese número; si no, «Con todas» ya las incluye.
       b.classList.toggle("oculto", n !== "todas" && lista.length <= Number(n));
       b.disabled = !lista.length;
     });
     $("#btn-examen-todas").textContent = "Con todas (" + lista.length + ")";
-    const sufijoDominadas = dominadas ? " Las " + dominadas + " dominadas (3 repasos seguidos bien) no entran en los tests de 10, 20 o 30." : "";
-    $("#nota").textContent = !lista.length ? ""
-      : lista.length <= 10 ? "Tienes " + lista.length + " preguntas falladas: el test «Con todas» las incluye todas, una vez cada una y en orden aleatorio."
-      : "Tienes " + lista.length + " preguntas falladas. Los tests de 10, 20 o 30 toman primero las que más te cuestan; «Con todas» incluye las " + lista.length + ", una vez cada una." + sufijoDominadas;
-    if (!lista.length) {
-      $("#lista").innerHTML = '<p class="vacio">No hay fallos registrados ' + (filtro === "eva" ? "en las EVA de " : filtro === "tema" ? "en los temas de " : "en ") + 'esta asignatura.</p>';
-      return;
+    // Progreso: cuántas de tus preguntas falladas ya están curadas
+    const prog = $("#progreso");
+    prog.hidden = !todasA.length;
+    if (todasA.length) {
+      const pc = Math.round(100 * curadas.length / todasA.length);
+      prog.innerHTML = '<div class="progreso-txt"><span>Curadas: <b>' + curadas.length + '</b> de ' + todasA.length + ' preguntas falladas</span><span>Te quedan <b>' + lista.length + '</b> · ' + pc + ' %</span></div>'
+        + '<div class="barra-prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pc + '"><i style="width:' + pc + '%"></i></div>';
     }
-    $("#lista").innerHTML = lista.map((s, i) => {
+    $("#nota").textContent = !lista.length ? ""
+      : "Una pregunta se cura cuando la aciertas " + DOMINIO + " veces seguidas en los tests de repaso: sale de esta lista. Si la vuelves a fallar en una EVA o en un tema, vuelve a entrar."
+        + (lista.length > 10 ? " Los tests de 10, 20 o 30 toman primero las que más te cuestan." : "");
+    const tarjeta = (s, i) => {
       const evas = Array.from(s.evas).sort((x, y) => x - y).map(n => "EVA " + n).concat(Array.from(s.temas).sort((x, y) => x - y).map(n => "Tema " + n)).join(", ");
       const chips = ['<span class="chip mal">Fallada ' + s.mal + (s.mal === 1 ? " vez" : " veces") + '</span>'];
       if (s.blanco) chips.push('<span class="chip mal">En blanco ' + s.blanco + '</span>');
@@ -357,11 +369,20 @@
       if (s.ultima) chips.push('<span class="chip">Última: ' + escapar(s.ultima) + '</span>');
       if (s.origenes.size === 1 && s.origenes.has("local")) chips.push('<span class="chip">Solo en este navegador</span>');
       if (s.rAciertos || s.rFallos) chips.push('<span class="chip bien">Repaso: ' + s.rAciertos + ' bien · ' + s.rFallos + ' mal</span>');
-      if (s.dominada) chips.unshift('<span class="chip dominada">✓ Dominada</span>');
-      else if (s.racha) chips.push('<span class="chip bien">Racha ' + s.racha + '/' + DOMINIO + '</span>');
+      if (s.dominada) chips.unshift('<span class="chip dominada">✓ Curada</span>');
+      else if (s.racha) chips.unshift('<span class="chip racha">Curándose ' + s.racha + '/' + DOMINIO + '</span>');
       return '<details class="preg' + (s.dominada ? ' dominada' : '') + '"><summary><div class="q">' + (i + 1) + '. ' + escapar(s.b.q) + '</div><div class="meta">' + chips.join("") + '</div></summary>'
         + '<p class="resp">Respuesta correcta: ' + escapar(s.b.o[s.b.c]) + '</p><div class="exp">' + formatoExplicacion(s.b.e, s.b.o[s.b.c], s.b.o) + '</div></details>';
-    }).join("");
+    };
+    $("#curadas").innerHTML = curadas.length
+      ? '<details class="curadas"><summary>✓ Curadas (' + curadas.length + ') · ya no cuentan como fallos</summary><div class="lista">' + curadas.map(tarjeta).join("") + '</div></details>' : "";
+    if (!lista.length) {
+      $("#lista").innerHTML = todasA.length
+        ? '<p class="fiesta">🎉 ¡Todas tus preguntas falladas ' + (filtro === "eva" ? "de las EVA " : filtro === "tema" ? "de los temas " : "") + 'de esta asignatura están curadas!</p>'
+        : '<p class="vacio">No hay fallos registrados ' + (filtro === "eva" ? "en las EVA de " : filtro === "tema" ? "en los temas de " : "en ") + 'esta asignatura.</p>';
+      return;
+    }
+    $("#lista").innerHTML = lista.map(tarjeta).join("");
   }
 
   document.querySelectorAll("button.examen[data-n]").forEach(b => b.addEventListener("click", () => construirExamen(actual, b.dataset.n)));

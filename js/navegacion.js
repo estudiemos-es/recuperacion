@@ -151,6 +151,10 @@
       if (tel && tel.parentNode === sitio) sitio.insertBefore(f, tel); else sitio.insertBefore(f, sitio.firstChild);
     }
   }
+  // App instalable y sin conexión (sw.js en la raíz de la web)
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && BASE) {
+    window.addEventListener("load", function () { navigator.serviceWorker.register(BASE + "sw.js", { scope: BASE }).catch(function () {}); });
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", montar);
   else montar();
 })();
