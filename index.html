@@ -70,12 +70,28 @@ main{max-width:1400px;margin:0 auto;padding:20px clamp(12px,3vw,28px) 60px}
 .reg-grupo button.activo{background:#38d9ff;color:#04121c;border-color:#38d9ff}
 .reg-leyenda{color:var(--sub);font-size:12px;display:flex;align-items:center;gap:6px}
 .reg-leyenda i{font-style:normal;font-weight:700;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px}
-.reg-scroll{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px}
-.reg-bloque{flex:none;border-collapse:collapse;font:600 12px/1 'Outfit',system-ui,sans-serif;background:#0d1626;border-radius:10px;overflow:hidden}
-.reg-bloque th,.reg-bloque td{border:1px solid rgba(255,255,255,.08);text-align:center;padding:0;height:22px;min-width:46px}
-.reg-bloque thead tr:first-child th{background:#0b1a33;color:#fff;letter-spacing:.12em;font-size:13px;height:34px;border-bottom:2px solid #38d9ff}
+.reg-pestanas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px 0 18px}
+.reg-pestanas button{position:relative;min-width:62px;padding:10px 12px 9px;border-radius:12px;cursor:pointer;font:700 15px/1 'Outfit',system-ui,sans-serif;letter-spacing:.06em;color:#cfe9f5;background:linear-gradient(160deg,#13213a,#0b1424);border:1px solid rgba(255,255,255,.12);transition:transform .15s,border-color .15s,box-shadow .15s}
+.reg-pestanas button small{display:block;font:600 9px/1 'Outfit',system-ui,sans-serif;letter-spacing:.14em;color:var(--sub);margin-bottom:5px}
+.reg-pestanas button em{display:block;font:600 10px/1 'Outfit',system-ui,sans-serif;font-style:normal;color:var(--sub);margin-top:5px}
+.reg-pestanas button:hover{transform:translateY(-2px);border-color:rgba(56,217,255,.6)}
+.reg-pestanas button.hay{border-color:rgba(47,255,178,.45)}
+.reg-pestanas button.hay em{color:#2fffb2}
+.reg-pestanas button.activo{background:linear-gradient(160deg,#38d9ff,#1e8fd6);color:#04121c;border-color:#38d9ff;box-shadow:0 6px 22px rgba(56,217,255,.35)}
+.reg-pestanas button.activo small,.reg-pestanas button.activo em{color:#04253a}
+.reg-resumen{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 16px}
+.reg-resumen div{min-width:130px;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);text-align:center}
+.reg-resumen b{display:block;font-size:20px;color:#fff}
+.reg-resumen span{font-size:11px;letter-spacing:.08em;color:var(--sub);text-transform:uppercase}
+.reg-scroll{display:flex;justify-content:center;overflow-x:auto;padding-bottom:10px}
+.reg-bloque{flex:none;margin:0 auto;border-collapse:collapse;font:600 13px/1 'Outfit',system-ui,sans-serif;background:#0d1626;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.45),0 0 0 1px rgba(56,217,255,.18)}
+.reg-bloque th,.reg-bloque td{border:1px solid rgba(255,255,255,.08);text-align:center;padding:0 6px;height:26px;min-width:78px}
+.reg-bloque td.c-B,.reg-bloque td.c-M,.reg-bloque td.c-S{font-weight:700}
+.reg-bloque thead tr:first-child th{background:linear-gradient(90deg,#0b1a33,#12305a,#0b1a33);color:#fff;letter-spacing:.16em;font-size:15px;height:42px;border-bottom:2px solid #38d9ff}
 .reg-bloque thead tr:nth-child(2) th{background:#132743;color:#cfe9f5;font-size:11px;height:26px}
-.reg-bloque td.num{background:#e9f3ff;color:#0b1a33;min-width:40px}
+.reg-bloque td.num{background:#e9f3ff;color:#0b1a33;min-width:48px}
+.reg-bloque tbody tr:hover td:not([class^=c-]){background:rgba(56,217,255,.06)}
+.reg-bloque tbody tr:hover td.num{background:#cfe6ff}
 .reg-bloque tfoot td{height:24px;color:#cfe9f5;background:#132743;font-size:11px}
 .reg-bloque tfoot tr.nota td{font-size:12px}
 .c-B{background:#1f8a5b;color:#fff}.c-M{background:#c0392b;color:#fff}.c-S{background:#d49b16;color:#1a1200}
@@ -115,6 +131,39 @@ main{max-width:1400px;margin:0 auto;padding:20px clamp(12px,3vw,28px) 60px}
 .resumenes .botones{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
 .pildora{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:999px;text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
   color:#fff;background:linear-gradient(160deg,rgba(56,217,255,.28),rgba(56,217,255,.08));border:1px solid rgba(127,220,255,.7)}
+/* 13/12/2026: «Resumen de mis notas» con el mismo formato que la app local */
+.notas-strip{margin:18px 0;padding:16px;border:1px solid rgba(56,217,255,.35);border-radius:16px;background:rgba(10,20,30,.55)}
+.notas-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.notas-head h2{margin:0}.notas-head small{color:#9fb3c8}
+.notas-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.notas-kpi{padding:10px 12px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.04)}
+.notas-kpi b{display:block;font-size:1.6rem;color:#fff}.notas-kpi span{color:#9fb3c8;font-size:.85rem}
+.notas-tabla{width:100%;border-collapse:separate;border-spacing:4px;font-size:.95rem}
+.notas-tabla th{color:#9fb3c8;font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;padding:4px}
+.notas-tabla td{padding:0}
+.notas-asig{padding:8px 10px!important;border-left:4px solid var(--c);border-radius:8px;background:rgba(255,255,255,.04);white-space:nowrap;font-weight:700;color:#fff}
+.notas-asig small{display:block;font-weight:400;color:#9fb3c8;font-size:.75rem}
+.notas-eva{text-align:center;border-radius:8px;padding:6px 4px!important;background:var(--bg);color:#fff;min-width:64px}
+.notas-eva b{display:block;font-size:1.1rem}.notas-eva small{display:block;font-size:.7rem;opacity:.85}
+.notas-eva.vacio{background:rgba(255,255,255,.03);color:#5d6f82}
+.notas-media{text-align:center;font-weight:700;font-size:1.15rem;color:#fff;padding:6px 8px!important;border-radius:8px;background:rgba(255,255,255,.06)}
+.notas-media small{display:block;font-weight:400;font-size:.7rem;color:#9fb3c8}
+.notas-leyenda{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;color:#9fb3c8;font-size:.8rem}
+.notas-leyenda i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.notas-scroll{overflow-x:auto}
+/* ---- Aspecto 3D (9/12/2026) ---- */
+.notas-strip{perspective:1400px}
+.notas-kpi{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.02));border-color:rgba(255,255,255,.18);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 6px 0 rgba(0,0,0,.45),0 14px 24px -8px rgba(0,0,0,.7);transform:translateY(-3px);transition:transform .2s,box-shadow .2s}
+.notas-kpi:hover{transform:translateY(-7px) rotateX(6deg);box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 10px 0 rgba(0,0,0,.45),0 22px 30px -8px rgba(0,0,0,.75)}
+.notas-kpi b{text-shadow:0 2px 0 rgba(0,0,0,.5),0 0 14px rgba(56,217,255,.35)}
+.notas-scroll{padding:6px 4px 18px}
+.notas-tabla{transform:rotateX(14deg);transform-origin:50% 0;transform-style:preserve-3d;border-spacing:6px 9px}
+.notas-eva{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 70%,#fff) 0%,var(--bg) 45%,color-mix(in srgb,var(--bg) 80%,#000) 100%);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 6px 0 color-mix(in srgb,var(--bg) 55%,#000),0 12px 18px -6px rgba(0,0,0,.8);transform:translateY(-4px);transition:transform .18s,box-shadow .18s;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.notas-eva:hover{transform:translateY(-10px) scale(1.06);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 10px 0 color-mix(in srgb,var(--bg) 55%,#000),0 22px 26px -6px rgba(0,0,0,.85);position:relative;z-index:2}
+.notas-eva.vacio{background:rgba(255,255,255,.04);box-shadow:0 0 0 1px rgba(255,255,255,.06) inset;transform:none}
+.notas-asig,.notas-media{box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 5px 0 rgba(0,0,0,.5),0 10px 16px -6px rgba(0,0,0,.7);transform:translateY(-3px);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02))}
+@media (prefers-reduced-motion:reduce){.notas-kpi,.notas-eva{transition:none}}
+.notas-strip{margin:0 0 18px}
 /* Mis notas */
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:0 0 16px}
 .kpi{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--linea)}
@@ -160,10 +209,15 @@ footer{max-width:1400px;margin:0 auto;padding:0 clamp(12px,3vw,28px) 30px;color:
   </header>
   <main>
     <section id="tab-inicio">
-      <div class="panel">
-        <div class="panel-cab"><h2>Mis notas</h2><span id="notas-estado">Cargando…</span></div>
+      <section class="notas-strip" aria-label="Resumen de mis notas">
+        <div class="notas-head"><h2>Resumen de mis notas</h2><small id="notas-estado">Cargando…</small></div>
         <div id="notas"></div>
-      </div>
+        <div class="notas-leyenda">
+          <span>Cada casilla: nota del <b>último intento</b> · debajo, mejor nota y nº de intentos</span>
+          <span><i style="background:#1f8a5b"></i>9 o más</span><span><i style="background:#3f7d3a"></i>8 a 9</span>
+          <span><i style="background:#8a6d1f"></i>7 a 8</span><span><i style="background:#8a3a1f"></i>5 a 7</span><span><i style="background:#8a1f2e"></i>menos de 5</span>
+        </div>
+      </section>
       <div class="panel" id="panel-registro">
         <div class="panel-cab"><h2>Mi registro</h2><span id="reg-estado"></span></div>
         <div class="reg-filtros">
@@ -178,6 +232,8 @@ footer{max-width:1400px;margin:0 auto;padding:0 clamp(12px,3vw,28px) 30px;color:
           </div>
           <div class="reg-leyenda"><i class="c-B">B</i> bien <i class="c-M">M</i> mal <i class="c-S">S</i> sin contestar</div>
         </div>
+        <div id="reg-pestanas" class="reg-pestanas"></div>
+        <div id="reg-resumen" class="reg-resumen"></div>
         <div id="registro" class="reg-scroll"></div>
       </div>
     </section>
@@ -293,7 +349,7 @@ function cargarNotas(){
 }
 /* ---------- Mi registro: la cuadrícula B / M / S del Sheet personal ---------- */
 let REGISTRO = null;
-const REG = { k: "contabilidad", t: "eva" };
+const REG = { k: "contabilidad", t: "eva", sel: {} };
 const PESTANA = { contabilidad: "CONTABILIDAD", financiera: "GESTIÓN FINANCIERA", rrhh: "GESTIÓN DE RRHH" };
 function cargarRegistro(){
   if (!URL_HOJA) return;
@@ -306,44 +362,67 @@ function cargarRegistro(){
   document.head.appendChild(s);
   setTimeout(() => { if (!REGISTRO) { $("reg-estado").textContent = "Sin respuesta del registro"; REGISTRO = {}; pintarRegistro(); } }, 20000);
 }
+function notaDe(r){
+  const b = (r.match(/B/g) || []).length, m = (r.match(/M/g) || []).length;
+  return Math.max(0, (b - m / 3) / 30 * 10);
+}
+const coma = x => x.toFixed(2).replace(".", ",");
 function pintarRegistro(){
-  const caja = $("registro");
-  if (!REGISTRO) { caja.innerHTML = '<p class="reg-vacio">Cargando tu registro…</p>'; return; }
+  const caja = $("registro"), pest = $("reg-pestanas"), res = $("reg-resumen");
+  if (!REGISTRO) { pest.innerHTML = res.innerHTML = ""; caja.innerHTML = '<p class="reg-vacio">Cargando tu registro…</p>'; return; }
   const esEva = REG.t === "eva";
   const nombre = (esEva ? "EVA. " : "") + PESTANA[REG.k];
-  const datos = new Map((REGISTRO[nombre] || []).map(b => [b.n, b.intentos]));
+  const hechos = ints => (ints || []).filter(i => (i.r || "").replace(/-/g, ""));
+  const datos = new Map((REGISTRO[nombre] || []).map(b => [b.n, b.intentos || []]));
   const total = esEva ? (DATOS[REG.k].evas.length || 8) : (DATOS[REG.k].temas.length || 15);
-  const maxInt = esEva ? 4 : 5;
-  let html = "";
-  for (let n = 1; n <= total; n++) {
-    const ints = datos.get(n) || [];
-    const titulo = (esEva ? "EVALUACIÓN " : "TEMA ") + String(n).padStart(2, "0");
-    let h = `<table class="reg-bloque"><thead><tr><th colspan="${maxInt + 1}">${titulo}</th></tr><tr><th>N.º</th>`;
-    for (let k = 1; k <= maxInt; k++) h += `<th>INT. ${String(k).padStart(2, "0")}</th>`;
-    h += "</tr></thead><tbody>";
-    for (let q = 0; q < 30; q++) {
-      h += `<tr><td class="num">${String(q + 1).padStart(2, "0")}</td>`;
-      for (let k = 0; k < maxInt; k++) {
-        const x = ((ints[k] || {}).r || "")[q] || "-";
-        h += x === "-" ? "<td></td>" : `<td class="c-${x}">${x}</td>`;
-      }
-      h += "</tr>";
-    }
-    h += '</tbody><tfoot><tr class="nota"><td>Nota</td>';
-    for (let k = 0; k < maxInt; k++) {
-      const r = (ints[k] || {}).r || "";
-      if (!r.replace(/-/g, "")) { h += "<td></td>"; continue; }
-      const b = (r.match(/B/g) || []).length, m = (r.match(/M/g) || []).length;
-      const nota = Math.max(0, (b - m / 3) / 30 * 10);
-      h += `<td style="background:${color(nota)};color:#fff">${nota.toFixed(2).replace(".", ",")}</td>`;
-    }
-    h += "</tr><tr><td>Fecha</td>";
-    for (let k = 0; k < maxInt; k++) h += `<td>${esc((ints[k] || {}).f || "")}</td>`;
-    h += "</tr></tfoot></table>";
-    html += h;
+  const clave = REG.k + "|" + REG.t;
+  let n = REG.sel[clave];
+  if (!n || n > total) { n = 1; for (let i = 1; i <= total; i++) if (hechos(datos.get(i)).length) { n = i; break; } REG.sel[clave] = n; }
+  // Pestañas 01, 02, 03…
+  let p = "";
+  for (let i = 1; i <= total; i++) {
+    const c = hechos(datos.get(i)).length;
+    p += `<button type="button" data-n="${i}" class="${i === n ? "activo " : ""}${c ? "hay" : ""}" title="${esEva ? "Evaluación" : "Tema"} ${i}"><small>${esEva ? "EVA" : "TEMA"}</small>${String(i).padStart(2, "0")}<em>${c ? c + (c === 1 ? " intento" : " intentos") : "sin hacer"}</em></button>`;
   }
-  caja.innerHTML = html;
+  pest.innerHTML = p;
+  // Todos los intentos de la pestaña elegida (como mínimo 4 en EVA y 5 en temas; más si el registro los trae)
+  const ints = datos.get(n) || [];
+  const maxInt = Math.max(esEva ? 4 : 5, ints.length);
+  const notas = hechos(ints).map(i => notaDe(i.r));
+  const ultimo = [...ints].reverse().find(i => (i.r || "").replace(/-/g, ""));
+  res.innerHTML = notas.length
+    ? `<div><b>${notas.length}</b><span>intentos</span></div><div><b>${coma(Math.max(...notas))}</b><span>mejor nota</span></div><div><b>${coma(notas.reduce((a, x) => a + x, 0) / notas.length)}</b><span>media</span></div><div><b>${esc((ultimo && ultimo.f) || "—")}</b><span>último intento</span></div>`
+    : `<div><b>—</b><span>Aún no has hecho ${esEva ? "esta evaluación" : "este tema"}</span></div>`;
+  const titulo = (esEva ? "EVALUACIÓN " : "TEMA ") + String(n).padStart(2, "0");
+  let h = `<table class="reg-bloque"><thead><tr><th colspan="${maxInt + 1}">${titulo}</th></tr><tr><th>N.º</th>`;
+  for (let k = 1; k <= maxInt; k++) h += `<th>INT. ${String(k).padStart(2, "0")}</th>`;
+  h += "</tr></thead><tbody>";
+  for (let q = 0; q < 30; q++) {
+    h += `<tr><td class="num">${String(q + 1).padStart(2, "0")}</td>`;
+    for (let k = 0; k < maxInt; k++) {
+      const x = ((ints[k] || {}).r || "")[q] || "-";
+      h += x === "-" ? "<td></td>" : `<td class="c-${x}">${x}</td>`;
+    }
+    h += "</tr>";
+  }
+  h += '</tbody><tfoot><tr class="nota"><td>Nota</td>';
+  for (let k = 0; k < maxInt; k++) {
+    const r = (ints[k] || {}).r || "";
+    if (!r.replace(/-/g, "")) { h += "<td></td>"; continue; }
+    const nota = notaDe(r);
+    h += `<td style="background:${color(nota)};color:#fff">${coma(nota)}</td>`;
+  }
+  h += "</tr><tr><td>Fecha</td>";
+  for (let k = 0; k < maxInt; k++) h += `<td>${esc((ints[k] || {}).f || "")}</td>`;
+  h += "</tr></tfoot></table>";
+  caja.innerHTML = h;
 }
+document.addEventListener("click", e => {
+  const t = e.target.closest("#reg-pestanas button");
+  if (!t) return;
+  REG.sel[REG.k + "|" + REG.t] = Number(t.dataset.n);
+  pintarRegistro();
+});
 document.addEventListener("click", e => {
   const b = e.target.closest("#reg-asig button, #reg-tipo button");
   if (!b) return;
@@ -355,28 +434,53 @@ document.addEventListener("click", e => {
 });
 
 function pintarNotas(filas, urlHoja){
-  $("notas-estado").textContent = filas.length ? "Actualizado" : "";
-  if (!filas.length) { $("notas").innerHTML = '<p class="vacio">Todavía no hay intentos guardados con tu número. Haz un test y aparecerá aquí.</p>'; return; }
-  const notas = filas.map(f => Number(String(f[5]).replace(",", "."))).filter(x => !isNaN(x));
-  const media = notas.reduce((s,x) => s+x, 0) / (notas.length || 1);
-  let html = `<div class="kpis"><div class="kpi"><b>${filas.length}</b><span>tests realizados</span></div><div class="kpi"><b>${media.toFixed(2).replace(".",",")}</b><span>media de todos los intentos</span></div><div class="kpi"><b>${notas.filter(x=>x>=10).length}</b><span>dieces</span></div></div>`;
-  ["contabilidad","financiera","rrhh"].forEach(k => {
-    const grupo = new Map();
-    filas.filter(f => claveAsig(f[1]) === k).forEach(f => {
-      const eva = /evalu/i.test(f[3]);
-      const n = parseInt(String(f[2]).replace(/\D/g,""), 10) || 0;
-      const clave = (eva ? "EVA " : "TEMA ") + String(n).padStart(2,"0");
-      if (!grupo.has(clave)) grupo.set(clave, { eva, n, notas: [] });
-      grupo.get(clave).notas.push(Number(String(f[5]).replace(",", ".")) || 0);
-    });
-    if (!grupo.size) return;
-    const items = [...grupo.entries()].sort((a,b) => (a[1].eva === b[1].eva ? a[1].n - b[1].n : a[1].eva ? -1 : 1));
-    html += `<div class="asig-notas"><h3>${esc(DATOS[k].nombre)}</h3><div class="casillas">` + items.map(([c, g]) => {
-      const ult = g.notas[g.notas.length - 1], mejor = Math.max(...g.notas);
-      return `<div class="casilla" style="border-color:${color(ult)};background:${color(ult)}33"><div class="t">${c}</div><div class="v">${ult.toFixed(2).replace(".",",")}</div><div class="m">mejor ${mejor.toFixed(2).replace(".",",")} · ${g.notas.length}×</div></div>`;
-    }).join("") + `</div></div>`;
+  // Mismo formato que «Resumen de mis notas» de la app local (13/12/2026).
+  const ASIGS = [["contabilidad","Contabilidad y fiscalidad","#ffb547"],["financiera","Gestión financiera","#2fffb2"],["rrhh","Gestión de RRHH","#c06bff"]];
+  const f = x => x.toFixed(2).replace(".", ",");
+  const avg = a => a.length ? a.reduce((s,x) => s+x, 0) / a.length : 0;
+  const norm = t => String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const D = ASIGS.map(a => ({ k:a[0], n:a[1], c:a[2], u:"", t:[], e:[] }));
+  filas.forEach(r => {
+    const d = D.find(x => x.k === claveAsig(r[1]));
+    const nota = parseFloat(String(r[5]).replace(",", "."));
+    if (!d || isNaN(nota)) return;
+    const tema = norm(r[2]), eva = /evalu/.test(norm(r[3])) || /evalu/.test(tema);
+    const num = (tema.match(/(\d+)(?!.*\d)/) || [])[1];
+    if (eva && num) { const x = parseInt(num, 10) - 1; while (d.e.length <= x) d.e.push([]); d.e[x].push(nota); }
+    else d.t.push(nota);
+    const fe = String(r[0]).match(/^(\d{1,2})\/(\d{1,2})/) || String(r[0]).match(/^\d{4}-(\d{2})-(\d{2})/);
+    if (fe) d.u = String(r[0]).indexOf("-") === 4 ? parseInt(fe[2],10) + "/" + parseInt(fe[1],10) : fe[1] + "/" + fe[2];
   });
-  $("notas").innerHTML = html;
+  if (!filas.length) {
+    $("notas-estado").textContent = "";
+    $("notas").innerHTML = '<p class="vacio">Todavía no hay intentos guardados con tu número. Haz un test y aparecerá aquí.</p>';
+    return;
+  }
+  let maxE = 8; D.forEach(d => { maxE = Math.max(maxE, d.e.length); });
+  let todas = [], ultimas = [], dieces = 0, peor = null;
+  let h = "<tr><th>Asignatura</th>";
+  for (let i = 1; i <= maxE; i++) h += "<th>EVA " + String(i).padStart(2, "0") + "</th>";
+  h += "<th>Media últimos</th><th>Media de todo</th></tr>";
+  D.forEach(d => {
+    let notas = [].concat(d.t), ult = [], n = d.t.length;
+    h += "<tr><td class='notas-asig' style='--c:" + d.c + "'>" + esc(d.n) + "<small>último test: " + (d.u || "—") + "</small></td>";
+    for (let i = 0; i < maxE; i++) {
+      const a = d.e[i] || [];
+      if (!a.length) { h += "<td class='notas-eva vacio'><b>—</b><small>sin hacer</small></td>"; continue; }
+      const u = a[a.length - 1], m = Math.max(...a);
+      notas = notas.concat(a); ult.push(u); n += a.length;
+      if (!peor || u < peor.n) peor = { n: u, t: d.n + " · EVA " + String(i + 1).padStart(2, "0") };
+      h += "<td class='notas-eva' style='--bg:" + color(u) + "' title='Intentos: " + a.map(f).join(" → ") + "'><b>" + f(u) + "</b><small>mejor " + f(m) + " · " + a.length + "×</small></td>";
+    }
+    notas.forEach(x => { if (x >= 10) dieces++; });
+    todas = todas.concat(notas); ultimas = ultimas.concat(ult);
+    h += "<td class='notas-media'>" + (ult.length ? f(avg(ult)) : "—") + "<small>" + ult.length + " EVA</small></td><td class='notas-media'>" + (notas.length ? f(avg(notas)) : "—") + "<small>" + n + " tests</small></td></tr>";
+  });
+  const k = [[todas.length, "tests realizados"], [f(avg(todas)), "media de todos los intentos"], [f(avg(ultimas)), "media de tus últimos intentos"], [dieces, "dieces"], [peor ? f(peor.n) : "—", peor ? "más floja ahora: " + peor.t : "más floja ahora"]];
+  const ahora = new Date();
+  $("notas-estado").textContent = "Actualizado automáticamente desde el registro de tests · " + ahora.toLocaleDateString("es-ES") + " " + ahora.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+  $("notas").innerHTML = "<div class='notas-kpis'>" + k.map(x => "<div class='notas-kpi'><b>" + x[0] + "</b><span>" + x[1] + "</span></div>").join("") + "</div>"
+    + "<div class='notas-scroll'><table class='notas-tabla'>" + h + "</table></div>";
 }
 
 mostrar();
