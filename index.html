@@ -94,6 +94,9 @@ main{max-width:1400px;margin:0 auto;padding:20px clamp(12px,3vw,28px) 60px}
 .btn .k{font-size:9.5px;font-weight:500;letter-spacing:.32em;padding-left:.32em;text-transform:uppercase;color:color-mix(in srgb,var(--ac) 70%,#fff)}
 .btn .n{font-size:21px;font-weight:600}
 .eva .btn{--ac:#c06bff}.temas .btn{--ac:#2fffb2}.resumenes .btn{--ac:#38d9ff}
+/* 13/12/2026: EVA con las preguntas del Ejercicio de Recuperación, en rojo */
+.eva .btn.eva-recup{--ac:#ff3b4d;border-color:color-mix(in srgb,#ff3b4d 70%,transparent);background:radial-gradient(120% 90% at 50% 0%,rgba(255,59,77,.55) 0%,transparent 65%),linear-gradient(160deg,#5a1420,#2a0a12);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 18px -4px rgba(255,59,77,.55),0 10px 22px -14px rgba(0,0,0,.9)}
+.eva .btn.eva-recup .k{font-size:8px;letter-spacing:.1em;padding-left:.1em;color:#ffb3ba;font-weight:600}
 .acciones{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .acciones>:only-child{grid-column:1/-1}
 .accion{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border-radius:999px;text-decoration:none;text-align:center;
@@ -247,10 +250,15 @@ function abrirCalc(b){
 }
 document.querySelectorAll(".calc-tab").forEach(b => b.addEventListener("click", () => abrirCalc(b)));
 
+// EVA que llevan las preguntas del Ejercicio de Recuperación de MEDAC (colocar_recuperacion.py, 13/12/2026)
+const EVA_RECUPERACION = {contabilidad: [7, 8], financiera: [6, 7]};
 function boton(href, k, n, titulo){ return `<a class="btn" href="${enc(href)}" title="${esc(titulo)}"><span class="k">${k}</span><span class="n">${n}</span></a>`; }
 function pintarAsignatura(k){
   const a = DATOS[k];
-  const evas = a.evas.map(e => boton(e.ruta, "EVA", String(e.n).padStart(2,"0"), a.nombre + " · Evaluación " + e.n)).join("");
+  const recup = EVA_RECUPERACION[k] || [];
+  const evas = a.evas.map(e => recup.includes(e.n)
+    ? boton(e.ruta, "RECUPERACIÓN", String(e.n).padStart(2,"0"), a.nombre + " · Evaluación " + e.n + " · preguntas del Ejercicio de Recuperación").replace('class="btn"','class="btn eva-recup"')
+    : boton(e.ruta, "EVA", String(e.n).padStart(2,"0"), a.nombre + " · Evaluación " + e.n)).join("");
   const temas = a.temas.map(t => boton(t.ruta, "TEMA", String(t.n).padStart(2,"0"), a.nombre + " · Tema " + t.n + (t.titulo ? ": " + t.titulo : "") + " (30 preguntas)")).join("");
   const res = a.resumenes.map(r => `<a class="res-linea" href="${enc(r.ruta)}" target="_blank" title="${esc("Resumen en PDF · Tema " + r.n + ": " + r.titulo)}"><b>TEMA ${String(r.n).padStart(2,"0")}</b><span>${esc(r.titulo)}</span></a>`).join("");
   $("tab-asig").innerHTML = `
