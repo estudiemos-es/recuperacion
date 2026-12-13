@@ -95,6 +95,7 @@ main{max-width:1400px;margin:0 auto;padding:20px clamp(12px,3vw,28px) 60px}
 .btn .n{font-size:21px;font-weight:600}
 .eva .btn{--ac:#c06bff}.temas .btn{--ac:#2fffb2}.resumenes .btn{--ac:#38d9ff}
 .acciones{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.acciones>:only-child{grid-column:1/-1}
 .accion{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border-radius:999px;text-decoration:none;text-align:center;
   font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#ffe2a8;background:linear-gradient(160deg,rgba(255,181,71,.16),rgba(255,181,71,.04));border:1px solid rgba(255,181,71,.45)}
 .accion:hover{border-color:#ffc56b}
@@ -256,7 +257,7 @@ function pintarAsignatura(k){
     <div class="fila">
       <section class="panel eva"><div class="panel-cab"><h2>Evaluaciones</h2><span>${a.evas.length} exámenes</span></div>
         <div class="botones">${evas}</div>
-        <div class="acciones"><a class="accion" href="${enc(a.fallos)}">↻ Test de fallos</a><a class="accion" href="${enc(a.casos)}">✎ Casos prácticos</a></div>
+        <div class="acciones"><a class="accion" href="${enc(a.casos)}">✎ Casos prácticos</a></div>
       </section>
       <section class="panel temas"><div class="panel-cab"><h2>Tests por tema</h2><span>${a.temas.length} tests de 30 preguntas</span></div>
         <div class="botones">${temas}</div>
