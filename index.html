@@ -187,6 +187,60 @@ main{max-width:1400px;margin:0 auto;padding:20px clamp(12px,3vw,28px) 60px}
 .casilla .m{font-size:10.5px;color:var(--sub)}
 .vacio{color:var(--sub);font-size:14px}
 footer{max-width:1400px;margin:0 auto;padding:0 clamp(12px,3vw,28px) 30px;color:var(--sub);font-size:12px}
+
+/* ===================== Capa neón · 3D · movimiento (13/12/2026) ===================== */
+@property --giro{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes girar{to{--giro:360deg}}
+@keyframes aurora{0%{transform:translate3d(-6%,-4%,0) rotate(0deg) scale(1)}50%{transform:translate3d(5%,3%,0) rotate(8deg) scale(1.12)}100%{transform:translate3d(-6%,-4%,0) rotate(0deg) scale(1)}}
+@keyframes brillo{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes latido{0%,100%{box-shadow:0 0 0 1px var(--c),0 0 14px color-mix(in srgb,var(--c) 55%,transparent),0 0 34px color-mix(in srgb,var(--c) 25%,transparent)}50%{box-shadow:0 0 0 1px var(--c),0 0 22px color-mix(in srgb,var(--c) 80%,transparent),0 0 56px color-mix(in srgb,var(--c) 40%,transparent)}}
+@keyframes entrar{from{opacity:0;transform:translateY(26px) rotateX(18deg) scale(.96)}to{opacity:1;transform:none}}
+@keyframes chispa{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
+body::before,body::after{content:"";position:fixed;z-index:-1;width:70vmax;height:70vmax;border-radius:50%;filter:blur(90px);opacity:.33;pointer-events:none;animation:aurora 22s ease-in-out infinite}
+body::before{left:-20vmax;top:-25vmax;background:radial-gradient(circle,#38d9ff,transparent 62%)}
+body::after{right:-25vmax;bottom:-30vmax;background:radial-gradient(circle,#c06bff,transparent 62%);animation-duration:28s;animation-direction:reverse}
+main{position:relative;z-index:0}
+/* Paneles con borde de neón que gira */
+.panel,.notas-strip{position:relative;isolation:isolate;border-color:transparent!important;background:linear-gradient(160deg,rgba(14,26,48,.88),rgba(6,12,24,.92))!important;box-shadow:0 24px 60px -24px rgba(0,0,0,.9),0 0 0 1px rgba(56,217,255,.10) inset}
+.panel::before,.notas-strip::before{content:"";position:absolute;inset:0;z-index:-1;padding:1.5px;border-radius:inherit;background:conic-gradient(from var(--giro),#38d9ff,transparent 22%,#c06bff 40%,transparent 60%,#2fffb2 78%,#38d9ff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:girar 9s linear infinite;opacity:.85}
+.panel-cab h2,.notas-head h3,.notas-head h2{background:linear-gradient(90deg,#fff,#9ff0ff,#e2b8ff,#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 6s linear infinite;text-shadow:none;filter:drop-shadow(0 0 10px rgba(56,217,255,.35))}
+/* Botoneras de Mi registro: píldoras 3D de neón */
+.reg-filtros{gap:14px 22px;padding:12px 14px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));box-shadow:0 1px 0 rgba(255,255,255,.08) inset}
+.reg-grupo{gap:10px}
+.reg-grupo button{--c:#38d9ff;position:relative;overflow:hidden;padding:11px 18px;border-radius:14px;font-size:13px;letter-spacing:.08em;color:#e9f6ff;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 18%,#13213a),#0a1324);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 5px 0 color-mix(in srgb,var(--c) 30%,#02060d),0 12px 22px -8px rgba(0,0,0,.8);transform:translateY(-3px);transition:transform .16s ease,box-shadow .16s ease,filter .2s}
+.reg-grupo button::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);background-size:250% 100%;background-position:150% 0;transition:background-position .7s ease}
+.reg-grupo button:hover{filter:brightness(1.2);transform:translateY(-5px)}
+.reg-grupo button:hover::after{background-position:-50% 0}
+.reg-grupo button:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 1px 0 color-mix(in srgb,var(--c) 30%,#02060d),0 4px 10px -4px rgba(0,0,0,.8)}
+.reg-grupo button.activo{color:#04121c;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 60%,color-mix(in srgb,var(--c) 75%,#000));border-color:var(--c);text-shadow:0 1px 0 rgba(255,255,255,.4);animation:latido 2.6s ease-in-out infinite}
+#reg-asig [data-k=contabilidad]{--c:#ffb547}#reg-asig [data-k=financiera]{--c:#2fffb2}#reg-asig [data-k=rrhh]{--c:#c06bff}
+#reg-tipo button{--c:#38d9ff}
+.reg-leyenda i{box-shadow:0 0 10px currentColor;animation:chispa 3s ease-in-out infinite}
+/* Pestañas de temas */
+.reg-pestanas{perspective:900px}
+.reg-pestanas button{animation:entrar .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0) * 35ms);box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 5px 0 #050a14,0 12px 20px -8px rgba(0,0,0,.8)}
+.reg-pestanas button:hover{transform:translateY(-4px) rotateX(10deg)}
+.reg-pestanas button.activo{--c:#38d9ff;animation:entrar .5s backwards,latido 2.6s ease-in-out infinite}
+/* Cuadrículas: tarjetas 3D con canto de neón */
+.reg-todas{perspective:1600px;gap:14px;padding:8px 2px 14px}
+.reg-bloque{--c:#38d9ff;animation:entrar .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0) * 60ms);transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease;box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 35%,transparent),0 18px 40px -16px rgba(0,0,0,.95),0 0 26px -10px var(--c)!important}
+.reg-bloque:hover{transform:translateY(-8px) rotateX(6deg);box-shadow:0 0 0 1px var(--c),0 28px 50px -18px rgba(0,0,0,.95),0 0 40px -6px var(--c)!important}
+.reg-bloque thead tr:first-child th{position:relative;background:linear-gradient(90deg,#0b1a33,color-mix(in srgb,var(--c) 35%,#0b1a33),#0b1a33)!important;background-size:200% 100%!important;animation:brillo 7s linear infinite;border-bottom:2px solid var(--c)!important;text-shadow:0 0 12px var(--c)}
+.reg-bloque.hecha{--c:#2fffb2}
+.reg-bloque td.c-B{background:linear-gradient(180deg,#27b377,#167a4f);box-shadow:0 0 10px rgba(47,255,178,.35) inset;text-shadow:0 0 6px rgba(255,255,255,.6)}
+.reg-bloque td.c-M{background:linear-gradient(180deg,#ef4d3c,#a8261a);box-shadow:0 0 10px rgba(255,90,90,.4) inset;text-shadow:0 0 6px rgba(255,255,255,.6)}
+.reg-bloque td.c-S{background:linear-gradient(180deg,#f2bb2e,#c08a0c);box-shadow:0 0 10px rgba(255,210,80,.4) inset}
+.reg-bloque td.num{background:linear-gradient(90deg,#f4f9ff,#d9e9ff)!important}
+.reg-resumen div{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.02));box-shadow:0 1px 0 rgba(255,255,255,.16) inset,0 6px 0 rgba(0,0,0,.45),0 14px 24px -8px rgba(0,0,0,.7);transform:translateY(-3px);animation:entrar .5s backwards}
+.reg-resumen b{text-shadow:0 0 14px rgba(56,217,255,.7)}
+/* Pestañas principales con luz */
+.pestana{position:relative;overflow:hidden;box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 5px 0 color-mix(in srgb,var(--c) 25%,#02060d),0 12px 22px -10px rgba(0,0,0,.8);transform:translateY(-2px)}
+.pestana::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);background-size:250% 100%;background-position:150% 0;transition:background-position .8s ease}
+.pestana:hover::after{background-position:-50% 0}
+.pestana.on{animation:latido 2.8s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){
+  body::before,body::after,.panel::before,.notas-strip::before,.panel-cab h2,.reg-grupo button.activo,.reg-pestanas button,.reg-bloque,.reg-bloque thead tr:first-child th,.reg-leyenda i,.reg-resumen div,.pestana.on{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -382,7 +436,7 @@ function tablaRegistro(n, ints, esEva, maxInt, compacta){
   const que = esEva ? "esta evaluación" : "este tema";
   const llevas = ints.filter(i => (i.r || "").replace(/-/g, "")).length;
   const titulo = (esEva ? (compacta ? "EVA " : "EVALUACIÓN ") : "TEMA ") + String(n).padStart(2, "0");
-  let h = `<table class="reg-bloque${compacta ? " compacta" : ""}"><thead><tr><th colspan="${maxInt + 1}" title="Llevas ${llevas} ${llevas === 1 ? "intento" : "intentos"} en ${que}">${titulo}</th></tr><tr><th title="Número de pregunta">N.º</th>`;
+  let h = `<table class="reg-bloque${compacta ? " compacta" : ""}${llevas ? " hecha" : ""}" style="--i:${n}"><thead><tr><th colspan="${maxInt + 1}" title="Llevas ${llevas} ${llevas === 1 ? "intento" : "intentos"} en ${que}">${titulo}</th></tr><tr><th title="Número de pregunta">N.º</th>`;
   for (let k = 1; k <= maxInt; k++) {
     const it = ints[k - 1] || {}, r = it.r || "";
     const hecho = r.replace(/-/g, "");
@@ -439,7 +493,7 @@ function pintarRegistro(){
   let p = "";
   for (let i = 1; i <= total; i++) {
     const c = hechos(datos.get(i)).length;
-    p += `<button type="button" data-n="${i}" class="${i === n ? "activo " : ""}${c ? "hay" : ""}" title="Tema ${i}"><small>TEMA</small>${String(i).padStart(2, "0")}<em>${c ? c + (c === 1 ? " intento" : " intentos") : "sin hacer"}</em></button>`;
+    p += `<button type="button" style="--i:${i}" data-n="${i}" class="${i === n ? "activo " : ""}${c ? "hay" : ""}" title="Tema ${i}"><small>TEMA</small>${String(i).padStart(2, "0")}<em>${c ? c + (c === 1 ? " intento" : " intentos") : "sin hacer"}</em></button>`;
   }
   pest.innerHTML = p;
   const ints = datos.get(n) || [];
