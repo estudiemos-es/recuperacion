@@ -99,7 +99,7 @@
 (function(){
   "use strict";
   const DATOS = JSON.parse(document.getElementById("repaso-datos").textContent);
-  const ORDEN = DATOS.orden;
+  const ORDEN = DATOS.orden.filter(k => ["contabilidad", "financiera", "rrhh"].includes(k));
   const TOTAL = 30;
   const DOMINIO = 3;
   const $ = s => document.querySelector(s);
@@ -305,12 +305,12 @@
   function pintarFuentes(){
     const hoja = fuentes.hoja === "cargando" ? '<span>Hoja de Google en directo: consultando…</span>'
       : fuentes.hoja === "ok" ? '<span class="ok">Hoja de Google en directo: conectada (' + fuentes.hojaNuevas + ' fallos nuevos).</span>'
-      : '<span class="no">Hoja de Google en directo: no disponible. Se usan los fallos guardados hasta el ' + escapar(DATOS.foto.leido.split("-").reverse().join("/")) + ' y los de este navegador.</span>';
+      : '<span class="no">Hoja de Google en directo: no disponible. Se usan los fallos ' + (DATOS.foto.leido ? 'guardados hasta el ' + escapar(DATOS.foto.leido.split("-").reverse().join("/")) + ' y los ' : '') + 'de este navegador.</span>';
     fuentes.local = 0;
     filas.forEach(f => { if (f.origen === "local") fuentes.local++; });
     const nDesc = descartadas.foto + descartadas.local + descartadas.hoja;
     const desc = nDesc ? '<span class="no">No contados: ' + nDesc + ' fallos de versiones antiguas de los tests (su pregunta ya no existe).</span>' : "";
-    $("#fuentes").innerHTML = '<span>Fallos guardados de la hoja (' + escapar(DATOS.foto.leido.split("-").reverse().join("/")) + '): ' + fuentes.foto + ' · Solo en este navegador: ' + fuentes.local + '</span>' + hoja + desc;
+    $("#fuentes").innerHTML = '<span>' + (DATOS.foto.leido ? 'Fallos guardados de la hoja (' + escapar(DATOS.foto.leido.split("-").reverse().join("/")) + '): ' + fuentes.foto + ' · ' : '') + 'Solo en este navegador: ' + fuentes.local + '</span>' + hoja + desc;
   }
 
   function pintar(){
