@@ -394,7 +394,7 @@ html{scrollbar-color:var(--nx-violet) transparent}
         <a class="agente-home-link agente-next-link" id="agente-next-exam" href="#" hidden>Siguiente examen ›</a>
       </nav>
       <script>/* Botón «Siguiente examen»: la EVA siguiente de la misma asignatura; desde la última, vuelve a la EVA 01. */
-      (function(){var a=document.getElementById("agente-next-exam"),m=location.pathname.match(/([a-z_]+)_evaluacion(\d+)\.html$/i);if(!a||!m)return;var ult={contabilidad:8,gestion_financiera:7,gestion_rrhh:8,ingles:8,sostenibilidad:8}[m[1]],n=parseInt(m[2],10);if(!ult)return;var s=n<ult?n+1:1,nn=(s<10?"0":"")+s;a.href=m[1]+"_evaluacion"+nn+".html";a.textContent=n<ult?"Siguiente examen · EVA "+nn+" ›":"Volver a EVA 01 ↺";a.hidden=false;})();</script>
+      (function(){var a=document.getElementById("agente-next-exam"),m=location.pathname.match(/([a-z_]+)_evaluacion(\d+)\.html$/i);if(!a||!m)return;var ult={contabilidad:8,gestion_financiera:7,gestion_rrhh:8,ingles:10,sostenibilidad:8}[m[1]],n=parseInt(m[2],10);if(!ult)return;var s=n<ult?n+1:1,nn=(s<10?"0":"")+s;a.href=m[1]+"_evaluacion"+nn+".html";a.textContent=n<ult?"Siguiente examen · EVA "+nn+" ›":"Volver a EVA 01 ↺";a.hidden=false;})();</script>
       <h1>GESTIÓN FINANCIERA - EVALUACIÓN 07</h1>
       <div id="live-stats-container" aria-live="polite">
         <span class="stat-item">Aciertos: <strong id="live-correct" class="stat-correct">0</strong></span>
@@ -457,292 +457,166 @@ html{scrollbar-color:var(--nx-violet) transparent}
   "title": "GESTIÓN FINANCIERA - EVALUACIÓN 07",
   "items": [
     {
-      "sourceQuestion": 1035,
+      "sourceQuestion": 1012,
       "sourceEvaluation": 7,
       "repeated": false,
-      "topic": 12,
-      "page": 10,
-      "verified": true,
-      "reviewed": true,
-      "question": "La liquidación de un derivado financiero donde no hay entrega del activo subyacente se llama:",
-      "options": [
-        "Por diferencias.",
-        "Por swaps.",
-        "Por CALL.",
-        "Por no ejercitar la opción."
-      ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: Por diferencias. Un derivado puede liquidarse de dos maneras al vencimiento: con entrega física del activo subyacente (se compra o se vende de verdad la mercancía o el activo) o por diferencias, cuando no hay entrega y solo se paga en dinero la diferencia entre el precio pactado y el precio de mercado. Por ejemplo, si pactaste comprar a 50 € y el subyacente vale 60 €, recibes 10 € sin que te entreguen nada. «Por swaps» confunde la liquidación con un tipo de derivado (el swap es un intercambio de flujos); una «call» es un tipo de opción (derecho a comprar); y no ejercitar una opción es simplemente dejarla caducar. Nota: este concepto no aparece desarrollado en el texto extraído del Tema 12. Fundamento: Gestión financiera, Tema 12, página 10."
-    },
-    {
-      "sourceQuestion": 1052,
-      "sourceEvaluation": 4,
-      "repeated": true,
-      "topic": 8,
-      "page": 6,
-      "verified": false,
-      "reviewed": true,
-      "question": "Mi amigo Manolo necesita financiación por un problema excepcional que le surgió. Me pide 1.000 € que me devolverá dentro de 3 años a un tipo de interés anual del 5 % utilizando un sistema de capitalización simple. ¿Qué cantidad me tendrá que devolver finalmente mi amigo?",
-      "options": [
-        "Cn= 1.150 €",
-        "Cn= 3.150 €",
-        "Cn= 1.157,62 €",
-        "Cn= 2.000 €"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: Cn = 1.150 €. En capitalización simple los intereses se calculan siempre sobre el capital inicial: Cn = C₀ × (1 + i × n) = 1.000 × (1 + 0,05 × 3) = 1.000 × 1,15 = 1.150 €; es decir, 50 € de interés cada año durante 3 años. 1.157,62 € sale de aplicar interés compuesto (1.000 × 1,05³), que no es lo que pide el enunciado. 3.150 € mezcla los años con el capital (como si fueran 3.000 € más los intereses), y 2.000 € no sale de ninguna fórmula. Comprobación rápida: en simple, el interés total es capital × tipo × años = 1.000 × 0,05 × 3 = 150 €. Fundamento: Gestión financiera, Tema 8, página 6."
-    },
-    {
-      "sourceQuestion": 1039,
-      "sourceEvaluation": 7,
-      "repeated": false,
-      "topic": 14,
-      "page": 12,
-      "verified": true,
-      "reviewed": true,
-      "question": "En la fase de corrección del control presupuestario…",
-      "options": [
-        "Se lleva a cabo la comparación entre los resultados reales y los presupuestados.",
-        "Se analizan las diferencias detectadas.",
-        "Se intenta conocer y explicar las razones por las que el beneficio real no es el esperado.",
-        "Se deben incorporar las modificaciones necesarias para adaptar el presupuesto a las nuevas circunstancias."
-      ],
-      "correctAnswer": 3,
-      "explanation": "Explicación: Se deben incorporar las modificaciones necesarias para adaptar el presupuesto a las nuevas circunstancias. El Tema 14 describe las tres fases del control presupuestario: A) comparación entre resultados reales y presupuestados; B) análisis de las diferencias detectadas; y C) corrección, en la que «se deben incorporar las modificaciones necesarias», ya sea modificando el presupuesto para adaptarlo al nuevo escenario o rectificando las líneas de actuación. Las otras opciones pertenecen a las fases anteriores: comparar es la fase A; analizar las diferencias y explicar por qué el beneficio real no es el esperado es la fase B (análisis de desviaciones). Orden: comparar → analizar → corregir. Fundamento: Gestión financiera, Tema 14, página 12."
-    },
-    {
-      "sourceQuestion": 1065,
-      "sourceEvaluation": 5,
-      "repeated": true,
       "topic": 9,
       "page": 9,
-      "verified": true,
+      "verified": false,
       "reviewed": true,
-      "question": "Método de amortización donde los términos amortizativos son constantes:",
+      "question": "Pido un préstamo a la entidad bancaria de 6.000 € a devolver en 24 años, al tipo 3 % anual. Se aplica el método francés y el pago de las cuotas son anuales. ¿Cuál sería el término amortizativo “a” de ese préstamo?",
       "options": [
-        "Método americano",
-        "Método francés.",
-        "Método de amortización constante.",
-        "Préstamo simple."
+        "354,29",
+        "333,33",
+        "240",
+        "180"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Explicación: 354,29 €. En el método francés los términos amortizativos «a» son constantes y se calculan con la fórmula de la renta: a = C × i / (1 − (1 + i)^−n). Aquí: a = 6.000 × 0,03 / (1 − 1,03^−24) = 180 / (1 − 0,49193) = 180 / 0,50807 ≈ 354,29 € al año. Ese pago fijo incluye intereses y amortización: al principio casi todo son intereses (el primer año, 6.000 × 3 % = 180 €, que es justo una de las opciones falsas) y con el tiempo va pesando más la devolución del capital. 240 € y 333,33 € no salen de la fórmula del método francés. Clave: francés = cuota total constante; los intereses bajan y la amortización sube. Fundamento: Gestión financiera, Tema 9, página 9."
+    },
+    {
+      "sourceQuestion": 1042,
+      "sourceEvaluation": 7,
+      "repeated": false,
+      "topic": 9,
+      "page": 9,
+      "verified": false,
+      "reviewed": true,
+      "question": "Pido un préstamo a la entidad bancaria de 16.000 € a devolver en 24 años, al tipo 3 % anual. Se aplica el método francés y el pago de las cuotas son anuales. ¿Cuál sería el término amortizativo “a” de ese préstamo?",
+      "options": [
+        "354,29",
+        "944,76",
+        "666,66",
+        "480"
       ],
       "correctAnswer": 1,
-      "explanation": "Explicación: Método francés. El Tema 9 explica que en el método francés «son constantes los términos amortizativos (ak)»: a₁ = a₂ = … = a. Cada pago total es igual, pero por dentro cambia: al principio lleva más intereses y menos amortización, y con el tiempo al revés, porque los intereses se calculan sobre el capital pendiente, que va bajando. En el método americano solo se pagan intereses y el capital al final. En el método de cuotas de amortización constantes lo que se mantiene es la parte de capital devuelta, y la cuota total baja. El préstamo simple se paga en una sola vez. Truco: francés = la letra es siempre la misma. Fundamento: Gestión financiera, Tema 9, página 9."
+      "explanation": "Explicación: 944,76 €. En el método francés la cuota es constante: a = C × i / (1 − (1 + i)^−n) = 16.000 × 0,03 / (1 − 1,03^−24) = 480 / 0,50807 ≈ 944,76 € al año. Las otras opciones son errores típicos: 480 € son solo los intereses del primer año (16.000 × 3 %); 666,66 € es repartir el capital a partes iguales entre 24 años, que sería la cuota de amortización del método de cuotas constantes, sin intereses; y 354,29 € es la cuota de un préstamo de 6.000 € con las mismas condiciones. Truco para comprobarlo: la cuota francesa siempre es mayor que capital / n (666,66) porque además lleva intereses. Fundamento: Gestión financiera, Tema 9, página 9."
     },
     {
-      "sourceQuestion": 1085,
+      "sourceQuestion": 1017,
       "sourceEvaluation": 7,
       "repeated": false,
-      "topic": 14,
-      "page": 12,
-      "verified": false,
-      "reviewed": true,
-      "question": "Cuál de estos factores no es un error de previsión:",
-      "options": [
-        "Fijar objetivos demasiados ambiciosos.",
-        "Datos erróneos.",
-        "Olvidar algún factor.",
-        "Error de cálculo."
-      ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: Fijar objetivos demasiado ambiciosos. El Tema 14 clasifica las causas de las desviaciones presupuestarias y separa dos grupos. Los «errores en la previsión»: utilizar datos erróneos, cometer errores en los cálculos u olvidar algún factor (las otras tres opciones). Y las «diferencias en la fijación de objetivos»: fijarlos demasiado conservadores o demasiado ambiciosos. Por eso fijar objetivos demasiado ambiciosos no es un error de previsión: la previsión puede estar bien hecha, pero el objetivo que se marcó no era realista (recuerda que una premisa del control eficaz es que «los objetivos iniciales deben ser realistas»). Ojo con la pregunta en negativo. Fundamento: Gestión financiera, Tema 14, página 12."
-    },
-    {
-      "sourceQuestion": 1005,
-      "sourceEvaluation": 6,
-      "repeated": true,
-      "topic": 12,
-      "page": 6,
-      "verified": true,
-      "reviewed": true,
-      "question": "Con un contrato de derivados buscamos:",
-      "options": [
-        "No especular.",
-        "Eliminar todos los riesgos.",
-        "Aumentar volatilidad.",
-        "Reducir volatilidad."
-      ],
-      "correctAnswer": 3,
-      "explanation": "Explicación: Reducir volatilidad. El Tema 12 indica que una de las finalidades de los derivados es «reducir la volatilidad del subyacente, asegurando el precio futuro de los activos subyacentes»: es la función de cobertura, como el productor de arroz japonés del origen histórico que fijaba su precio de antemano para no sufrir los cambios del mercado. Aumentar la volatilidad es lo contrario. «No especular» es falso porque los derivados también se usan para especular (el tema lo menciona: se puede ganar o perder mucho). Y no eliminan todos los riesgos: tienen sus propios riesgos (de contraparte, de mercado, de liquidez). Idea clave: cobertura = asegurar el precio para no depender de los vaivenes. Fundamento: Gestión financiera, Tema 12, página 6."
-    },
-    {
-      "sourceQuestion": 1015,
-      "sourceEvaluation": 7,
-      "repeated": false,
-      "topic": 15,
-      "page": 7,
-      "verified": true,
-      "reviewed": true,
-      "question": "En la elaboración del cuadro de amortización de la cuenta corriente y la de crédito para su posterior liquidación ¿Qué columna en el apartado de números comerciales difiere entre ambos modelos?",
-      "options": [
-        "En el cuadro de la cuenta de crédito se incluye una tercera columna donde se recogen los días en los que se ha excedido el límite de crédito por la cantidad en la que se ha excedido.",
-        "En el cuadro de la cuenta corriente, se incluye una tercera columna donde se recogen los días en los que se ha excedido el límite de crédito por la cantidad en la que se ha excedido.",
-        "En el cuadro de la cuenta de crédito, se incluye una segunda columna para incluir únicamente el número de días de exceso.",
-        "No existe diferencia alguna entre ambos cuadros, así que las columnas son iguales en ambos casos"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: En el cuadro de la cuenta de crédito se incluye una tercera columna con los días en los que se ha excedido el límite de crédito, por la cantidad excedida. El Tema 15 explica que en la cuenta corriente los números comerciales se reparten en dos columnas, deudores y acreedores, mientras que en la cuenta de crédito «incluimos en este caso una tercera columna donde se recogen los días en los que se ha excedido el límite de crédito por la cantidad en la que se ha excedido», porque el exceso se cobra a un tipo más alto. El Tema 8 lo resume así: en la de crédito hay que diferenciar «saldos deudores, acreedores y excedidos». La cuenta corriente no tiene límite que excederse, y no es una segunda columna solo de días. Clave: crédito = deudores + acreedores + excedidos. Fundamento: Gestión financiera, Tema 15, página 7."
-    },
-    {
-      "sourceQuestion": 1069,
-      "sourceEvaluation": 4,
-      "repeated": true,
-      "topic": 15,
-      "page": 8,
-      "verified": false,
-      "reviewed": true,
-      "question": "Para diferenciar distintos términos dentro de una fórmula usamos:",
-      "options": [
-        "Punto y coma.",
-        "Punto.",
-        "Coma.",
-        "Dos puntos."
-      ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: Punto y coma. En la hoja de cálculo en español, los argumentos o términos de una fórmula se separan con punto y coma, como se ve en todas las fórmulas del Tema 15: =PAGO($B$5;$B$4;-$B$3) o =VNA(B5;C4;D4;E4;F4)-B3. Los dos puntos sirven para otra cosa: indicar un rango de celdas, como en =TIR(B4:F4), que significa «de B4 a F4». La coma es el separador decimal en la configuración española (3,5), y el punto separa los miles. Por eso no se pueden usar para separar argumentos. Truco: «;» separa datos distintos; «:» une un rango desde una celda hasta otra. Fundamento: Gestión financiera, Tema 15, página 8."
-    },
-    {
-      "sourceQuestion": 1051,
-      "sourceEvaluation": 7,
-      "repeated": false,
-      "topic": 15,
-      "page": 8,
-      "verified": false,
-      "reviewed": true,
-      "question": "Para fijar una celda en una fórmula utilizamos la tecla:",
-      "options": [
-        "F4.",
-        "F2.",
-        "F6.",
-        "F5."
-      ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: F4. El Tema 15 indica: «Cuando utilizamos fórmulas o cálculos en los que relacionamos celdas, si queremos mantener fijo un valor utilizamos la tecla F4». Al pulsarla, la referencia pasa de B5 a $B$5 (referencia absoluta), y así no cambia al copiar la fórmula hacia abajo; por eso en el cuadro del préstamo francés se escribe =PAGO($B$5;$B$4;-$B$3). F2 sirve para editar la celda en la que estás, F5 para «Ir a» una celda, y F6 para moverse entre las partes de la ventana. Truco: los símbolos $ «anclan» la celda, y F4 los pone por ti. Fundamento: Gestión financiera, Tema 15, página 8."
-    },
-    {
-      "sourceQuestion": 1084,
-      "sourceEvaluation": 5,
-      "repeated": true,
       "topic": 10,
-      "page": 6,
-      "verified": true,
-      "reviewed": true,
-      "question": "Elementos personales de un seguro:",
-      "options": [
-        "Asegurado, beneficiario, tomador y asegurador.",
-        "Asegurado, tomador y asegurador",
-        "Asegurador, tomador y beneficiario.",
-        "Asegurado, beneficiario, corredor y asegurador"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: Asegurado, beneficiario, tomador y asegurador. El Tema 10 explica los elementos personales del seguro: el asegurador y el tomador son las partes contratantes (la compañía que asume el riesgo y quien firma el contrato y paga la prima); y además pueden aparecer el asegurado (el titular del riesgo, que puede coincidir o no con el tomador) y el beneficiario (quien recibe la prestación). En el caso práctico del tema, Carlos es el tomador, Antonio el asegurado y Felipe el beneficiario. Las opciones de tres elementos están incompletas, y el corredor no es un elemento personal del contrato: es un intermediario. Truco: quien asume el riesgo, quien firma, a quién se asegura y quién cobra. Fundamento: Gestión financiera, Tema 10, página 6."
-    },
-    {
-      "sourceQuestion": 1064,
-      "sourceEvaluation": 7,
-      "repeated": false,
-      "topic": 15,
-      "page": 8,
-      "verified": false,
-      "reviewed": true,
-      "question": "Cuando queremos que otras celdas contiguas de la misma fila o columna tengan la misma fórmula, optamos por:",
-      "options": [
-        "Arrastrar.",
-        "Copiar.",
-        "Pegar.",
-        "Duplicar."
-      ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: Arrastrar. Para que las celdas contiguas de una fila o columna tengan la misma fórmula, el Tema 15 rellena la primera fila del cuadro y dice que «el resto del cuadro se rellena sólo arrastrando la primera fila»: al arrastrar el controlador de relleno (la esquina inferior derecha de la celda), la hoja copia la fórmula ajustando automáticamente las referencias de cada fila. Por eso hay que fijar con F4 ($B$5) los datos que no deben moverse, como el tipo de interés. Copiar y pegar también funciona, pero es más lento y no es lo que indica el tema para celdas contiguas; «duplicar» no es la forma de hacerlo en la hoja de cálculo. Fundamento: Gestión financiera, Tema 15, página 8."
-    },
-    {
-      "sourceQuestion": 1101,
-      "sourceEvaluation": 6,
-      "repeated": true,
-      "topic": 12,
-      "page": 9,
-      "verified": true,
-      "reviewed": true,
-      "question": "El mercado oficial de futuros y opciones en España es:",
-      "options": [
-        "MEFF.",
-        "OTC.",
-        "MOFO.",
-        "CBOT."
-      ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: MEFF. El Tema 12 indica que «el mercado oficial de futuros en España es el MEFF (Mercado organizado oficial de Opciones y Futuros Financieros en España)», que además liquida diariamente las posiciones calculando beneficios y pérdidas. OTC no es un mercado concreto: es el nombre genérico de los mercados no organizados y sin regulación, justo lo contrario de un mercado oficial. El CBOT (Chicago Board of Trade) es el mercado de futuros más antiguo e importante del mundo, pero está en Estados Unidos. «MOFO» no existe. Truco: MEFF = Mercado Español de Futuros Financieros. Fundamento: Gestión financiera, Tema 12, página 9."
-    },
-    {
-      "sourceQuestion": 1095,
-      "sourceEvaluation": 7,
-      "repeated": false,
-      "topic": 15,
       "page": 10,
-      "verified": false,
+      "verified": true,
       "reviewed": true,
-      "question": "Uno de los gráficos más utilizados:",
+      "question": "Con el --------------------- se cubre el riesgo de muerte de una persona, el asegurado.",
       "options": [
-        "Quesitos.",
-        "Telaraña.",
-        "Circulares.",
-        "Acumulados."
+        "Seguro de vida",
+        "Seguro de accidente",
+        "Seguro de enfermedad.",
+        "Seguro de decesos"
       ],
-      "correctAnswer": 2,
-      "explanation": "Explicación: Circulares. Entre los gráficos más utilizados en la hoja de cálculo están los circulares (también llamados de sectores o «de tarta»), junto con los de columnas, barras y líneas. El circular muestra cómo se reparte un total en partes; por ejemplo, qué parte de una cuota del préstamo son intereses y qué parte es amortización. La trampa está en «quesitos»: es el nombre coloquial, pero no el nombre del tipo de gráfico en la hoja de cálculo. «Telaraña» (radial) existe, pero es poco usado, y «acumulados» no es un tipo de gráfico, sino una opción de algunos (columnas apiladas). Nota: el Tema 15 solo remite a un audio sobre el uso de gráficos; esta explicación se basa en el uso habitual de la hoja de cálculo. Fundamento: Gestión financiera, Tema 15, página 10."
+      "correctAnswer": 0,
+      "explanation": "Explicación: Seguro de vida. El Tema 10 lo define así: «Con este seguro se cubre el riesgo de muerte de una persona, el asegurado», de modo que, al fallecer, un beneficiario o el tomador recibe la cantidad asegurada (como en el caso práctico, con el hijo como beneficiario). El seguro de accidentes cubre las lesiones por accidente, que pueden causar invalidez o también la muerte, pero solo si la causa es un accidente. El de enfermedad cubre la asistencia médica y farmacéutica. El de decesos cubre los gastos del funeral y los trámites, no una indemnización por la muerte. Clave: vida = el riesgo asegurado es la propia muerte, sea cual sea la causa. Fundamento: Gestión financiera, Tema 10, página 10."
     },
     {
-      "sourceQuestion": 1082,
-      "sourceEvaluation": 4,
-      "repeated": true,
-      "topic": 14,
+      "sourceQuestion": 1029,
+      "sourceEvaluation": 7,
+      "repeated": false,
+      "topic": 10,
       "page": 11,
       "verified": true,
       "reviewed": true,
-      "question": "No es un presupuesto operativo:",
+      "question": "¿Cuál de estos productos es un producto de ahorro y no un seguro?",
       "options": [
-        "Presupuesto de Compras.",
-        "Presupuesto de Publicidad.",
-        "Presupuesto de Ventas.",
-        "Presupuesto de Liquidez."
-      ],
-      "correctAnswer": 3,
-      "explanation": "Explicación: Presupuesto de liquidez. El Tema 14 enumera los presupuestos operativos, que se hacen en las diferentes áreas de la empresa: de ventas (el punto de partida), de producción, de compras, de gastos de ventas, de publicidad, de I+D y de administración. Con todos ellos se elabora después la cuenta de resultados previsional y el presupuesto de tesorería. El «presupuesto de liquidez» no está en la lista de operativos: la previsión del dinero disponible es el presupuesto de tesorería, que se construye a partir de los operativos y no es uno de ellos. Ojo con la pregunta en negativo. Truco: operativos = los de cada departamento. Fundamento: Gestión financiera, Tema 14, página 11."
-    },
-    {
-      "sourceQuestion": 1008,
-      "sourceEvaluation": 7,
-      "repeated": false,
-      "topic": 15,
-      "page": 14,
-      "verified": false,
-      "reviewed": true,
-      "question": "Para que me devuelva el número de celdas no vacías en un rango, usamos la función:",
-      "options": [
-        "CONTAR.",
-        "CONTARA.",
-        "VACIO.",
-        "NUMERADAS."
+        "Un seguro de vida",
+        "Un plan de pensiones",
+        "Seguro de accidentes",
+        "Seguro de dependencia"
       ],
       "correctAnswer": 1,
-      "explanation": "Explicación: CONTARA. El Tema 15 enumera entre las funciones básicas de la hoja de cálculo PROMEDIO, CONTAR, CONTARA, MAX, MIN, PRODUCTO y SUMA. La diferencia está en qué cuentan: CONTARA cuenta todas las celdas no vacías de un rango, contengan números, texto o fechas, mientras que CONTAR solo cuenta las celdas que contienen números. «VACIO» y «NUMERADAS» no son funciones de Excel (para contar las vacías existe CONTAR.BLANCO). Truco: la «A» final de CONTARA es de «all»: cuenta todo lo que no esté vacío. Fundamento: Gestión financiera, Tema 15, página 14."
+      "explanation": "Explicación: Un plan de pensiones. El Tema 10 lo deja claro: «un plan de pensiones no es un seguro, es un producto de ahorro». Las aportaciones se integran en un fondo de pensiones, un patrimonio independiente, y cubren contingencias como la jubilación, la incapacidad, la dependencia o el fallecimiento. El seguro de vida, el de accidentes y el de dependencia sí son seguros: se paga una prima para que la aseguradora asuma un riesgo y pague una prestación si ocurre. Ojo: el tema distingue el plan de pensiones del plan de jubilación, que tiene la misma finalidad «pero sí está basado en un seguro». Clave: plan de pensiones = ahorro; plan de jubilación = seguro. Fundamento: Gestión financiera, Tema 10, página 11."
     },
     {
-      "sourceQuestion": 1080,
-      "sourceEvaluation": 5,
-      "repeated": true,
-      "topic": 10,
-      "page": 9,
+      "sourceQuestion": 1018,
+      "sourceEvaluation": 7,
+      "repeated": false,
+      "topic": 11,
+      "page": 11,
       "verified": true,
       "reviewed": true,
-      "question": "El documento en el que se recoge de forma detallada todas las coberturas pactadas:",
+      "question": "El valor de cotización en la compraventa de activos financieros es:",
       "options": [
-        "Póliza.",
-        "Acuerdo",
-        "Solicitud.",
-        "Todas las anteriores son correctas."
+        "El precio orientativo que le dé su emisor o dueño.",
+        "El valor que el titular quiera dar al activo financiero en una emisión nueva o ampliación de capital.",
+        "El precio que recibe en el momento de la amortización o vencimiento del valor.",
+        "El valor que presenta el activo financiero en cualquier momento por la ley de oferta y demanda en un mercado secundario."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Explicación: El valor que presenta el activo financiero en cualquier momento por la ley de oferta y demanda en un mercado secundario. Es la definición literal del Tema 11 para el valor de cotización: en bolsa, el precio sube o baja según cuántos quieren comprar y vender. Las otras opciones son otros valores del mismo apartado: el que el titular quiera dar al activo en una emisión nueva o ampliación es el valor de emisión; el que se recibe al amortizar o vencer el valor es el valor de reembolso; y un «precio orientativo del emisor» no fija la cotización. Recuerda: emisión (al nacer), cotización (durante su vida, en el mercado secundario) y reembolso (al vencer). Fundamento: Gestión financiera, Tema 11, página 11."
+    },
+    {
+      "sourceQuestion": 1019,
+      "sourceEvaluation": 7,
+      "repeated": false,
+      "topic": 11,
+      "page": 11,
+      "verified": true,
+      "reviewed": true,
+      "question": "Cuál de estos elementos de la renta fija hace referencia al tipo de interés que debe pagar el emisor?",
+      "options": [
+        "El emisor.",
+        "El cupón",
+        "El nominal del bono",
+        "El descuento"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Explicación: El cupón. El Tema 11 enumera los elementos de la renta fija y define el cupón como el «tipo de interés que debe pagar el emisor» a quien tiene el título; en los empréstitos del Tema 9, el pago del cupón es C × i × Nk. Los demás elementos son: el emisor, que es quien pide el dinero prestado (Estado, empresa…); y el nominal del bono, la «cantidad de dinero que pide prestado el emisor, repartido en cada título» (por ejemplo, 1.000 €). El descuento no es el interés que paga el emisor: es una forma de emitir por debajo del nominal (como las letras del Tesoro). Truco: cupón = la «paga» periódica que recibe el inversor. Fundamento: Gestión financiera, Tema 11, página 11."
+    },
+    {
+      "sourceQuestion": 1038,
+      "sourceEvaluation": 7,
+      "repeated": false,
+      "topic": 11,
+      "page": 11,
+      "verified": true,
+      "reviewed": true,
+      "question": "El valor de emisión en la compraventa de activos financieros es",
+      "options": [
+        "No existe tal valor, todos los activos financieros no se ven afectados por la ley de la oferta y la demanda.",
+        "El valor que el titular quiera dar al activo financiero en una emisión nueva o ampliación de capital.",
+        "El valor de emisión es siempre el mismo que el valor de cotización y el valor nominal",
+        "El valor que presenta el activo financiero en cualquier momento por la ley de oferta y demanda en un mercado secundario."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Explicación: El valor que el titular quiera dar al activo financiero en una emisión nueva o ampliación de capital. Es la definición del Tema 11 del valor de emisión. En una ampliación, las acciones nuevas pueden emitirse a su valor nominal o con una prima de emisión (los inversores pagan una cantidad adicional). La opción de «por la ley de oferta y demanda en un mercado secundario» es la definición del valor de cotización, que es otro valor distinto. Es falso que el valor de emisión sea siempre igual al de cotización y al nominal: cada uno es diferente y se mueve por motivos distintos. Y la primera opción es absurda: los activos que cotizan sí se ven afectados por la oferta y la demanda. Recuerda: emisión = precio de salida que pone el emisor. Fundamento: Gestión financiera, Tema 11, página 11."
+    },
+    {
+      "sourceQuestion": 1020,
+      "sourceEvaluation": 7,
+      "repeated": false,
+      "topic": 12,
+      "page": 6,
+      "verified": true,
+      "reviewed": true,
+      "question": "¿Cuál de estos riesgos es un riesgo asociado a un derivado financiero?",
+      "options": [
+        "Riesgo legal",
+        "Riesgo reputacional",
+        "Riesgo subyacente",
+        "Riesgo mecánico"
       ],
       "correctAnswer": 0,
-      "explanation": "Explicación: Póliza. El Tema 10 la define como «el documento esencial del contrato de seguro»: el documento «en el que se recoge de forma detallada todas las coberturas pactadas, todos los derechos y deberes de las partes», además de la prima, la forma de pago y la duración. El asegurador tiene el deber de entregarla al tomador. La solicitud es otra cosa: es el documento previo en el que el tomador facilita los datos para que el asegurador pueda emitir la póliza (no vincula al solicitante). «Acuerdo» no es el nombre de ningún documento del seguro, así que «todas» es falsa. Orden: solicitud → proposición del asegurador → póliza. Fundamento: Gestión financiera, Tema 10, página 9."
+      "explanation": "Explicación: Riesgo legal. El Tema 12 enumera los riesgos de los derivados: operativo (fallos en sistemas de información y control interno), legal («cuando el contrato no sea ejecutable o exigible en los términos previstos» o un cambio normativo lo impida), de crédito (que la contraparte no pague), de liquidez (no poder deshacer la posición), de sistema (fallos en los sistemas de pago y compensación) y de mercado (variaciones del precio del subyacente). El riesgo reputacional no aparece en la lista. «Riesgo subyacente» no es el nombre de un riesgo: el subyacente es el activo del que depende el derivado (su variación de precio es el riesgo de mercado). «Riesgo mecánico» no existe en este contexto. Fundamento: Gestión financiera, Tema 12, página 6."
+    },
+    {
+      "sourceQuestion": 1011,
+      "sourceEvaluation": 7,
+      "repeated": false,
+      "topic": 12,
+      "page": 8,
+      "verified": true,
+      "reviewed": true,
+      "question": "¿Cuál de estos productos se negocian en mercados no regulados (OTC)?",
+      "options": [
+        "Forwards",
+        "Futuros",
+        "Opciones",
+        "Warrants"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Explicación: Forwards. El Tema 12 explica que los forwards «se negocian en mercados OTC (over the counter)», que carecen de regulación: no hay nada estandarizado, son contratos a medida en los que las partes fijan la fecha y el importe, y esa flexibilidad es su gran ventaja. Lo mismo ocurre con los swaps. En cambio, los futuros y las opciones financieras se negocian en mercados organizados (regulados, con contratos estandarizados y una cámara de compensación), y los warrants también cotizan en mercados oficiales. Truco: OTC = «sobre el mostrador», a medida entre dos partes; forwards y swaps son OTC; futuros y opciones van a mercados organizados. Fundamento: Gestión financiera, Tema 12, página 8."
     },
     {
       "sourceQuestion": 1013,
@@ -764,8 +638,8 @@ html{scrollbar-color:var(--nx-violet) transparent}
     },
     {
       "sourceQuestion": 1047,
-      "sourceEvaluation": 6,
-      "repeated": true,
+      "sourceEvaluation": 7,
+      "repeated": false,
       "topic": 13,
       "page": 9,
       "verified": true,
@@ -781,58 +655,148 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Pay back. El Tema 13 incluye entre los métodos estáticos el pay-back estático o plazo de recuperación, que calcula cuánto tiempo se tarda en recuperar el desembolso inicial sumando los flujos sin actualizarlos («se centra más en el estudio de la liquidez que en el de la rentabilidad»), además del flujo neto de caja y la tasa de rendimiento contable. El VAN y la TIR son métodos dinámicos, porque actualizan los flujos con el interés compuesto. El de cuotas de amortización constantes no es un método de análisis de inversiones, sino una forma de devolver un préstamo (Tema 9). Matiz: si se actualizan los flujos, el payback se convierte en payback descontado, que ya es dinámico. Fundamento: Gestión financiera, Tema 13, página 9."
     },
     {
-      "sourceQuestion": 1037,
+      "sourceQuestion": 1041,
       "sourceEvaluation": 7,
       "repeated": false,
-      "topic": 15,
-      "page": 14,
+      "topic": 13,
+      "page": 13,
+      "verified": false,
+      "reviewed": true,
+      "question": "¿Cuál de estos dos proyectos debes llevar a cabo según criterio del VAN?. La tasa descuento 10%. La tasa descuento 10% Proyecto A: Desembolso inicial (A) 1.000 € y los flujos netos de caja (Q) son 1.500 año 1 y 2.300 año 2 Proyecto B: Desembolso inicial (A) 2.000 € y los flujos netos de caja (Q) son 3.300 año 1 y 4.200 año 2",
+      "options": [
+        "El proyecto A arroja un VAN de 2.264, 46€ y el B 4.471,07 € por lo que sería más rentable el proyecto B",
+        "El proyecto A arroja un VAN 4.471,07 € y el B 2.264, 46€ por lo que sería más rentable el proyecto B",
+        "El proyecto A tiene un VAN de 2.800 € y el B 5.500 €, así que el B es el proyecto más rentable de ambos",
+        "El proyecto A tiene un VAN de 5.500 € y el B 2.800 €, así que el B es el proyecto más rentable de ambos"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Explicación: El proyecto A arroja un VAN de 2.264,46 € y el B de 4.471,07 €, por lo que sería más rentable el proyecto B. Se actualiza cada flujo al 10 % y se resta el desembolso: VAN A = −1.000 + 1.500 / 1,1 + 2.300 / 1,1² = −1.000 + 1.363,64 + 1.900,83 = 2.264,46 €; VAN B = −2.000 + 3.300 / 1,1 + 4.200 / 1,1² = −2.000 + 3.000 + 3.471,07 = 4.471,07 €. Con el criterio del VAN, entre dos proyectos rentables se elige el de mayor VAN, porque es el que más valor aporta a la empresa. La segunda opción tiene los valores cambiados entre A y B. 2.800 € y 5.500 € salen de sumar los flujos sin actualizarlos (1.500 + 2.300 − 1.000 y 3.300 + 4.200 − 2.000), y eso ignora que un euro futuro vale menos que uno de hoy. Fundamento: Gestión financiera, Tema 13, página 13."
+    },
+    {
+      "sourceQuestion": 1040,
+      "sourceEvaluation": 7,
+      "repeated": false,
+      "topic": 14,
+      "page": 7,
       "verified": true,
       "reviewed": true,
-      "question": "Entre las funciones básicas se encuentran:",
+      "question": "¿Cuáles de las siguientes son características de los Presupuestos?",
       "options": [
-        "Media.",
-        "Comparación.",
-        "Promedio.",
-        "Conteo."
-      ],
-      "correctAnswer": 2,
-      "explanation": "Explicación: Promedio. El Tema 15 enumera como funciones básicas de la hoja de cálculo PROMEDIO, CONTAR, CONTARA, MAX, MIN, PRODUCTO y SUMA. PROMEDIO calcula la media aritmética de un rango. «Media», «Comparación» y «Conteo» describen lo que hacen algunas funciones, pero no son nombres de funciones de la hoja: la media se calcula con PROMEDIO y el conteo con CONTAR o CONTARA. Fíjate en la trampa: «media» y «promedio» son sinónimos en el lenguaje normal, pero en Excel la función se llama PROMEDIO. El tema propone además convertirlas en funciones condicionales añadiendo .SI (PROMEDIO.SI, CONTAR.SI, SUMA.SI). Fundamento: Gestión financiera, Tema 15, página 14."
-    },
-    {
-      "sourceQuestion": 1100,
-      "sourceEvaluation": 4,
-      "repeated": true,
-      "topic": 8,
-      "page": 4,
-      "verified": false,
-      "reviewed": true,
-      "question": "El concepto prestamista en un préstamo:",
-      "options": [
-        "Persona física o jurídica que recibe el dinero.",
-        "Nunca es un banco.",
-        "Es quien recibe el préstamo.",
-        "Ninguna de las anteriores."
+        "Inestabilidad, pasividad, imprevisibilidad y flexibilidad",
+        "Economicidad, inestabilidad, participación, imprevisibilidad y flexibilidad",
+        "Integrables, formativos, evaluables, motivadores y flexibles",
+        "Economicidad, fiabilidad, participación, pronosticabilidad y flexibilidad"
       ],
       "correctAnswer": 3,
-      "explanation": "Explicación: Ninguna de las anteriores. El Tema 8 define al acreedor o prestamista como «aquella persona, física o jurídica, que presta el primer capital», mientras que el deudor o prestatario es quien «recibe el primer capital, y que llegado el vencimiento deberá devolverlo». Por eso son falsas las dos opciones que dicen que el prestamista es quien recibe el dinero o el préstamo: esa es la definición del prestatario. Y también es falso que nunca sea un banco: lo más habitual es justo que el prestamista sea una entidad financiera. Como las tres son falsas, la respuesta es «ninguna». Truco: prestaMISTA presta; prestaTARIO toma prestado. Fundamento: Gestión financiera, Tema 8, página 4."
+      "explanation": "Explicación: Economicidad, fiabilidad, participación, pronosticabilidad y flexibilidad. Son las características que el Tema 14 atribuye a los presupuestos: economicidad (reflejan ingresos y gastos), fiabilidad (la información se recoge de forma fiable), participación (participan todos los centros o unidades y, con ello, toda la empresa), pronosticabilidad (permiten hacer pronósticos con la información recogida) y flexibilidad (se adaptan a los cambios). Las opciones con «inestabilidad», «pasividad» o «imprevisibilidad» son lo contrario de lo que debe ser un presupuesto. La de «integrables, formativos, evaluables, motivadores» mezcla ideas que no son la lista del tema. Truco: presupuesto = económico, fiable, participativo, previsible y flexible. Fundamento: Gestión financiera, Tema 14, página 7."
     },
     {
-      "sourceQuestion": 1086,
+      "sourceQuestion": 1009,
+      "sourceEvaluation": 7,
+      "repeated": false,
+      "topic": 14,
+      "page": 11,
+      "verified": true,
+      "reviewed": true,
+      "question": "¿Cuál de las siguientes opciones consiste en implantar un mecanismo que permita realizar una comparación entre los resultados obtenidos por los programas y los calculados en la presupuestación?",
+      "options": [
+        "Control presupuestario",
+        "Planificación presupuestaria",
+        "Coordinación presupuestaria",
+        "Programación presupuestaria"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Explicación: Control presupuestario. Es la definición literal del Tema 14: «la presupuestación define los objetivos que se quieren alcanzar y el control presupuestario es un proceso complementario que consiste en implantar un mecanismo que permita realizar una comparación entre los resultados obtenidos por los programas y los calculados en la presupuestación», para analizar las causas de las diferencias y aplicar medidas correctoras. Para que funcione, los objetivos deben ser realistas y la información objetiva. La planificación y la programación son anteriores: fijan qué se quiere conseguir y cómo. La coordinación busca que los presupuestos encajen con los planes. Clave: comparar lo real con lo presupuestado = control. Fundamento: Gestión financiera, Tema 14, página 11."
+    },
+    {
+      "sourceQuestion": 1039,
+      "sourceEvaluation": 7,
+      "repeated": false,
+      "topic": 14,
+      "page": 12,
+      "verified": true,
+      "reviewed": true,
+      "question": "En la fase de corrección del control presupuestario…",
+      "options": [
+        "Se lleva a cabo la comparación entre los resultados reales y los presupuestados.",
+        "Se analizan las diferencias detectadas.",
+        "Se intenta conocer y explicar las razones por las que el beneficio real no es el esperado.",
+        "Se deben incorporar las modificaciones necesarias para adaptar el presupuesto a las nuevas circunstancias."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Explicación: Se deben incorporar las modificaciones necesarias para adaptar el presupuesto a las nuevas circunstancias. El Tema 14 describe las tres fases del control presupuestario: A) comparación entre resultados reales y presupuestados; B) análisis de las diferencias detectadas; y C) corrección, en la que «se deben incorporar las modificaciones necesarias», ya sea modificando el presupuesto para adaptarlo al nuevo escenario o rectificando las líneas de actuación. Las otras opciones pertenecen a las fases anteriores: comparar es la fase A; analizar las diferencias y explicar por qué el beneficio real no es el esperado es la fase B (análisis de desviaciones). Orden: comparar → analizar → corregir. Fundamento: Gestión financiera, Tema 14, página 12."
+    },
+    {
+      "sourceQuestion": 1015,
       "sourceEvaluation": 7,
       "repeated": false,
       "topic": 15,
-      "page": 14,
-      "verified": false,
+      "page": 7,
+      "verified": true,
       "reviewed": true,
-      "question": "Para calcular el Período de recuperación podemos utilizar la función:",
+      "question": "En la elaboración del cuadro de amortización de la cuenta corriente y la de crédito para su posterior liquidación ¿Qué columna en el apartado de números comerciales difiere entre ambos modelos?",
       "options": [
-        "PERIODIFICACIÓN.",
-        "RECUPERACIÓN.",
-        "SALDO CERO.",
-        "BUSCAR."
+        "En el cuadro de la cuenta de crédito se incluye una tercera columna donde se recogen los días en los que se ha excedido el límite de crédito por la cantidad en la que se ha excedido.",
+        "En el cuadro de la cuenta corriente, se incluye una tercera columna donde se recogen los días en los que se ha excedido el límite de crédito por la cantidad en la que se ha excedido.",
+        "En el cuadro de la cuenta de crédito, se incluye una segunda columna para incluir únicamente el número de días de exceso.",
+        "No existe diferencia alguna entre ambos cuadros, así que las columnas son iguales en ambos casos"
       ],
-      "correctAnswer": 3,
-      "explanation": "Explicación: BUSCAR. Para calcular el periodo de recuperación (payback) en la hoja de cálculo se acumulan los flujos de caja año a año, empezando por el desembolso inicial en negativo, y se busca el año en el que el acumulado pasa a ser positivo (cuando se iguala o supera la inversión, que es la definición del Tema 13). Para localizar ese año de forma automática se usa una función de búsqueda, como BUSCAR, sobre la fila de los acumulados. «PERIODIFICACIÓN», «RECUPERACIÓN» y «SALDO CERO» no son funciones de la hoja de cálculo; para el VAN y la TIR sí hay funciones propias (VNA y TIR), pero no para el payback. Nota: el texto extraído del Tema 15 no desarrolla este cálculo; se explica con el uso habitual de la hoja de cálculo. Fundamento: Gestión financiera, Tema 15, página 14."
+      "correctAnswer": 0,
+      "explanation": "Explicación: En el cuadro de la cuenta de crédito se incluye una tercera columna con los días en los que se ha excedido el límite de crédito, por la cantidad excedida. El Tema 15 explica que en la cuenta corriente los números comerciales se reparten en dos columnas, deudores y acreedores, mientras que en la cuenta de crédito «incluimos en este caso una tercera columna donde se recogen los días en los que se ha excedido el límite de crédito por la cantidad en la que se ha excedido», porque el exceso se cobra a un tipo más alto. El Tema 8 lo resume así: en la de crédito hay que diferenciar «saldos deudores, acreedores y excedidos». La cuenta corriente no tiene límite que excederse, y no es una segunda columna solo de días. Clave: crédito = deudores + acreedores + excedidos. Fundamento: Gestión financiera, Tema 15, página 7."
+    },
+    {
+      "sourceQuestion": 1065,
+      "sourceEvaluation": 5,
+      "repeated": true,
+      "topic": 9,
+      "page": 9,
+      "verified": true,
+      "reviewed": true,
+      "question": "Método de amortización donde los términos amortizativos son constantes:",
+      "options": [
+        "Método americano",
+        "Método francés.",
+        "Método de amortización constante.",
+        "Préstamo simple."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Explicación: Método francés. El Tema 9 explica que en el método francés «son constantes los términos amortizativos (ak)»: a₁ = a₂ = … = a. Cada pago total es igual, pero por dentro cambia: al principio lleva más intereses y menos amortización, y con el tiempo al revés, porque los intereses se calculan sobre el capital pendiente, que va bajando. En el método americano solo se pagan intereses y el capital al final. En el método de cuotas de amortización constantes lo que se mantiene es la parte de capital devuelta, y la cuota total baja. El préstamo simple se paga en una sola vez. Truco: francés = la letra es siempre la misma. Fundamento: Gestión financiera, Tema 9, página 9."
+    },
+    {
+      "sourceQuestion": 1084,
+      "sourceEvaluation": 5,
+      "repeated": true,
+      "topic": 10,
+      "page": 6,
+      "verified": true,
+      "reviewed": true,
+      "question": "Elementos personales de un seguro:",
+      "options": [
+        "Asegurado, beneficiario, tomador y asegurador.",
+        "Asegurado, tomador y asegurador",
+        "Asegurador, tomador y beneficiario.",
+        "Asegurado, beneficiario, corredor y asegurador"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Explicación: Asegurado, beneficiario, tomador y asegurador. El Tema 10 explica los elementos personales del seguro: el asegurador y el tomador son las partes contratantes (la compañía que asume el riesgo y quien firma el contrato y paga la prima); y además pueden aparecer el asegurado (el titular del riesgo, que puede coincidir o no con el tomador) y el beneficiario (quien recibe la prestación). En el caso práctico del tema, Carlos es el tomador, Antonio el asegurado y Felipe el beneficiario. Las opciones de tres elementos están incompletas, y el corredor no es un elemento personal del contrato: es un intermediario. Truco: quien asume el riesgo, quien firma, a quién se asegura y quién cobra. Fundamento: Gestión financiera, Tema 10, página 6."
+    },
+    {
+      "sourceQuestion": 1080,
+      "sourceEvaluation": 5,
+      "repeated": true,
+      "topic": 10,
+      "page": 9,
+      "verified": true,
+      "reviewed": true,
+      "question": "El documento en el que se recoge de forma detallada todas las coberturas pactadas:",
+      "options": [
+        "Póliza.",
+        "Acuerdo",
+        "Solicitud.",
+        "Todas las anteriores son correctas."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Explicación: Póliza. El Tema 10 la define como «el documento esencial del contrato de seguro»: el documento «en el que se recoge de forma detallada todas las coberturas pactadas, todos los derechos y deberes de las partes», además de la prima, la forma de pago y la duración. El asegurador tiene el deber de entregarla al tomador. La solicitud es otra cosa: es el documento previo en el que el tomador facilita los datos para que el asegurador pueda emitir la póliza (no vincula al solicitante). «Acuerdo» no es el nombre de ningún documento del seguro, así que «todas» es falsa. Orden: solicitud → proposición del asegurador → póliza. Fundamento: Gestión financiera, Tema 10, página 9."
     },
     {
       "sourceQuestion": 1055,
@@ -853,42 +817,6 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Robo. El Tema 10 distingue los seguros de daños y patrimoniales, que protegen bienes, de los seguros de prestación de servicios, que «dan cobertura a la prestación de un servicio». En este segundo grupo enumera tres: asistencia en viajes (imprevistos durante un viaje), decesos (gastos del funeral y trámites) y defensa jurídica (servicios de asistencia jurídica). El seguro de robo cubre la «sustracción ilegítima de los bienes asegurados» (por ejemplo, la mercancía de una nave, en el caso práctico), así que es un seguro de daños patrimoniales: te indemniza por lo que has perdido, no te presta un servicio. Ojo con la pregunta en negativo: se pide el que no es de servicios. Fundamento: Gestión financiera, Tema 10, página 11."
     },
     {
-      "sourceQuestion": 1046,
-      "sourceEvaluation": 6,
-      "repeated": true,
-      "topic": 13,
-      "page": 10,
-      "verified": false,
-      "reviewed": true,
-      "question": "Los métodos dinámicos:",
-      "options": [
-        "Utilizan el interés compuesto.",
-        "Son más realistas.",
-        "Incluyen la magnitud tiempo.",
-        "Todas las anteriores."
-      ],
-      "correctAnswer": 3,
-      "explanation": "Explicación: Todas las anteriores. El Tema 13 explica que los métodos dinámicos (VAN, TIR, payback descontado) «son más realistas e incorporan la variable tiempo en sus cálculos», y que para ello trabajan «con la fórmula del interés compuesto», actualizando cada flujo según el año en que se cobra o se paga. Las tres opciones describen, por tanto, características ciertas a la vez. Su ventaja frente a los estáticos es justo esa: los estáticos, «al no incorporar la variable tiempo, no tienen en cuenta que no es lo mismo recibir un dinero ahora que dentro de un año o de dos». Clave: dinámico = tiempo + interés compuesto + más realismo. Fundamento: Gestión financiera, Tema 13, página 10."
-    },
-    {
-      "sourceQuestion": 1087,
-      "sourceEvaluation": 4,
-      "repeated": true,
-      "topic": 8,
-      "page": 6,
-      "verified": true,
-      "reviewed": true,
-      "question": "En la capitalización simple, el capital futuro:",
-      "options": [
-        "Es el capital + intereses generados.",
-        "Es el capital + los intereses - costes.",
-        "Coincide con el inicial",
-        "Es el capital + los intereses – gastos - comisiones."
-      ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: Es el capital + los intereses generados. El Tema 8 define el capital final de la capitalización simple como la «suma del capital inicial más los intereses generados»: Cn = C₀ + I = C₀ + C₀ × i × n = C₀ × (1 + i × n). Por ejemplo, 1.000 € al 2 % durante un año dan 1.020 €. En la fórmula no se restan costes, gastos ni comisiones: eso se tiene en cuenta en otros cálculos, como la TAE o el efectivo de un descuento. Y el capital final no coincide con el inicial, salvo que el interés fuera cero. Clave: en la capitalización solo se suma el interés; las comisiones y los gastos se estudian aparte. Fundamento: Gestión financiera, Tema 8, página 6."
-    },
-    {
       "sourceQuestion": 1078,
       "sourceEvaluation": 5,
       "repeated": true,
@@ -907,94 +835,166 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Bitcoins. El Tema 11 explica que los bitcoins, «al tratarse de criptomonedas, se negocian en su propio mercado», el mercado de criptomonedas, mientras que el mercado de valores negocia valores mobiliarios: acciones (renta variable), y obligaciones y letras (renta fija). En el caso práctico del tema, las acciones se negocian en el mercado secundario de valores, la Bolsa, y los bitcoins fuera de él. Las letras del Tesoro, las acciones y las obligaciones son valores que sí se negocian en mercados de valores regulados. Clave: la criptomoneda no es un valor mobiliario ni cotiza en la Bolsa de valores. Fundamento: Gestión financiera, Tema 11, página 5."
     },
     {
-      "sourceQuestion": 1041,
-      "sourceEvaluation": 6,
+      "sourceQuestion": 33,
+      "sourceEvaluation": 3,
       "repeated": true,
-      "topic": 13,
-      "page": 13,
-      "verified": false,
-      "reviewed": true,
-      "question": "¿Cuál de estos dos proyectos debes llevar a cabo según criterio del VAN?. La tasa descuento 10%. La tasa descuento 10% Proyecto A: Desembolso inicial (A) 1.000 € y los flujos netos de caja (Q) son 1.500 año 1 y 2.300 año 2 Proyecto B: Desembolso inicial (A) 2.000 € y los flujos netos de caja (Q) son 3.300 año 1 y 4.200 año 2",
-      "options": [
-        "El proyecto A arroja un VAN de 2.264, 46€ y el B 4.471,07 € por lo que sería más rentable el proyecto B",
-        "El proyecto A arroja un VAN 4.471,07 € y el B 2.264, 46€ por lo que sería más rentable el proyecto B",
-        "El proyecto A tiene un VAN de 2.800 € y el B 5.500 €, así que el B es el proyecto más rentable de ambos",
-        "El proyecto A tiene un VAN de 5.500 € y el B 2.800 €, así que el B es el proyecto más rentable de ambos"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: El proyecto A arroja un VAN de 2.264,46 € y el B de 4.471,07 €, por lo que sería más rentable el proyecto B. Se actualiza cada flujo al 10 % y se resta el desembolso: VAN A = −1.000 + 1.500 / 1,1 + 2.300 / 1,1² = −1.000 + 1.363,64 + 1.900,83 = 2.264,46 €; VAN B = −2.000 + 3.300 / 1,1 + 4.200 / 1,1² = −2.000 + 3.000 + 3.471,07 = 4.471,07 €. Con el criterio del VAN, entre dos proyectos rentables se elige el de mayor VAN, porque es el que más valor aporta a la empresa. La segunda opción tiene los valores cambiados entre A y B. 2.800 € y 5.500 € salen de sumar los flujos sin actualizarlos (1.500 + 2.300 − 1.000 y 3.300 + 4.200 − 2.000), y eso ignora que un euro futuro vale menos que uno de hoy. Fundamento: Gestión financiera, Tema 13, página 13."
-    },
-    {
-      "sourceQuestion": 1010,
-      "sourceEvaluation": 4,
-      "repeated": true,
-      "topic": 8,
-      "page": 11,
-      "verified": false,
-      "reviewed": true,
-      "question": "¿Para qué se utilizan los números comerciales?",
-      "options": [
-        "Se utiliza para calcular la comisión de apertura y estudio en el inicio",
-        "Se utiliza para saber la deuda que tenemos con la entidad bancaria.",
-        "Se utiliza para calcular los intereses.",
-        "Se utiliza para saber el saldo que le debemos al banco"
-      ],
-      "correctAnswer": 2,
-      "explanation": "Explicación: Se utiliza para calcular los intereses. En la liquidación de una cuenta corriente o de crédito, el Tema 8 explica los pasos: ordenar los movimientos por fecha valor, calcular los días que ha estado vigente cada saldo, calcular los números comerciales (saldo × días), separando deudores y acreedores, y con ellos liquidar los intereses. Ejemplo del tema: intereses acreedores = (1.042.200 × 0,07) / 360 = 202,65 €. No sirven para calcular la comisión de apertura y estudio (que es un porcentaje del límite al formalizar), ni para saber la deuda o el saldo con el banco: el saldo se ve en la propia cuenta. Clave: número comercial = capital × días, la base del cálculo del interés. Fundamento: Gestión financiera, Tema 8, página 11."
-    },
-    {
-      "sourceQuestion": 1018,
-      "sourceEvaluation": 5,
-      "repeated": true,
-      "topic": 11,
-      "page": 11,
+      "topic": 1,
+      "page": 5,
       "verified": true,
       "reviewed": true,
-      "question": "El valor de cotización en la compraventa de activos financieros es:",
+      "question": "El sistema financiero está formado por:",
       "options": [
-        "El precio orientativo que le dé su emisor o dueño.",
-        "El valor que el titular quiera dar al activo financiero en una emisión nueva o ampliación de capital.",
-        "El precio que recibe en el momento de la amortización o vencimiento del valor.",
-        "El valor que presenta el activo financiero en cualquier momento por la ley de oferta y demanda en un mercado secundario."
+        "Mercados.",
+        "Instituciones.",
+        "Intermediarios.",
+        "Todas las anteriores."
       ],
       "correctAnswer": 3,
-      "explanation": "Explicación: El valor que presenta el activo financiero en cualquier momento por la ley de oferta y demanda en un mercado secundario. Es la definición literal del Tema 11 para el valor de cotización: en bolsa, el precio sube o baja según cuántos quieren comprar y vender. Las otras opciones son otros valores del mismo apartado: el que el titular quiera dar al activo en una emisión nueva o ampliación es el valor de emisión; el que se recibe al amortizar o vencer el valor es el valor de reembolso; y un «precio orientativo del emisor» no fija la cotización. Recuerda: emisión (al nacer), cotización (durante su vida, en el mercado secundario) y reembolso (al vencer). Fundamento: Gestión financiera, Tema 11, página 11."
+      "explanation": "Explicación: Todas las anteriores. El tema define el sistema financiero como el conjunto de mercados, instituciones y medios cuya misión es canalizar el ahorro hacia la inversión. Sus componentes son los mercados (donde se negocian los activos), las instituciones (que velan por su funcionamiento y estabilidad), los intermediarios (que ponen en contacto a ahorradores y demandantes de fondos) y los instrumentos financieros. Cada opción es uno de esos componentes. Fundamento: Gestión financiera, Tema 1, página 5."
     },
     {
-      "sourceQuestion": 1009,
-      "sourceEvaluation": 6,
+      "sourceQuestion": 49,
+      "sourceEvaluation": 1,
       "repeated": true,
-      "topic": 14,
+      "topic": 1,
+      "page": 6,
+      "verified": true,
+      "reviewed": true,
+      "question": "Los mercados financieros tienen como características esenciales:",
+      "options": [
+        "Libertad, Profundidad, Inflexibilidad, Amplitud.",
+        "Libertad, Profundidad, Opacidad, Amplitud.",
+        "Libertad, Profundidad, Transparencia, Flexibilidad, Amplitud.",
+        "Opacidad, Inflexibilidad, Profundidad, Escasez, Libertad."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Explicación: Libertad, profundidad, transparencia, flexibilidad y amplitud. Son las cinco características esenciales de los mercados financieros: libertad (sin barreras de entrada y salida), flexibilidad (los precios se adaptan a los cambios), transparencia (facilidad para obtener información), profundidad (número de órdenes de compraventa) y amplitud (número de activos negociados). Las otras opciones meten justo lo contrario, como opacidad, inflexibilidad o escasez, que son defectos de un mercado. Fundamento: Gestión financiera, Tema 1, página 6."
+    },
+    {
+      "sourceQuestion": 66,
+      "sourceEvaluation": 3,
+      "repeated": true,
+      "topic": 1,
+      "page": 6,
+      "verified": false,
+      "reviewed": true,
+      "question": "Entre las razones que justifican la aparición de instituciones que medien entre los agentes con superávit y aquellos que posean déficit están:",
+      "options": [
+        "Abaratar los costes en la obtención de financiación.",
+        "Encarecer los costes en la obtención de financiación.",
+        "Complicar la transformación de unos activos en otros.",
+        "Impiden canalizar el ahorro a la inversión."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Explicación: Abaratar los costes en la obtención de financiación. Los intermediarios y los mercados financieros existen precisamente para poner en contacto a ahorradores (superávit) y demandantes de fondos (déficit) de forma más barata y sencilla: una de las funciones que cita el tema es reducir los costes de intermediación, junto con dar liquidez a los activos y fijar precios. Las otras opciones dicen lo contrario: encarecer, complicar o impedir que el ahorro llegue a la inversión. Fundamento: Gestión financiera, Tema 1, página 6."
+    },
+    {
+      "sourceQuestion": 42,
+      "sourceEvaluation": 1,
+      "repeated": true,
+      "topic": 1,
+      "page": 8,
+      "verified": true,
+      "reviewed": true,
+      "question": "Características de un instrumento financiero desde el punto de vista del emisor:",
+      "options": [
+        "Riesgo, Rentabilidad, Liquidez.",
+        "Coste de financiación, Plazo, Riesgo.",
+        "Rentabilidad, Liquidez.",
+        "Coste de financiación, Plazo."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Explicación: Coste de financiación y plazo. Desde el emisor, el coste de financiación es la cara opuesta de la rentabilidad (cuánto le cuesta financiarse) y el plazo es la contrapartida de la liquidez. El tema aclara que el emisor no tiene riesgo de insolvencia, por eso no figura como característica suya. Riesgo, rentabilidad y liquidez son las características desde el punto de vista del inversor. Fundamento: Gestión financiera, Tema 1, página 8."
+    },
+    {
+      "sourceQuestion": 71,
+      "sourceEvaluation": 2,
+      "repeated": true,
+      "topic": 1,
+      "page": 9,
+      "verified": true,
+      "reviewed": true,
+      "question": "El Fondo de Garantía de Depósitos asegura un importe de:",
+      "options": [
+        "Hasta 50.000€",
+        "Hasta 100.000€",
+        "Hasta 120.000€",
+        "Ilimitado"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Explicación: Hasta 100.000 €. El Fondo de Garantía de Depósitos garantiza hasta 100.000 € a los clientes que tienen fondos en una entidad de crédito si esta tiene problemas de solvencia; el límite es por titular y entidad. No es ilimitado, y 50.000 € o 120.000 € no son la cobertura que recoge el tema. Fundamento: Gestión financiera, Tema 1, página 9."
+    },
+    {
+      "sourceQuestion": 21,
+      "sourceEvaluation": 1,
+      "repeated": true,
+      "topic": 1,
+      "page": 9,
+      "verified": true,
+      "reviewed": true,
+      "question": "La entidad de crédito ABA, domiciliada en Málaga, se encuentra en situación de insolvencia y puede desestabilizar el sistema financiero. La institución que debe supervisar a esa entidad en relación con la protección de los usuarios es:",
+      "options": [
+        "El Sistema Europeo de Bancos Centrales.",
+        "El Banco de España.",
+        "El Banco Central Europeo.",
+        "El Eurosistema."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Explicación: El Banco de España. Según el tema, en el ámbito nacional se encarga de la supervisión de las entidades de crédito, así que es quien supervisa a la entidad ABA, domiciliada en España. El Sistema Europeo de Bancos Centrales, el Eurosistema y el BCE son instituciones europeas que fijan la política monetaria y las normas generales, pero en España sus funciones las ejecuta el Banco de España. Fundamento: Gestión financiera, Tema 1, página 9."
+    },
+    {
+      "sourceQuestion": 54,
+      "sourceEvaluation": 1,
+      "repeated": true,
+      "topic": 1,
+      "page": 10,
+      "verified": true,
+      "reviewed": true,
+      "question": "Entre los intermediarios supervisados por la CNMV se encuentra:",
+      "options": [
+        "El Consorcio de Compensación de Seguros.",
+        "Aseguradores privados.",
+        "Fondos de capital riesgo.",
+        "Entidades financieras relacionadas con un plan de pensiones."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Explicación: Fondos de capital riesgo. El tema enumera los intermediarios supervisados por la CNMV: instituciones de inversión colectiva, empresas de servicios de inversión y fondos de capital riesgo (que se especializan en reflotar empresas). El Consorcio de Compensación de Seguros, los aseguradores privados y las entidades de planes de pensiones pertenecen al sector asegurador, supervisado por la Dirección General de Seguros y Fondos de Pensiones. Fundamento: Gestión financiera, Tema 1, página 10."
+    },
+    {
+      "sourceQuestion": 77,
+      "sourceEvaluation": 1,
+      "repeated": true,
+      "topic": 1,
       "page": 11,
       "verified": true,
       "reviewed": true,
-      "question": "¿Cuál de las siguientes opciones consiste en implantar un mecanismo que permita realizar una comparación entre los resultados obtenidos por los programas y los calculados en la presupuestación?",
+      "question": "En el caso de los vehículos no aceptados por los asegurados privados, la entidad que asume el seguro obligatorio es:",
       "options": [
-        "Control presupuestario",
-        "Planificación presupuestaria",
-        "Coordinación presupuestaria",
-        "Programación presupuestaria"
+        "La Dirección General de Seguros y Fondos de Pensiones.",
+        "El Fondo de Garantía de Inversiones.",
+        "Una Mutua.",
+        "El Consorcio de Compensación de Seguros."
       ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: Control presupuestario. Es la definición literal del Tema 14: «la presupuestación define los objetivos que se quieren alcanzar y el control presupuestario es un proceso complementario que consiste en implantar un mecanismo que permita realizar una comparación entre los resultados obtenidos por los programas y los calculados en la presupuestación», para analizar las causas de las diferencias y aplicar medidas correctoras. Para que funcione, los objetivos deben ser realistas y la información objetiva. La planificación y la programación son anteriores: fijan qué se quiere conseguir y cómo. La coordinación busca que los presupuestos encajen con los planes. Clave: comparar lo real con lo presupuestado = control. Fundamento: Gestión financiera, Tema 14, página 11."
+      "correctAnswer": 3,
+      "explanation": "Explicación: El Consorcio de Compensación de Seguros. Es una entidad pública adscrita al Ministerio de Economía. Entre sus funciones están asegurar riesgos extraordinarios (huracanes, terremotos, terrorismo), asumir el seguro obligatorio de vehículos que carecen de él y pagar indemnizaciones por accidentes de vehículos sin seguro, desconocidos o robados, actuando como fondo de garantía. La DGSFP es el órgano supervisor del sector, no un asegurador; el Fondo de Garantía de Inversiones protege a inversores, y una mutua es una aseguradora privada. Fundamento: Gestión financiera, Tema 1, página 11."
     },
     {
-      "sourceQuestion": 1048,
+      "sourceQuestion": 1024,
       "sourceEvaluation": 4,
       "repeated": true,
-      "topic": 9,
-      "page": 7,
+      "topic": 1,
+      "page": 13,
       "verified": true,
       "reviewed": true,
-      "question": "Dentro de los métodos de amortización ¿Cómo se llama el que se caracteriza por reembolso único con pago periódico de intereses?",
+      "question": "De estos mercados financieros cual se considera a largo plazo:",
       "options": [
-        "Sistema americano",
-        "Método Simple",
-        "Sistema Francés",
-        "Cuotas de amortización constantes"
+        "Mercado de valores.",
+        "Mercado monetario.",
+        "Mercado criptomonedas.",
+        "Mercado hipotecario."
       ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: Sistema americano. Entre los métodos de amortización del Tema 9 está el de «reembolso único con pago periódico de intereses», que es el sistema americano: el capital se devuelve entero al cancelar el préstamo, pero los intereses se pagan en cada periodo (en el ejemplo, 7.000 € al año y 107.000 € el último). El «método simple» (préstamo simple) también devuelve el capital de una vez, pero junto con todos los intereses al final, sin pagos periódicos. El sistema francés tiene términos amortizativos (cuotas totales) constantes, y el de cuotas de amortización constantes devuelve la misma cantidad de capital cada periodo. Truco: americano = solo intereses y el capital de golpe al final. Fundamento: Gestión financiera, Tema 9, página 7."
+      "correctAnswer": 3,
+      "explanation": "Explicación: Mercado hipotecario. Los mercados financieros se distinguen por el plazo de los activos: el Tema 1 dice que el mercado monetario negocia «activos a corto plazo, con una alta liquidez y poco riesgo», y el de capitales, «activos a largo plazo, con menos liquidez y alto riesgo». El mercado hipotecario es de largo plazo, porque los préstamos con garantía de un inmueble se conceden a 20 o 30 años. El monetario es claramente de corto plazo. El mercado de valores (la bolsa) se clasifica por el tipo de activo, no por el plazo, y en él se negocian tanto activos a corto como a largo. El de criptomonedas no forma parte de esta clasificación. Clave: hipoteca = muchos años = largo plazo. Fundamento: Gestión financiera, Tema 1, página 13."
     }
   ]
 }

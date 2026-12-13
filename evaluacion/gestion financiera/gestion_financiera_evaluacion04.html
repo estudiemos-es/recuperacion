@@ -394,7 +394,7 @@ html{scrollbar-color:var(--nx-violet) transparent}
         <a class="agente-home-link agente-next-link" id="agente-next-exam" href="#" hidden>Siguiente examen ›</a>
       </nav>
       <script>/* Botón «Siguiente examen»: la EVA siguiente de la misma asignatura; desde la última, vuelve a la EVA 01. */
-      (function(){var a=document.getElementById("agente-next-exam"),m=location.pathname.match(/([a-z_]+)_evaluacion(\d+)\.html$/i);if(!a||!m)return;var ult={contabilidad:8,gestion_financiera:7,gestion_rrhh:8,ingles:8,sostenibilidad:8}[m[1]],n=parseInt(m[2],10);if(!ult)return;var s=n<ult?n+1:1,nn=(s<10?"0":"")+s;a.href=m[1]+"_evaluacion"+nn+".html";a.textContent=n<ult?"Siguiente examen · EVA "+nn+" ›":"Volver a EVA 01 ↺";a.hidden=false;})();</script>
+      (function(){var a=document.getElementById("agente-next-exam"),m=location.pathname.match(/([a-z_]+)_evaluacion(\d+)\.html$/i);if(!a||!m)return;var ult={contabilidad:8,gestion_financiera:7,gestion_rrhh:8,ingles:10,sostenibilidad:8}[m[1]],n=parseInt(m[2],10);if(!ult)return;var s=n<ult?n+1:1,nn=(s<10?"0":"")+s;a.href=m[1]+"_evaluacion"+nn+".html";a.textContent=n<ult?"Siguiente examen · EVA "+nn+" ›":"Volver a EVA 01 ↺";a.hidden=false;})();</script>
       <h1>GESTIÓN FINANCIERA - EVALUACIÓN 04</h1>
       <div id="live-stats-container" aria-live="polite">
         <span class="stat-item">Aciertos: <strong id="live-correct" class="stat-correct">0</strong></span>
@@ -511,22 +511,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Mercado hipotecario. Los mercados financieros se distinguen por el plazo de los activos: el Tema 1 dice que el mercado monetario negocia «activos a corto plazo, con una alta liquidez y poco riesgo», y el de capitales, «activos a largo plazo, con menos liquidez y alto riesgo». El mercado hipotecario es de largo plazo, porque los préstamos con garantía de un inmueble se conceden a 20 o 30 años. El monetario es claramente de corto plazo. El mercado de valores (la bolsa) se clasifica por el tipo de activo, no por el plazo, y en él se negocian tanto activos a corto como a largo. El de criptomonedas no forma parte de esta clasificación. Clave: hipoteca = muchos años = largo plazo. Fundamento: Gestión financiera, Tema 1, página 13."
     },
     {
-      "sourceQuestion": 1052,
+      "sourceQuestion": 1007,
       "sourceEvaluation": 4,
       "repeated": false,
-      "topic": 8,
-      "page": 6,
-      "verified": false,
+      "topic": 14,
+      "page": 12,
+      "verified": true,
       "reviewed": true,
-      "question": "Mi amigo Manolo necesita financiación por un problema excepcional que le surgió. Me pide 1.000 € que me devolverá dentro de 3 años a un tipo de interés anual del 5 % utilizando un sistema de capitalización simple. ¿Qué cantidad me tendrá que devolver finalmente mi amigo?",
+      "question": "No es una fase del control presupuestario:",
       "options": [
-        "Cn= 1.150 €",
-        "Cn= 3.150 €",
-        "Cn= 1.157,62 €",
-        "Cn= 2.000 €"
+        "Análisis.",
+        "Comparación.",
+        "Control.",
+        "Corrección."
       ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: Cn = 1.150 €. En capitalización simple los intereses se calculan siempre sobre el capital inicial: Cn = C₀ × (1 + i × n) = 1.000 × (1 + 0,05 × 3) = 1.000 × 1,15 = 1.150 €; es decir, 50 € de interés cada año durante 3 años. 1.157,62 € sale de aplicar interés compuesto (1.000 × 1,05³), que no es lo que pide el enunciado. 3.150 € mezcla los años con el capital (como si fueran 3.000 € más los intereses), y 2.000 € no sale de ninguna fórmula. Comprobación rápida: en simple, el interés total es capital × tipo × años = 1.000 × 0,05 × 3 = 150 €. Fundamento: Gestión financiera, Tema 8, página 6."
+      "correctAnswer": 2,
+      "explanation": "Explicación: Control. El Tema 14 explica que el control presupuestario compara lo real con lo previsto y distingue tres fases: A) comparación entre los resultados reales y los presupuestados; B) análisis de las diferencias detectadas (las desviaciones y sus causas); C) corrección, incorporando las modificaciones necesarias, ya sea ajustando el presupuesto a la nueva situación o rectificando las actuaciones. «Control» no es una de sus fases: es el nombre de todo el proceso. Para no fallar: control presupuestario = Comparar → Analizar → Corregir. Fundamento: Gestión financiera, Tema 14, página 12."
     },
     {
       "sourceQuestion": 1089,
@@ -601,40 +601,40 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Punto y coma. En la hoja de cálculo en español, los argumentos o términos de una fórmula se separan con punto y coma, como se ve en todas las fórmulas del Tema 15: =PAGO($B$5;$B$4;-$B$3) o =VNA(B5;C4;D4;E4;F4)-B3. Los dos puntos sirven para otra cosa: indicar un rango de celdas, como en =TIR(B4:F4), que significa «de B4 a F4». La coma es el separador decimal en la configuración española (3,5), y el punto separa los miles. Por eso no se pueden usar para separar argumentos. Truco: «;» separa datos distintos; «:» une un rango desde una celda hasta otra. Fundamento: Gestión financiera, Tema 15, página 8."
     },
     {
-      "sourceQuestion": 1014,
+      "sourceQuestion": 1035,
       "sourceEvaluation": 4,
       "repeated": false,
-      "topic": 8,
-      "page": 7,
-      "verified": false,
+      "topic": 12,
+      "page": 10,
+      "verified": true,
       "reviewed": true,
-      "question": "Le tengo que devolver dentro de 5 años a mi hermana Isabel 2.500 €, de un préstamo que me hizo para la comunión de mi hijo al tipo anual del 5% . ¿Qué cantidad me prestó mi hermana si consideramos que es una operación simple?",
+      "question": "La liquidación de un derivado financiero donde no hay entrega del activo subyacente se llama:",
       "options": [
-        "Co= 2.000 €",
-        "Cn= 2.315,25 €",
-        "Cn= 2.100 €",
-        "Co= 2.200 €"
+        "Por diferencias.",
+        "Por swaps.",
+        "Por CALL.",
+        "Por no ejercitar la opción."
       ],
       "correctAnswer": 0,
-      "explanation": "Explicación: C₀ = 2.000 €. En capitalización simple, el Tema 8 usa Cn = C₀ × (1 + i × n); aquí conocemos lo que hay que devolver (Cn = 2.500 €) y buscamos lo prestado, así que despejamos: C₀ = Cn / (1 + i × n) = 2.500 / (1 + 0,05 × 5) = 2.500 / 1,25 = 2.000 €. Comprobación: 2.000 € al 5 % simple generan 100 € de interés al año; en 5 años, 500 €; 2.000 + 500 = 2.500. Las opciones que empiezan por «Cn» calculan un capital final, que no es lo que se pide: 2.100 y 2.200 son los montantes a 1 y 2 años del ejemplo del tema, y 2.315,25 sale de capitalizar a interés compuesto. 2.200 € como C₀ no cumple la fórmula. Truco: si te dan el final y piden el inicial, divide. Fundamento: Gestión financiera, Tema 8, página 7."
+      "explanation": "Explicación: Por diferencias. Un derivado puede liquidarse de dos maneras al vencimiento: con entrega física del activo subyacente (se compra o se vende de verdad la mercancía o el activo) o por diferencias, cuando no hay entrega y solo se paga en dinero la diferencia entre el precio pactado y el precio de mercado. Por ejemplo, si pactaste comprar a 50 € y el subyacente vale 60 €, recibes 10 € sin que te entreguen nada. «Por swaps» confunde la liquidación con un tipo de derivado (el swap es un intercambio de flujos); una «call» es un tipo de opción (derecho a comprar); y no ejercitar una opción es simplemente dejarla caducar. Nota: este concepto no aparece desarrollado en el texto extraído del Tema 12. Fundamento: Gestión financiera, Tema 12, página 10."
     },
     {
-      "sourceQuestion": 1016,
+      "sourceQuestion": 1085,
       "sourceEvaluation": 4,
       "repeated": false,
-      "topic": 8,
-      "page": 7,
+      "topic": 14,
+      "page": 12,
       "verified": false,
       "reviewed": true,
-      "question": "Mi hermano Carmelo necesita financiación para comprarse una moto, así que me pide 2.000 € que me devolverá dentro de 5 años a un tipo de interés anual del 5 % utilizando un sistema de capitalización simple. ¿Qué cantidad me tendrá que devolver finalmente mi hermano?",
+      "question": "Cuál de estos factores no es un error de previsión:",
       "options": [
-        "Cn= 2.500 €",
-        "Cn= 2.315,25 €",
-        "Cn= 2.100 €",
-        "Cn= 2.510 €"
+        "Fijar objetivos demasiados ambiciosos.",
+        "Datos erróneos.",
+        "Olvidar algún factor.",
+        "Error de cálculo."
       ],
       "correctAnswer": 0,
-      "explanation": "Explicación: Cn = 2.500 €. En capitalización simple, los intereses se calculan siempre sobre el capital inicial: Cn = C₀ × (1 + i × n) = 2.000 × (1 + 0,05 × 5) = 2.000 × 1,25 = 2.500 €, es decir, 100 € de interés al año durante 5 años. 2.100 € sería el resultado a un solo año (el ejemplo del tema: 2.000 × 1,05). 2.315,25 € sale de capitalizar a interés compuesto durante 3 años (2.000 × 1,05³), y en compuesto a 5 años serían 2.552,56 €. 2.510 € no sale de ninguna fórmula. Truco: simple = interés siempre igual cada año (suma); compuesto = interés sobre interés (multiplica). Fundamento: Gestión financiera, Tema 8, página 7."
+      "explanation": "Explicación: Fijar objetivos demasiado ambiciosos. El Tema 14 clasifica las causas de las desviaciones presupuestarias y separa dos grupos. Los «errores en la previsión»: utilizar datos erróneos, cometer errores en los cálculos u olvidar algún factor (las otras tres opciones). Y las «diferencias en la fijación de objetivos»: fijarlos demasiado conservadores o demasiado ambiciosos. Por eso fijar objetivos demasiado ambiciosos no es un error de previsión: la previsión puede estar bien hecha, pero el objetivo que se marcó no era realista (recuerda que una premisa del control eficaz es que «los objetivos iniciales deben ser realistas»). Ojo con la pregunta en negativo. Fundamento: Gestión financiera, Tema 14, página 12."
     },
     {
       "sourceQuestion": 1099,
@@ -745,22 +745,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Ninguna de las anteriores. El Tema 8 define al acreedor o prestamista como «aquella persona, física o jurídica, que presta el primer capital», mientras que el deudor o prestatario es quien «recibe el primer capital, y que llegado el vencimiento deberá devolverlo». Por eso son falsas las dos opciones que dicen que el prestamista es quien recibe el dinero o el préstamo: esa es la definición del prestatario. Y también es falso que nunca sea un banco: lo más habitual es justo que el prestamista sea una entidad financiera. Como las tres son falsas, la respuesta es «ninguna». Truco: prestaMISTA presta; prestaTARIO toma prestado. Fundamento: Gestión financiera, Tema 8, página 4."
     },
     {
-      "sourceQuestion": 1028,
+      "sourceQuestion": 1051,
       "sourceEvaluation": 4,
       "repeated": false,
-      "topic": 8,
-      "page": 6,
-      "verified": true,
+      "topic": 15,
+      "page": 8,
+      "verified": false,
       "reviewed": true,
-      "question": "La capitalización simple es...",
+      "question": "Para fijar una celda en una fórmula utilizamos la tecla:",
       "options": [
-        "Una operación financiera que busca conocer en el momento presente el valor equivalente de un capital que vence en un tiempo futuro teniendo en cuenta los intereses.",
-        "Una operación financiera que busca conocer en el momento del vencimiento el valor equivalente de un capital actual que se verá incrementado con la suma de intereses.",
-        "Una operación financiera que busca conocer en el momento presente el valor equivalente de un capital que vence en un tiempo futuro sin tener en cuenta los intereses.",
-        "Una operación financiera que busca conocer en el momento del vencimiento el valor equivalente de un capital actual sin tener en cuenta los intereses."
+        "F4.",
+        "F2.",
+        "F6.",
+        "F5."
       ],
-      "correctAnswer": 1,
-      "explanation": "Explicación: Una operación financiera que busca conocer en el momento del vencimiento el valor equivalente de un capital actual que se verá incrementado con la suma de intereses. Es la definición literal del Tema 8 de capitalización simple, con su fórmula Cn = C₀ × (1 + i × n): se lleva el dinero de hoy al futuro añadiéndole los intereses. Las opciones que hablan de conocer «en el momento presente» el valor de un capital que vence en el futuro describen el descuento, que es la operación contraria (E = N × (1 − d × n)). Y las que dicen «sin tener en cuenta los intereses» no tienen sentido: sin intereses no hay ni capitalización ni descuento. Truco: capitalizar = de hoy al futuro (sumo intereses); descontar = del futuro a hoy (resto). Fundamento: Gestión financiera, Tema 8, página 6."
+      "correctAnswer": 0,
+      "explanation": "Explicación: F4. El Tema 15 indica: «Cuando utilizamos fórmulas o cálculos en los que relacionamos celdas, si queremos mantener fijo un valor utilizamos la tecla F4». Al pulsarla, la referencia pasa de B5 a $B$5 (referencia absoluta), y así no cambia al copiar la fórmula hacia abajo; por eso en el cuadro del préstamo francés se escribe =PAGO($B$5;$B$4;-$B$3). F2 sirve para editar la celda en la que estás, F5 para «Ir a» una celda, y F6 para moverse entre las partes de la ventana. Truco: los símbolos $ «anclan» la celda, y F4 los pone por ti. Fundamento: Gestión financiera, Tema 15, página 8."
     },
     {
       "sourceQuestion": 1053,
@@ -853,22 +853,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: PAGO. En la hoja de cálculo del Tema 15, para construir el cuadro de un préstamo francés se calcula primero el término amortizativo (la cuota) con la función financiera PAGO: «Para calcular el término amortizativo (a), utilizamos la fórmula PAGO», por ejemplo =PAGO($B$5;$B$4;-$B$3), con el tipo de interés, el número de periodos y el capital (en negativo, porque es dinero recibido). Después, cada año, los intereses = capital vivo × tipo, la amortización = cuota − intereses y el capital vivo baja. PRESTAMO, MENSUALIDAD y AMORTIZACIÓN no son funciones de Excel. Truco: la función se llama como lo que te da, lo que «pagas» cada periodo. Fundamento: Gestión financiera, Tema 15, página 8."
     },
     {
-      "sourceQuestion": 1010,
+      "sourceQuestion": 1064,
       "sourceEvaluation": 4,
       "repeated": false,
-      "topic": 8,
-      "page": 11,
+      "topic": 15,
+      "page": 8,
       "verified": false,
       "reviewed": true,
-      "question": "¿Para qué se utilizan los números comerciales?",
+      "question": "Cuando queremos que otras celdas contiguas de la misma fila o columna tengan la misma fórmula, optamos por:",
       "options": [
-        "Se utiliza para calcular la comisión de apertura y estudio en el inicio",
-        "Se utiliza para saber la deuda que tenemos con la entidad bancaria.",
-        "Se utiliza para calcular los intereses.",
-        "Se utiliza para saber el saldo que le debemos al banco"
+        "Arrastrar.",
+        "Copiar.",
+        "Pegar.",
+        "Duplicar."
       ],
-      "correctAnswer": 2,
-      "explanation": "Explicación: Se utiliza para calcular los intereses. En la liquidación de una cuenta corriente o de crédito, el Tema 8 explica los pasos: ordenar los movimientos por fecha valor, calcular los días que ha estado vigente cada saldo, calcular los números comerciales (saldo × días), separando deudores y acreedores, y con ellos liquidar los intereses. Ejemplo del tema: intereses acreedores = (1.042.200 × 0,07) / 360 = 202,65 €. No sirven para calcular la comisión de apertura y estudio (que es un porcentaje del límite al formalizar), ni para saber la deuda o el saldo con el banco: el saldo se ve en la propia cuenta. Clave: número comercial = capital × días, la base del cálculo del interés. Fundamento: Gestión financiera, Tema 8, página 11."
+      "correctAnswer": 0,
+      "explanation": "Explicación: Arrastrar. Para que las celdas contiguas de una fila o columna tengan la misma fórmula, el Tema 15 rellena la primera fila del cuadro y dice que «el resto del cuadro se rellena sólo arrastrando la primera fila»: al arrastrar el controlador de relleno (la esquina inferior derecha de la celda), la hoja copia la fórmula ajustando automáticamente las referencias de cada fila. Por eso hay que fijar con F4 ($B$5) los datos que no deben moverse, como el tipo de interés. Copiar y pegar también funciona, pero es más lento y no es lo que indica el tema para celdas contiguas; «duplicar» no es la forma de hacerlo en la hoja de cálculo. Fundamento: Gestión financiera, Tema 15, página 8."
     },
     {
       "sourceQuestion": 1076,
@@ -925,22 +925,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Cargo del nominal + intereses + comisión + gastos. El Tema 5 explica que en el descuento de efectos «la entidad financiera no asume el riesgo de impago»: si llegado el vencimiento el librado no paga, la deuda «deberá ser cubierta por la empresa, incrementando el importe con la comisión por devolución» (en el caso práctico, el pagaré devuelto más 80 € de comisión). El banco le carga el nominal completo, no el efectivo que le anticipó, junto con los intereses y la comisión por la devolución y los gastos ocasionados. Por eso las opciones que cargan «el efectivo» son incorrectas, y la de «nominal + comisión» se queda corta. Clave: en el descuento el riesgo de impago es tuyo; si el efecto no se paga, devuelves todo y pagas además los gastos. Fundamento: Gestión financiera, Tema 5, página 10."
     },
     {
-      "sourceQuestion": 1048,
+      "sourceQuestion": 1095,
       "sourceEvaluation": 4,
       "repeated": false,
-      "topic": 9,
-      "page": 7,
-      "verified": true,
+      "topic": 15,
+      "page": 10,
+      "verified": false,
       "reviewed": true,
-      "question": "Dentro de los métodos de amortización ¿Cómo se llama el que se caracteriza por reembolso único con pago periódico de intereses?",
+      "question": "Uno de los gráficos más utilizados:",
       "options": [
-        "Sistema americano",
-        "Método Simple",
-        "Sistema Francés",
-        "Cuotas de amortización constantes"
+        "Quesitos.",
+        "Telaraña.",
+        "Circulares.",
+        "Acumulados."
       ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: Sistema americano. Entre los métodos de amortización del Tema 9 está el de «reembolso único con pago periódico de intereses», que es el sistema americano: el capital se devuelve entero al cancelar el préstamo, pero los intereses se pagan en cada periodo (en el ejemplo, 7.000 € al año y 107.000 € el último). El «método simple» (préstamo simple) también devuelve el capital de una vez, pero junto con todos los intereses al final, sin pagos periódicos. El sistema francés tiene términos amortizativos (cuotas totales) constantes, y el de cuotas de amortización constantes devuelve la misma cantidad de capital cada periodo. Truco: americano = solo intereses y el capital de golpe al final. Fundamento: Gestión financiera, Tema 9, página 7."
+      "correctAnswer": 2,
+      "explanation": "Explicación: Circulares. Entre los gráficos más utilizados en la hoja de cálculo están los circulares (también llamados de sectores o «de tarta»), junto con los de columnas, barras y líneas. El circular muestra cómo se reparte un total en partes; por ejemplo, qué parte de una cuota del préstamo son intereses y qué parte es amortización. La trampa está en «quesitos»: es el nombre coloquial, pero no el nombre del tipo de gráfico en la hoja de cálculo. «Telaraña» (radial) existe, pero es poco usado, y «acumulados» no es un tipo de gráfico, sino una opción de algunos (columnas apiladas). Nota: el Tema 15 solo remite a un audio sobre el uso de gráficos; esta explicación se basa en el uso habitual de la hoja de cálculo. Fundamento: Gestión financiera, Tema 15, página 10."
     },
     {
       "sourceQuestion": 1061,
@@ -961,40 +961,40 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: En una sola vez. En el préstamo simple «el dinero se devuelve en una sola vez»: el Tema 9 explica que «tanto el nominal como los intereses se pagan al final, en el momento de cancelación del préstamo». No se hacen pagos durante la vida del préstamo, así que es falso que se amortice de forma progresiva o en el número de meses por el que se formalice; eso pasaría con los métodos francés o de cuotas constantes. No lo confundas con el sistema americano: en él también se devuelve el capital de una vez al final, pero los intereses se pagan en cada periodo. Truco: simple = todo (capital + intereses) al final. Fundamento: Gestión financiera, Tema 9, página 6."
     },
     {
-      "sourceQuestion": 1012,
+      "sourceQuestion": 1008,
       "sourceEvaluation": 4,
       "repeated": false,
-      "topic": 9,
-      "page": 9,
+      "topic": 15,
+      "page": 14,
       "verified": false,
       "reviewed": true,
-      "question": "Pido un préstamo a la entidad bancaria de 6.000 € a devolver en 24 años, al tipo 3 % anual. Se aplica el método francés y el pago de las cuotas son anuales. ¿Cuál sería el término amortizativo “a” de ese préstamo?",
+      "question": "Para que me devuelva el número de celdas no vacías en un rango, usamos la función:",
       "options": [
-        "354,29",
-        "333,33",
-        "240",
-        "180"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: 354,29 €. En el método francés los términos amortizativos «a» son constantes y se calculan con la fórmula de la renta: a = C × i / (1 − (1 + i)^−n). Aquí: a = 6.000 × 0,03 / (1 − 1,03^−24) = 180 / (1 − 0,49193) = 180 / 0,50807 ≈ 354,29 € al año. Ese pago fijo incluye intereses y amortización: al principio casi todo son intereses (el primer año, 6.000 × 3 % = 180 €, que es justo una de las opciones falsas) y con el tiempo va pesando más la devolución del capital. 240 € y 333,33 € no salen de la fórmula del método francés. Clave: francés = cuota total constante; los intereses bajan y la amortización sube. Fundamento: Gestión financiera, Tema 9, página 9."
-    },
-    {
-      "sourceQuestion": 1042,
-      "sourceEvaluation": 4,
-      "repeated": false,
-      "topic": 9,
-      "page": 9,
-      "verified": false,
-      "reviewed": true,
-      "question": "Pido un préstamo a la entidad bancaria de 16.000 € a devolver en 24 años, al tipo 3 % anual. Se aplica el método francés y el pago de las cuotas son anuales. ¿Cuál sería el término amortizativo “a” de ese préstamo?",
-      "options": [
-        "354,29",
-        "944,76",
-        "666,66",
-        "480"
+        "CONTAR.",
+        "CONTARA.",
+        "VACIO.",
+        "NUMERADAS."
       ],
       "correctAnswer": 1,
-      "explanation": "Explicación: 944,76 €. En el método francés la cuota es constante: a = C × i / (1 − (1 + i)^−n) = 16.000 × 0,03 / (1 − 1,03^−24) = 480 / 0,50807 ≈ 944,76 € al año. Las otras opciones son errores típicos: 480 € son solo los intereses del primer año (16.000 × 3 %); 666,66 € es repartir el capital a partes iguales entre 24 años, que sería la cuota de amortización del método de cuotas constantes, sin intereses; y 354,29 € es la cuota de un préstamo de 6.000 € con las mismas condiciones. Truco para comprobarlo: la cuota francesa siempre es mayor que capital / n (666,66) porque además lleva intereses. Fundamento: Gestión financiera, Tema 9, página 9."
+      "explanation": "Explicación: CONTARA. El Tema 15 enumera entre las funciones básicas de la hoja de cálculo PROMEDIO, CONTAR, CONTARA, MAX, MIN, PRODUCTO y SUMA. La diferencia está en qué cuentan: CONTARA cuenta todas las celdas no vacías de un rango, contengan números, texto o fechas, mientras que CONTAR solo cuenta las celdas que contienen números. «VACIO» y «NUMERADAS» no son funciones de Excel (para contar las vacías existe CONTAR.BLANCO). Truco: la «A» final de CONTARA es de «all»: cuenta todo lo que no esté vacío. Fundamento: Gestión financiera, Tema 15, página 14."
+    },
+    {
+      "sourceQuestion": 1037,
+      "sourceEvaluation": 4,
+      "repeated": false,
+      "topic": 15,
+      "page": 14,
+      "verified": true,
+      "reviewed": true,
+      "question": "Entre las funciones básicas se encuentran:",
+      "options": [
+        "Media.",
+        "Comparación.",
+        "Promedio.",
+        "Conteo."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Explicación: Promedio. El Tema 15 enumera como funciones básicas de la hoja de cálculo PROMEDIO, CONTAR, CONTARA, MAX, MIN, PRODUCTO y SUMA. PROMEDIO calcula la media aritmética de un rango. «Media», «Comparación» y «Conteo» describen lo que hacen algunas funciones, pero no son nombres de funciones de la hoja: la media se calcula con PROMEDIO y el conteo con CONTAR o CONTARA. Fíjate en la trampa: «media» y «promedio» son sinónimos en el lenguaje normal, pero en Excel la función se llama PROMEDIO. El tema propone además convertirlas en funciones condicionales añadiendo .SI (PROMEDIO.SI, CONTAR.SI, SUMA.SI). Fundamento: Gestión financiera, Tema 15, página 14."
     }
   ]
 }

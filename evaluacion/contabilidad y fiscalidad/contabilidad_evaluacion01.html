@@ -394,7 +394,7 @@ html{scrollbar-color:var(--nx-violet) transparent}
         <a class="agente-home-link agente-next-link" id="agente-next-exam" href="#" hidden>Siguiente examen ›</a>
       </nav>
       <script>/* Botón «Siguiente examen»: la EVA siguiente de la misma asignatura; desde la última, vuelve a la EVA 01. */
-      (function(){var a=document.getElementById("agente-next-exam"),m=location.pathname.match(/([a-z_]+)_evaluacion(\d+)\.html$/i);if(!a||!m)return;var ult={contabilidad:8,gestion_financiera:7,gestion_rrhh:8,ingles:8,sostenibilidad:8}[m[1]],n=parseInt(m[2],10);if(!ult)return;var s=n<ult?n+1:1,nn=(s<10?"0":"")+s;a.href=m[1]+"_evaluacion"+nn+".html";a.textContent=n<ult?"Siguiente examen · EVA "+nn+" ›":"Volver a EVA 01 ↺";a.hidden=false;})();</script>
+      (function(){var a=document.getElementById("agente-next-exam"),m=location.pathname.match(/([a-z_]+)_evaluacion(\d+)\.html$/i);if(!a||!m)return;var ult={contabilidad:8,gestion_financiera:7,gestion_rrhh:8,ingles:10,sostenibilidad:8}[m[1]],n=parseInt(m[2],10);if(!ult)return;var s=n<ult?n+1:1,nn=(s<10?"0":"")+s;a.href=m[1]+"_evaluacion"+nn+".html";a.textContent=n<ult?"Siguiente examen · EVA "+nn+" ›":"Volver a EVA 01 ↺";a.hidden=false;})();</script>
       <h1>CONTABILIDAD Y FISCALIDAD - EVALUACIÓN 01</h1>
       <div id="live-stats-container" aria-live="polite">
         <span class="stat-item">Aciertos: <strong id="live-correct" class="stat-correct">0</strong></span>
@@ -457,22 +457,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
   "title": "CONTABILIDAD Y FISCALIDAD - EVALUACIÓN 01",
   "items": [
     {
-      "sourceQuestion": 14,
+      "sourceQuestion": 1095,
       "sourceEvaluation": 1,
       "repeated": false,
-      "topic": 1,
-      "page": 5,
-      "verified": true,
+      "topic": 12,
+      "page": 8,
+      "verified": false,
       "reviewed": true,
-      "question": "Dentro del Plan General Contable, ¿dónde se establecen los fundamentos, principios y conceptos básicos que van a regir el desarrollo y aplicación del Plan General Contable?",
+      "question": "¿Cuál de las siguientes técnicas no es un método de análisis de estados financieros?",
       "options": [
-        "En la parte de normas de registro y valoración.",
-        "En la parte de marco conceptual.",
-        "En la parte de definiciones y relaciones contables.",
-        "En la parte de cuadro de cuentas."
+        "Ratios.",
+        "Números índices.",
+        "Diferencias en valores absolutos.",
+        "Métodos de predicción."
       ],
-      "correctAnswer": 1,
-      "explanation": "Explicación: En el marco conceptual. El PGC se estructura en cinco partes y la primera, el marco conceptual, es la que define los principios contables, los objetivos y las características de la información financiera: es la base que rige todo lo demás. Las normas de registro y valoración dicen cómo registrar y valorar cada elemento; el cuadro de cuentas es la lista ordenada de cuentas; y las definiciones y relaciones contables explican el contenido y movimiento de cada cuenta. Fundamento: Contabilidad y fiscalidad, Tema 1, página 5."
+      "correctAnswer": 3,
+      "explanation": "Explicación: Métodos de predicción. El Tema 12 agrupa los instrumentos para disponer, estructurar y analizar los datos contables en métodos aplicables tanto al análisis estático como al dinámico: las diferencias en valores absolutos, los porcentajes, los números índice y los ratios. «Métodos de predicción» no está entre ellos: el análisis de estados financieros examina datos reales (históricos y actuales) para explicar la situación y ayudar a decidir; no es una técnica de pronóstico. Ejemplos de lo que sí son: comparar el activo corriente de dos años (diferencia absoluta), calcular qué parte del activo es corriente (porcentaje) o dividir activo corriente entre pasivo corriente (ratio de liquidez). Fundamento: Contabilidad y fiscalidad, Tema 12, página 8."
     },
     {
       "sourceQuestion": 82,
@@ -493,22 +493,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: 22.800.000 €. Para presentar la cuenta de pérdidas y ganancias según el modelo de pymes, la empresa debe cumplir dos de estos tres límites: total de activo inferior a 11.400.000 €, cifra neta de negocios inferior a 22.800.000 € y menos de 250 trabajadores de media. No confundas este límite con el del balance, la memoria y el ECPN abreviados, que exigen una cifra de negocios inferior a 8.000.000 €. Las otras cantidades no aparecen en la norma. Fundamento: Contabilidad y fiscalidad, Tema 7, página 5."
     },
     {
-      "sourceQuestion": 19,
+      "sourceQuestion": 1006,
       "sourceEvaluation": 1,
       "repeated": false,
-      "topic": 1,
-      "page": 6,
-      "verified": true,
+      "topic": 12,
+      "page": 9,
+      "verified": false,
       "reviewed": true,
-      "question": "En el estudio de los grupos de Plan General Contable Pyme, ¿Qué comprende el grupo 1?",
+      "question": "¿Qué es el fondo de maniobra?",
       "options": [
-        "Comprende las cuentas relacionadas con el capital social, las reservas y otras partidas relacionadas con la financiación propia de la empresa.",
-        "Engloba las cuentas que registran los elementos patrimoniales destinados a ser utilizados de forma duradera en la actividad de la empresa, como terrenos o edificios.",
-        "Incluye las cuentas que representan las obligaciones y los derechos derivados de las operaciones comerciales habituales de la empresa, como clientes y proveedores.",
-        "Agrupa las cuentas relacionadas con los activos y pasivos financieros, como inversiones financieras, préstamos y partidas a cobrar o pagar a corto plazo."
+        "La diferencia entre el activo corriente y el pasivo corriente",
+        "La cantidad total de activos fijos",
+        "El capital social de la empresa",
+        "La suma de pasivos no corrientes"
       ],
       "correctAnswer": 0,
-      "explanation": "Explicación: El grupo 1, «Financiación básica», recoge el capital social, las reservas y otras partidas relacionadas con la financiación propia de la empresa. Las demás opciones describen otros grupos del PGC: el inmovilizado (terrenos, edificios) es el grupo 2; clientes y proveedores son el grupo 4 (acreedores y deudores por operaciones comerciales); y las inversiones financieras y préstamos a corto plazo son el grupo 5 (cuentas financieras). Fundamento: Contabilidad y fiscalidad, Tema 1, página 6."
+      "explanation": "Explicación: La diferencia entre el activo corriente y el pasivo corriente. Los Temas 12 y 13 lo formulan igual: «Fondo de maniobra = Activo corriente − Pasivo corriente». Indica cuánta parte del activo corriente (existencias, clientes, tesorería) queda financiada con recursos a largo plazo, después de cubrir las deudas a corto. La cantidad total de activos fijos es el activo no corriente, no el fondo de maniobra. El capital social es una partida del patrimonio neto (lo que aportan los socios). La suma de pasivos no corrientes son las deudas a largo plazo. Recuerda la fórmula y su lectura: si es positivo, la empresa puede pagar sus deudas a corto con lo que tiene a corto. Fundamento: Contabilidad y fiscalidad, Tema 12, página 9."
     },
     {
       "sourceQuestion": 42,
@@ -655,22 +655,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Marcas. El inmovilizado material está formado por activos tangibles de vida útil prolongada usados en la operativa del negocio, como terrenos, edificios y maquinaria. Las marcas no son físicas: el tema las incluye, junto con patentes, software y derechos de autor, en el inmovilizado intangible. Por eso maquinaria, terrenos y edificios sí son inmovilizado material y la marca es la excepción. Fundamento: Contabilidad y fiscalidad, Tema 2, página 3."
     },
     {
-      "sourceQuestion": 15,
+      "sourceQuestion": 1059,
       "sourceEvaluation": 1,
       "repeated": false,
-      "topic": 2,
-      "page": 4,
+      "topic": 12,
+      "page": 10,
       "verified": true,
       "reviewed": true,
-      "question": "El asiento tipo a realizar en caso de entrega de anticipo para su inmovilizado es el siguiente:",
+      "question": "¿Cuál es el propósito principal del análisis de estados financieros?",
       "options": [
-        "En el debe: (438) Anticipos a clientes y (472) HP IVA soportadoEn el Haber: (57X ) Tesorería",
-        "En el debe: (239) Anticipos para inmovilizado material y (472) HP IVA soportadoEn el Haber: (57X ) Tesorería",
-        "En el debe: (407) Anticipos a proveedores y (472) HP IVA soportadoEn el Haber: (57X ) Tesorería",
-        "En el debe: (239) Anticipos para inmovilizado material y (472) HP IVA soportadoEn el Haber: (430 ) Clientes"
+        "Generar más ingresos.",
+        "Identificar oportunidades de inversión.",
+        "Facilitar la toma de decisiones.",
+        "Aumentar la deuda de la empresa."
       ],
-      "correctAnswer": 1,
-      "explanation": "Explicación: Debe: (239) Anticipos para inmovilizaciones materiales y (472) HP IVA soportado; Haber: (57X) Tesorería. El anticipo es un dinero entregado al proveedor de inmovilizado a cuenta de la compra futura: nace un derecho (cuenta 239) y el IVA del anticipo se soporta en ese momento (472), mientras sale el dinero de tesorería. La cuenta 407 es para anticipos a proveedores de existencias, la 438 recoge anticipos recibidos de clientes, y abonar (430) Clientes no tiene sentido porque se paga con tesorería. Fundamento: Contabilidad y fiscalidad, Tema 2, página 4."
+      "correctAnswer": 2,
+      "explanation": "Explicación: Facilitar la toma de decisiones. El Tema 12 explica que el análisis de estados contables sirve para evaluar y comprender la situación financiera, económica y patrimonial de la empresa y que, al definir sus objetivos, el fundamental es «facilitar la toma de decisiones», para que estén bien fundamentadas. Generar más ingresos o aumentar la deuda serían, en todo caso, decisiones que se pueden tomar después del análisis, no su propósito. Identificar oportunidades de inversión puede ser una de esas decisiones, pero es más limitado: el análisis sirve también para financiarse, controlar costes o corregir problemas de liquidez. Clave: analizar para decidir mejor. Fundamento: Contabilidad y fiscalidad, Tema 12, página 10."
     },
     {
       "sourceQuestion": 22,
@@ -691,22 +691,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: 239. La cuenta (239) Anticipos para inmovilizaciones materiales recoge las entregas a cuenta a proveedores de inmovilizado material, y en el asiento tipo se carga junto con el (472) HP IVA soportado contra (57X) Tesorería. Las cuentas 236 y 237 no son las de este anticipo, y la cuenta sí existe en el cuadro de cuentas del PGC. No la confundas con la (209), que es el anticipo para inmovilizaciones intangibles. Fundamento: Contabilidad y fiscalidad, Tema 2, página 4."
     },
     {
-      "sourceQuestion": 39,
+      "sourceQuestion": 1005,
       "sourceEvaluation": 1,
       "repeated": false,
-      "topic": 2,
-      "page": 10,
+      "topic": 12,
+      "page": 12,
       "verified": true,
       "reviewed": true,
-      "question": "La amortización es",
+      "question": "¿Qué se describe en la sección \"Identificación de la Empresa\" en un informe financiero?",
       "options": [
-        "La depreciación se refiere a la reducción del valor de los activos fijos como resultado de su uso en el proceso de producción.",
-        "La expresión contable de la pérdida de valor de los elementos del activo corriente, que se produce cuando estos colaboran en el proceso productivo",
-        "La expresión contable de la pérdida de valor de los elementos del pasivo corriente, que se produce cuando estos colaboran en el proceso productivo",
-        "La expresión contable de la pérdida de valor de los elementos del pasivo no corriente, que se produce cuando estos colaboran en el proceso productivo"
+        "Información básica sobre la empresa.",
+        "Objetivos financieros futuros.",
+        "Estrategias de marketing.",
+        "Evaluación de la competencia"
       ],
       "correctAnswer": 0,
-      "explanation": "Explicación: «La depreciación se refiere a la reducción del valor de los activos fijos como resultado de su uso en el proceso de producción», que es la definición que da el tema. La amortización es el reflejo contable de esa pérdida de valor y solo afecta a los activos fijos (activo no corriente, es decir, el inmovilizado), que permanecen en la empresa más de un ejercicio. Las demás opciones fallan porque hablan del activo corriente o del pasivo, y el pasivo no se deprecia: son deudas. Fundamento: Contabilidad y fiscalidad, Tema 2, página 10."
+      "explanation": "Explicación: Información básica sobre la empresa. En el informe de situación económico-financiera del Tema 12, el apartado «Identificación de la empresa» es aquel en el que «se proporciona información básica sobre la empresa», es decir, los datos que permiten saber de qué entidad se trata antes de analizarla. Después vienen otros apartados: el contexto económico y sectorial en el que opera y el análisis detallado de su situación económica y financiera. Los objetivos financieros futuros, las estrategias de marketing o la evaluación de la competencia no forman parte de ese apartado de identificación. Idea clave: «identificación» = quién es la empresa, no qué piensa hacer. Fundamento: Contabilidad y fiscalidad, Tema 12, página 12."
     },
     {
       "sourceQuestion": 53,
@@ -781,58 +781,58 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: 7.363,64 €. En el método de números dígitos se amortiza el valor del bien menos el valor residual: 45.000 – 4.500 = 40.500 €. La suma de dígitos de 10 años es 1+2+…+10 = 55, así que cada dígito vale 40.500 / 55 = 736,36 €. Al ser decreciente, el primer año recibe el dígito más alto (10): 736,36 × 10 = 7.363,64 €. 736,36 es solo el valor de un dígito, 4.050 sería la cuota lineal (40.500 / 10) y 8.181,82 sale de olvidar restar el valor residual (45.000 / 55 × 10). Fundamento: Contabilidad y fiscalidad, Tema 2, página 12."
     },
     {
-      "sourceQuestion": 28,
+      "sourceQuestion": 1054,
       "sourceEvaluation": 1,
       "repeated": false,
-      "topic": 3,
-      "page": 4,
-      "verified": true,
-      "reviewed": true,
-      "question": "El asiento por el pago de la cuota de un préstamo es:",
-      "options": [
-        "En el debe: (520) Deuda a c/P entidades de crédito y (662) Intereses de deudaEn el Haber: (572 ) Banco",
-        "En el debe: (170) Deuda a L/P entidades de crédito y (662) Intereses de deudaEn el Haber: (572 ) Banco",
-        "En el debe: (662) Intereses de deudaEn el Haber: (572 ) Banco",
-        "En el Haber: (520) Deuda a c/P entidades de crédito y (662) Intereses de deudaEn el Debe: (572 ) Banco"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: Debe: (520) Deuda a c/p con entidades de crédito y (662) Intereses de deudas; Haber: (572) Bancos. Cada cuota de un préstamo tiene dos partes: la devolución del capital, que reduce la deuda a corto plazo (cargo en la 520), y los intereses, que son un gasto financiero (cargo en la 662); el total sale del banco (abono en la 572). La deuda a largo plazo (170) no se paga directamente: antes se reclasifica a corto. Cargar solo intereses olvida la devolución del capital, y la última opción invierte el debe y el haber. Ojo: en la figura del tema la cuenta de intereses aparece como «622» por errata; la cuenta de intereses de deudas es la 662. Fundamento: Contabilidad y fiscalidad, Tema 3, página 4."
-    },
-    {
-      "sourceQuestion": 29,
-      "sourceEvaluation": 1,
-      "repeated": false,
-      "topic": 3,
-      "page": 6,
-      "verified": true,
-      "reviewed": true,
-      "question": "La cuenta (640) Sueldos y salarios ¿Qué refleja?",
-      "options": [
-        "Refleja el salario bruto e indemnizaciones que adeudamos a las personas trabajadoras de una empresa.",
-        "Refleja las entregas a cuenta de futuros salarios que realiza la empresa a la persona trabajadora.",
-        "Refleja el salario líquido adeudado a las personas trabajadoras de una empresa.",
-        "Refleja el salario bruto adeudado a las personas trabajadoras de una empresa."
-      ],
-      "correctAnswer": 3,
-      "explanation": "Explicación: Refleja el salario bruto adeudado a las personas trabajadoras. La (640) recoge el sueldo bruto, es decir, antes de restar la Seguridad Social del trabajador y la retención de IRPF; el líquido que cobra el trabajador va a la (465) o a tesorería. Las indemnizaciones tienen su propia cuenta, la (641), y las entregas a cuenta de futuros salarios se registran en la (460) Anticipo de remuneraciones. Fundamento: Contabilidad y fiscalidad, Tema 3, página 6."
-    },
-    {
-      "sourceQuestion": 32,
-      "sourceEvaluation": 1,
-      "repeated": false,
-      "topic": 3,
+      "topic": 12,
       "page": 12,
       "verified": true,
       "reviewed": true,
-      "question": "Si entregamos el efecto al banco para que realice su cobro únicamente. ¿Qué cuenta se utilizará para dicho efecto?",
+      "question": "¿Qué se debe incluir en el apartado de \"Conclusiones\" de un informe financiero?",
       "options": [
-        "(4312) Efectos comerciales en gestión de cobros",
-        "(4311) Efectos comerciales descontados",
-        "(5208) Deuda por efectos comerciales descontados",
-        "(4310) Efectos comerciales en cartera"
+        "La estrategia de marketing.",
+        "Un resumen de los hallazgos principales.",
+        "Las políticas de recursos humanos.",
+        "La estructura organizativa."
       ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: (4312) Efectos comerciales en gestión de cobro. Cuando la letra se entrega al banco solo para que la cobre al vencimiento (sin adelantarnos el dinero), pasa de (4310) Efectos comerciales en cartera a la (4312). Al cobrarla, el banco ingresa el nominal menos su comisión (626). La (4311) y la (5208) se usan cuando el efecto se descuenta, es decir, cuando el banco anticipa el dinero; y la (4310) es para los efectos que todavía guardamos en la empresa. Fundamento: Contabilidad y fiscalidad, Tema 3, página 12."
+      "correctAnswer": 1,
+      "explanation": "Explicación: Un resumen de los hallazgos principales. En la estructura del informe de situación del Tema 12, el apartado de conclusiones es aquel donde «se resumen los hallazgos principales del informe y se presentan las recomendaciones clave». Los demás apartados del informe son el propósito (por qué se pide el análisis), la identificación de la empresa, el contexto económico y sectorial, y el análisis detallado de la situación económica y financiera. La estrategia de marketing, las políticas de recursos humanos y la estructura organizativa no forman parte de un informe de análisis económico-financiero. Clave: conclusiones = resumen de lo encontrado + recomendaciones. Fundamento: Contabilidad y fiscalidad, Tema 12, página 12."
+    },
+    {
+      "sourceQuestion": 1049,
+      "sourceEvaluation": 1,
+      "repeated": false,
+      "topic": 13,
+      "page": 9,
+      "verified": false,
+      "reviewed": true,
+      "question": "¿Qué función tiene el fondo de maniobra en el ciclo de explotación?",
+      "options": [
+        "Financiar inversiones a largo plazo",
+        "Asegurar la liquidez y el funcionamiento operativo diario",
+        "Incrementar los pasivos no corrientes",
+        "Reducir el activo corriente"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Explicación: Asegurar la liquidez y el funcionamiento operativo diario. El Tema 13 explica que el ciclo de explotación (comprar, producir, vender y cobrar) necesita que siempre haya dinero inmovilizado en existencias y clientes, y que «mantener este ciclo requiere financiación permanente (un fondo de maniobra positivo)». Ese colchón de activo corriente financiado a largo plazo permite pagar el día a día aunque los cobros se retrasen. Financiar inversiones a largo plazo corresponde a los capitales permanentes en su conjunto, no al fondo de maniobra. Aumentar los pasivos no corrientes o reducir el activo corriente no son funciones: son movimientos que, en todo caso, cambiarían su importe. Clave: fondo de maniobra = colchón para el día a día. Fundamento: Contabilidad y fiscalidad, Tema 13, página 9."
+    },
+    {
+      "sourceQuestion": 1090,
+      "sourceEvaluation": 1,
+      "repeated": false,
+      "topic": 13,
+      "page": 3,
+      "verified": true,
+      "reviewed": true,
+      "question": "¿Qué refleja el análisis patrimonial?",
+      "options": [
+        "La estructura de ingresos y gastos",
+        "La composición de activos, pasivos y patrimonio neto",
+        "La rotación de inventarios",
+        "La capacidad de inversión en nuevos proyectos"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Explicación: La composición de activos, pasivos y patrimonio neto. El Tema 13 dice que «el análisis patrimonial se centra en evaluar la estructura y composición del patrimonio de la empresa, identificando los activos, pasivos y el capital propio», es decir, sus bienes, derechos y obligaciones, para valorar su solvencia y estabilidad. Para ello usa porcentajes y ratios de estructura (garantía, endeudamiento, autonomía financiera, calidad de la deuda). La estructura de ingresos y gastos se estudia en el análisis económico (cuenta de pérdidas y ganancias, Tema 14). La rotación de inventarios es un dato del análisis financiero (periodos medios), y la capacidad de invertir en proyectos nuevos no es lo que refleja. Clave: patrimonial = balance. Fundamento: Contabilidad y fiscalidad, Tema 13, página 3."
     },
     {
       "sourceQuestion": 44,
@@ -853,22 +853,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: (460) Anticipo de remuneraciones. Según el tema, esta cuenta recoge las entregas a cuenta de futuros salarios que la empresa hace al trabajador; al pagar la nómina se abona para compensar el anticipo. Las cuentas 462 y 464 que aparecen en las opciones no existen con ese nombre, y la (465) Remuneraciones pendientes de pago es lo contrario: un sueldo ya devengado que la empresa todavía debe. Fundamento: Contabilidad y fiscalidad, Tema 3, página 6."
     },
     {
-      "sourceQuestion": 18,
+      "sourceQuestion": 1024,
       "sourceEvaluation": 1,
       "repeated": false,
-      "topic": 3,
-      "page": 7,
+      "topic": 13,
+      "page": 4,
       "verified": true,
       "reviewed": true,
-      "question": "El día 30/01/XX, la empresa Trapos Sucios, S.L, paga la nómina del personal por banco, cuyos datos son los siguientes: -Sueldos y Salarios brutos : 2.000€. -Seg. Social cargo de la empresa: 500€ -Seguridad social a cargo del trabajador: 200€ -IRPF que se le práctica: 150 € -Se deja a deber ¿Cuál sería el asiento contable de dicha nómina?",
+      "question": "¿Qué es un análisis dinámico en el contexto financiero?",
       "options": [
-        "Debe: (640) Sueldos y Salarios 2000 € y (642) Seguridad Social a cargo de la empresa 500 €Haber: (4751) HP acreedora retenciones practicadas 150 €, (476) Organismo S. Social 700 € y (465) Remuneraciones pendientes de pago 1.650 €",
-        "Debe: (640) Sueldos y Salarios 2000 € y (642) Seguridad Social a cargo de la empresa 700 €Haber: (4751) HP acreedora retenciones practicadas 150 €, (476) Organismo S. Social 700 € y (465) Remuneraciones pendientes de pago 1.850 €",
-        "Debe: (640) Sueldos y Salarios 2000 € Haber: (4751) HP acreedora retenciones practicadas 150 € y (465) Remuneraciones pendientes de pago 1.850 €",
-        "Debe: (640) Sueldos y Salarios 2000 € Haber: (465) Remuneraciones pendientes de pago 2.000 €"
+        "Estudio de la situación de la empresa en un momento específico.",
+        "Evaluación de la empresa a lo largo del tiempo.",
+        "Comparación de la empresa con sus competidores.",
+        "Revisión de la contabilidad actual de la empresa."
       ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: Debe: (640) 2.000 € y (642) 500 €; Haber: (4751) 150 €, (476) 700 € y (465) 1.650 €. El gasto de la empresa es el sueldo bruto (640) más su propia cuota de Seguridad Social (642). En el haber, la (476) recoge toda la deuda con la Seguridad Social, la de la empresa y la del trabajador: 500 + 200 = 700 €. La retención de IRPF se debe a Hacienda (4751) y, como la nómina queda a deber, el líquido va a la (465): 2.000 – 200 – 150 = 1.650 €. Las otras opciones cargan mal la cuota de la empresa (700 en vez de 500) u olvidan la Seguridad Social. Fundamento: Contabilidad y fiscalidad, Tema 3, página 7."
+      "correctAnswer": 1,
+      "explanation": "Explicación: Evaluación de la empresa a lo largo del tiempo. El Tema 13 explica que el análisis patrimonial estático (foto de la situación en un momento concreto, normalmente al cierre) «se complementa con un análisis dinámico, que examina las variaciones en la estructura patrimonial a lo largo del tiempo», para entender cómo y por qué cambia la empresa. Por eso la primera opción, «estudio en un momento específico», es justo la definición del análisis estático. Compararse con los competidores es un análisis sectorial o comparativo, y revisar la contabilidad actual no es analizar su evolución. Truco: estático = foto; dinámico = película. Fundamento: Contabilidad y fiscalidad, Tema 13, página 4."
     },
     {
       "sourceQuestion": 67,
@@ -961,22 +961,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: (602) Compra de otros aprovisionamientos. Según el tema, cuando la empresa compra envases sin devolución (no retornables) los registra en la (602). Si los envases sí hay que devolverlos al proveedor, se usa la (406) Envases y embalajes a devolver a proveedores. Las cuentas 603, 604 y 605 de las opciones no son las que el tema utiliza para envases. Fundamento: Contabilidad y fiscalidad, Tema 3, página 11."
     },
     {
-      "sourceQuestion": 17,
+      "sourceQuestion": 1037,
       "sourceEvaluation": 1,
       "repeated": false,
-      "topic": 3,
-      "page": 13,
+      "topic": 13,
+      "page": 4,
       "verified": true,
       "reviewed": true,
-      "question": "¿Cuál es el principal objetivo del balance de sumas y saldos?",
+      "question": "¿Cuál es la importancia de analizar las fuentes de financiación en una empresa?",
       "options": [
-        "El objetivo principal del balance de comprobación de sumas y saldos es reflejar la imagen fiel de la empresa.",
-        "El objetivo principal del balance de comprobación de sumas y saldos es reflejar la estructura financiera y económica de la empresa",
-        "El objetivo principal del balance de comprobación de sumas y saldos es verificar la exactitud y la integridad de los registros contables de una empresa.",
-        "El objetivo principal del balance de comprobación de sumas y saldos es comprobar si has realizado correctamente las reclasificaciones temporales"
+        "Para conocer las ventas anuales",
+        "Para entender cómo se financian los activos",
+        "Para incrementar los gastos operativos",
+        "Para reducir el patrimonio neto"
       ],
-      "correctAnswer": 2,
-      "explanation": "Explicación: Verificar la exactitud y la integridad de los registros contables. El balance de comprobación compara la suma de los saldos deudores con la de los acreedores de todas las cuentas del libro mayor: si coinciden, no hay errores aritméticos en los registros. No refleja la imagen fiel ni la estructura económica y financiera (esa es la función de las cuentas anuales, como el balance de situación), y las reclasificaciones son una operación posterior del cierre. Fundamento: Contabilidad y fiscalidad, Tema 3, página 13."
+      "correctAnswer": 1,
+      "explanation": "Explicación: Para entender cómo se financian los activos. El Tema 13 explica que el análisis patrimonial estudia a la vez en qué invierte la empresa (activo, estructura económica) y de dónde salen esos recursos (patrimonio neto y pasivo, estructura financiera): «permite comprender cómo se financian y en qué se invierten los recursos de la empresa». Esto es clave para la solvencia: tiene que haber correspondencia entre las inversiones y sus fuentes (lo que dura mucho, financiado a largo; lo que gira rápido, puede financiarse a corto). Las ventas anuales se ven en la cuenta de pérdidas y ganancias, no en las fuentes de financiación; y aumentar gastos o reducir el patrimonio neto no son objetivos de ningún análisis. Clave: fuentes = de dónde sale el dinero. Fundamento: Contabilidad y fiscalidad, Tema 13, página 4."
     },
     {
       "sourceQuestion": 23,

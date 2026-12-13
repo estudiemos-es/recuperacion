@@ -394,7 +394,7 @@ html{scrollbar-color:var(--nx-violet) transparent}
         <a class="agente-home-link agente-next-link" id="agente-next-exam" href="#" hidden>Siguiente examen ›</a>
       </nav>
       <script>/* Botón «Siguiente examen»: la EVA siguiente de la misma asignatura; desde la última, vuelve a la EVA 01. */
-      (function(){var a=document.getElementById("agente-next-exam"),m=location.pathname.match(/([a-z_]+)_evaluacion(\d+)\.html$/i);if(!a||!m)return;var ult={contabilidad:8,gestion_financiera:7,gestion_rrhh:8,ingles:8,sostenibilidad:8}[m[1]],n=parseInt(m[2],10);if(!ult)return;var s=n<ult?n+1:1,nn=(s<10?"0":"")+s;a.href=m[1]+"_evaluacion"+nn+".html";a.textContent=n<ult?"Siguiente examen · EVA "+nn+" ›":"Volver a EVA 01 ↺";a.hidden=false;})();</script>
+      (function(){var a=document.getElementById("agente-next-exam"),m=location.pathname.match(/([a-z_]+)_evaluacion(\d+)\.html$/i);if(!a||!m)return;var ult={contabilidad:8,gestion_financiera:7,gestion_rrhh:8,ingles:10,sostenibilidad:8}[m[1]],n=parseInt(m[2],10);if(!ult)return;var s=n<ult?n+1:1,nn=(s<10?"0":"")+s;a.href=m[1]+"_evaluacion"+nn+".html";a.textContent=n<ult?"Siguiente examen · EVA "+nn+" ›":"Volver a EVA 01 ↺";a.hidden=false;})();</script>
       <h1>GESTIÓN FINANCIERA - EVALUACIÓN 03</h1>
       <div id="live-stats-container" aria-live="polite">
         <span class="stat-item">Aciertos: <strong id="live-correct" class="stat-correct">0</strong></span>
@@ -511,22 +511,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Todas las anteriores: cheques, pagarés y letras de cambio. Un efecto es un documento que recoge un compromiso de pago y debe contener al menos el importe y la fecha de vencimiento. El tema cita esos tres como los efectos más usuales, y son los documentos que la empresa puede descontar en el banco para anticipar su cobro. Fundamento: Gestión financiera, Tema 5, página 10."
     },
     {
-      "sourceQuestion": 15,
+      "sourceQuestion": 1093,
       "sourceEvaluation": 3,
       "repeated": false,
-      "topic": 5,
-      "page": 11,
-      "verified": true,
+      "topic": 13,
+      "page": 12,
+      "verified": false,
       "reviewed": true,
-      "question": "¿Cómo se denomina a la posibilidad de descontar una serie de efectos a lo largo de un periodo en una entidad bancaria ?",
+      "question": "Se define la TIR como aquella tasa de actualización, r, que hace que el VAN:",
       "options": [
-        "Línea de Créditos.",
-        "Línea de descuento.",
-        "Línea de préstamo.",
-        "Línea de cheque."
+        "Sea positivo.",
+        "Sea negativo.",
+        "Sea cero.",
+        "Ninguna de las anteriores."
       ],
-      "correctAnswer": 1,
-      "explanation": "Explicación: Línea de descuento. Según el tema, en la línea de descuento no se descuenta un solo efecto, sino un conjunto de efectos, que pueden ser variados, a lo largo de un periodo de tiempo, dentro de un límite pactado con el banco. La línea de crédito pone dinero a disposición del cliente, el préstamo entrega una cantidad que se devuelve en cuotas, y «línea de cheque» no es un producto del tema. Fundamento: Gestión financiera, Tema 5, página 11."
+      "correctAnswer": 2,
+      "explanation": "Explicación: Sea cero. El Tema 13 define la TIR (tasa interna de retorno o de rentabilidad) como «aquella tasa de actualización (r) que hace que sea 0 el VAN». Es la rentabilidad propia del proyecto: si la tasa que exige la empresa es menor que la TIR, el VAN es positivo y el proyecto interesa; si es mayor, el VAN es negativo. Por eso no es la tasa que hace el VAN positivo ni negativo, y como sí hay respuesta correcta, «ninguna» es falsa. En la hoja de cálculo se obtiene con =TIR(rango de flujos), incluyendo el desembolso inicial en negativo. Truco: la TIR es el punto exacto en el que el proyecto «ni gana ni pierde» en valor. Fundamento: Gestión financiera, Tema 13, página 12."
     },
     {
       "sourceQuestion": 80,
@@ -565,22 +565,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Nuestra entidad. Cuando sacamos dinero en el cajero de otro banco, ese banco cobra la comisión a nuestra entidad, y nuestra entidad nos la repercute. Si la operación es a débito, solo puede cobrarnos esa comisión, total o parcialmente; si es a crédito, puede añadir un importe por la concesión del crédito. Además, el cajero debe informar siempre de si la operación tiene comisión. Por eso no la cobra directamente el dueño del cajero, ni se reparte a medias, y a débito sí puede haber comisión. Fundamento: Gestión financiera, Tema 6, página 6."
     },
     {
-      "sourceQuestion": 39,
+      "sourceQuestion": 1063,
       "sourceEvaluation": 3,
       "repeated": false,
-      "topic": 6,
-      "page": 7,
+      "topic": 13,
+      "page": 13,
       "verified": false,
       "reviewed": true,
-      "question": "Mi jefe me pide que vaya a EEUU para cerrar un negocio e indica que vaya a cualquier banco de Madrid para hacer el cambio de moneda € por $, pero cuando acudo a la entidad bancaria X, se niegan a prestar ese servicio.¿Podría reclamarles así como exigirles que hagan el cambio de moneda ya que forma parte de sus funciones principales?",
+      "question": "El VAN y la TIR:",
       "options": [
-        "Sí, ya que es obligatorio para todas las entidades financieras ofrecer dicho servicio.",
-        "No es obligatorio para las entidades financieras prestar ese servicio.",
-        "Es sólo obligatorio para oficinas en zonas turísticas.",
-        "Sólo presta ese servicio los bancos extranjeros"
+        "Son modelos incompatibles.",
+        "Los dos se centran en la tasa de rendimiento.",
+        "Los dos se centran en el valor para la empresa de la inversión.",
+        "Son modelos complementarios."
       ],
-      "correctAnswer": 1,
-      "explanation": "Explicación: No es obligatorio que las entidades financieras presten ese servicio. Según el tema, el cambio de divisas (o de moneda, si son billetes) es un servicio libre: cada entidad decide si lo ofrece y puede fijar libremente el tipo de cambio, aunque el Banco de España y el BCE publican uno a efectos informativos. Por eso no puedes exigir el cambio, y tampoco es obligatorio en zonas turísticas ni exclusivo de los bancos extranjeros. Fundamento: Gestión financiera, Tema 6, página 7."
+      "correctAnswer": 3,
+      "explanation": "Explicación: Son modelos complementarios. El Tema 13 explica que el VAN y la TIR miden aspectos distintos de la rentabilidad: «El VAN se centra en el valor que un proyecto de inversión aportará a la empresa y, la TIR, en cambio, se centra en la tasa de rendimiento», y por eso «se pueden considerar complementarios y sirven para realizar un estudio de la rentabilidad más completo». No son incompatibles: se usan juntos. Y no se centran en lo mismo: la opción de que ambos se centran en la tasa de rendimiento describe solo la TIR, y la de que ambos se centran en el valor para la empresa describe solo el VAN. Clave: VAN = cuánto valor (euros); TIR = qué rentabilidad (%). Fundamento: Gestión financiera, Tema 13, página 13."
     },
     {
       "sourceQuestion": 90,
@@ -691,22 +691,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Gasto deducible al 100 %. El renting es un alquiler: su cuota periódica es un gasto deducible al 100 %, en el IRPF si eres autónomo y en el impuesto de sociedades si es una empresa, siempre que el bien esté afecto a la actividad (por eso los particulares no pueden deducirla). No confundas el gasto con el IVA: es el IVA de la cuota lo que puede deducirse hasta un 50 % en el caso típico de los vehículos. El 21 % es el tipo general del IVA, no un porcentaje de deducción. Fundamento: Gestión financiera, Tema 6, página 11."
     },
     {
-      "sourceQuestion": 40,
+      "sourceQuestion": 1068,
       "sourceEvaluation": 3,
       "repeated": false,
-      "topic": 6,
-      "page": 10,
+      "topic": 14,
+      "page": 5,
       "verified": true,
       "reviewed": true,
-      "question": "Para que un leasing tenga beneficios fiscales, el bien objeto del mismo debe:",
+      "question": "Los objetivos de un presupuesto:",
       "options": [
-        "Tener una vida útil de 2 años",
-        "Estar afecto a la actividad de la empresa",
-        "Ser un bien mueble",
-        "Tener un valor residual del 50% del valor inicial"
+        "No se ven influidos por la organización de la empresa.",
+        "Son independientes de la estrategia de la empresa.",
+        "Deben ser coherentes con el objetivo global de la empresa.",
+        "No tiene por qué ser coherentes con el resto de presupuestos de la empresa."
       ],
-      "correctAnswer": 1,
-      "explanation": "Explicación: Estar afecto a la actividad de la empresa. Es la primera de las condiciones que exige el tema para disfrutar de las ventajas fiscales del leasing; las demás son incluir la opción de compra al final del contrato, que las cuotas sean constantes o progresivas y un plazo mínimo de 2 años en el leasing mobiliario y de 10 en el inmobiliario. Los «2 años» se refieren al plazo del contrato y no a la vida útil, el leasing también puede ser inmobiliario y no se exige ningún valor residual del 50 %. Fundamento: Gestión financiera, Tema 6, página 10."
+      "correctAnswer": 2,
+      "explanation": "Explicación: Deben ser coherentes con el objetivo global de la empresa. El Tema 14 dice que los objetivos de un presupuesto «deben estar en consonancia con la estrategia y la estructura organizativa» y han de ser coherentes con los objetivos globales de la empresa (estrategia) y con los objetivos y responsabilidades del resto de unidades (estructura). Por eso cada responsable elabora un presupuesto que permita alcanzar sus objetivos específicos y los globales, y luego todos se integran en el presupuesto maestro. Las otras opciones dicen lo contrario: que no influye la organización, que son independientes de la estrategia o que no tienen que ser coherentes con los demás presupuestos. Clave: cada presupuesto es una pieza del plan de toda la empresa. Fundamento: Gestión financiera, Tema 14, página 5."
     },
     {
       "sourceQuestion": 33,
@@ -745,22 +745,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Penalizar sectores poco productivos. La pregunta pide la excepción. El tema explica que, desde el punto de vista de quien concede la ayuda (el benefactor), las finalidades pueden ser facilitar la creación de empresas, evitar cierres y, con ello, el aumento del paro, dinamizar un sector o facilitar la expansión de las empresas: siempre se trata de fomentar o apoyar algo. Penalizar a un sector es lo contrario de lo que persigue una ayuda. Fundamento: Gestión financiera, Tema 3, página 4."
     },
     {
-      "sourceQuestion": 41,
+      "sourceQuestion": 1036,
       "sourceEvaluation": 3,
       "repeated": false,
-      "topic": 7,
-      "page": 6,
+      "topic": 14,
+      "page": 10,
       "verified": true,
       "reviewed": true,
-      "question": "Tu empresa está teniendo problemas de liquidez por desajustes en la tesorería entre las cuentas a cobrar y pagar ¿Qué producto nos permitirá solventar el problema que tenemos de liquidez a corto plazo?",
+      "question": "En el PBC:",
       "options": [
-        "Préstamo hipotecario",
-        "Warrants",
-        "Leasing",
-        "Factoring"
+        "Los fondos se asignan a los distintos centros o unidades.",
+        "Los fondos son asignados a los distintos programas diseñados para la consecución de los objetivos.",
+        "Para su cálculo se parte del presupuesto del año anterior.",
+        "Los recursos se asignan a aquellas áreas que demuestren que el beneficio obtenido supera los costes necesarios."
       ],
       "correctAnswer": 3,
-      "explanation": "Explicación: Factoring. El problema es de liquidez a corto plazo, causado por cobros que llegan tarde. Con el factoring, la empresa cede sus facturas a una entidad que le anticipa su importe (descontando comisiones e intereses) y se encarga de cobrarlas al vencimiento, así que convierte de inmediato los créditos comerciales en dinero. El préstamo hipotecario y el leasing son financiación a largo plazo para inversiones, y los warrants son productos derivados de inversión, no herramientas de tesorería. Fundamento: Gestión financiera, Tema 7, página 6."
+      "explanation": "Explicación: Los recursos se asignan a aquellas áreas que demuestren que el beneficio obtenido supera los costes necesarios. El Tema 14 clasifica los presupuestos según su técnica de elaboración. El PBC (presupuesto base cero) se basa en el análisis coste/beneficio: cada área tiene que justificar desde cero que lo que aporta supera lo que cuesta, y se suele aplicar en áreas como finanzas, control de calidad o mantenimiento. Las demás opciones describen otros tipos: asignar los fondos a centros o unidades partiendo del presupuesto del año anterior es el presupuesto incremental; asignarlos a programas diseñados para cumplir objetivos es el presupuesto por programas. Truco: base cero = no se parte de lo del año pasado; se empieza de cero y hay que justificarlo todo. Fundamento: Gestión financiera, Tema 14, página 10."
     },
     {
       "sourceQuestion": 53,
@@ -781,22 +781,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: No aumenta su CIRBE. Entre las ventajas del factoring, el tema indica que no incrementa el riesgo de la empresa en la CIRBE (Central de Información de Riesgos del Banco de España), es decir, no figura como más endeudamiento bancario. Además, es un gasto financiero deducible en el impuesto de sociedades. No computa «al 50 %», no necesita garantía real y sí tiene ventajas frente a la deuda bancaria. Fundamento: Gestión financiera, Tema 7, página 8."
     },
     {
-      "sourceQuestion": 19,
+      "sourceQuestion": 1026,
       "sourceEvaluation": 3,
       "repeated": false,
-      "topic": 7,
-      "page": 7,
+      "topic": 14,
+      "page": 5,
       "verified": true,
       "reviewed": true,
-      "question": "Tipos de factoring ¿cómo se llama el factoring en la que la empresa cedente debe hacer frente al impago?",
+      "question": "No es un elemento que define el presupuesto:",
       "options": [
-        "Factoring en base al riesgo con recurso",
-        "Factoring en base al riesgo sin recurso",
-        "Factoring en base a la forma de pago con notificación.",
-        "Factoring con fianza"
+        "Planificación.",
+        "Datos Económicos.",
+        "Coordinación.",
+        "Recursos"
       ],
       "correctAnswer": 0,
-      "explanation": "Explicación: Factoring con recurso (clasificación según el riesgo). En el factoring con recurso, la entidad de factoring no cubre el impago: si el cliente no paga, la empresa cedente tiene que hacer frente a la deuda. En el factoring sin recurso, la entidad sí asume el impago o la insolvencia y no puede reclamar a la empresa cedente. «Con notificación» es una clasificación según la forma de pago, no según el riesgo, y el «factoring con fianza» no es una modalidad del tema. Fundamento: Gestión financiera, Tema 7, página 7."
+      "explanation": "Explicación: Planificación. El Tema 14 define el presupuesto como «una valoración, en términos financieros, de los recursos y operaciones necesarias para lograr los objetivos fijados dentro de un período de tiempo determinado»; y destaca que debe expresarse en unidades monetarias (datos económicos), cuantificar los recursos necesarios y ser coherente con los objetivos y responsabilidades del resto de unidades de la empresa (coordinación). La planificación, en cambio, no es un elemento del presupuesto: es el proceso por el que se elabora («planificación del presupuesto»: directrices de la dirección, elaboración, aprobación…). Clave: el presupuesto es el resultado (cifras, recursos, coordinación); la planificación es el camino para llegar a él. Fundamento: Gestión financiera, Tema 14, página 5."
     },
     {
       "sourceQuestion": 26,
@@ -871,22 +871,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Comisiones e interés. El confirming es la operación en la que una empresa encarga a una entidad la gestión del pago de sus facturas a proveedores, y estos pueden cobrar por anticipado. Según el tema, igual que en el factoring, este servicio tiene costes que se materializan en comisiones (por la gestión de pagos) e intereses (cuando se anticipa el cobro). Por eso no se reduce solo a una comisión, solo a un interés o a una cantidad fija. Fundamento: Gestión financiera, Tema 7, página 9."
     },
     {
-      "sourceQuestion": 30,
+      "sourceQuestion": 1059,
       "sourceEvaluation": 3,
       "repeated": false,
-      "topic": 7,
-      "page": 11,
+      "topic": 14,
+      "page": 5,
       "verified": true,
       "reviewed": true,
-      "question": "La garantía para asegurar el cumplimiento de una obligación se denomina:",
+      "question": "Fases del Proceso Presupuestario:",
       "options": [
-        "Fianza",
-        "Aval",
-        "Leasing",
-        "Descuento comercial"
+        "Planificación y Control.",
+        "Planificación y Elaboración.",
+        "Planificación, Elaboración, Control y Desarrollo.",
+        "Elaboración y Control."
       ],
       "correctAnswer": 0,
-      "explanation": "Explicación: Fianza. El tema la define como una garantía para asegurar el cumplimiento de una obligación: es un contrato accesorio y subsidiario regido por el derecho civil, con derecho de excusión y beneficio de orden, así que el fiador solo paga si el deudor no tiene bienes suficientes. El aval también es una garantía, pero es solidaria, se rige por el derecho mercantil y se usa con títulos valores. El leasing y el descuento comercial son productos de financiación. Fundamento: Gestión financiera, Tema 7, página 11."
+      "explanation": "Explicación: Planificación y control. El Tema 14 explica que en el procedimiento presupuestario se distinguen dos grandes fases: la planificación (definir y transmitir las directrices, elaborar los presupuestos de cada área y aprobarlos, buscando la coordinación), y el control, porque el proceso «culmina con el control presupuestario», en el que periódicamente se comparan los datos reales con los presupuestados para detectar y analizar las desviaciones. La elaboración forma parte de la planificación, no es una fase aparte. Por eso «planificación y elaboración», «elaboración y control» o la lista de cuatro fases no son correctas. Clave: primero se planifica (y se elabora), después se controla. Fundamento: Gestión financiera, Tema 14, página 5."
     },
     {
       "sourceQuestion": 85,

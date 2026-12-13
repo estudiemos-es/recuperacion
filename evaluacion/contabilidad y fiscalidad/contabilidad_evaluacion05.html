@@ -394,7 +394,7 @@ html{scrollbar-color:var(--nx-violet) transparent}
         <a class="agente-home-link agente-next-link" id="agente-next-exam" href="#" hidden>Siguiente examen ›</a>
       </nav>
       <script>/* Botón «Siguiente examen»: la EVA siguiente de la misma asignatura; desde la última, vuelve a la EVA 01. */
-      (function(){var a=document.getElementById("agente-next-exam"),m=location.pathname.match(/([a-z_]+)_evaluacion(\d+)\.html$/i);if(!a||!m)return;var ult={contabilidad:8,gestion_financiera:7,gestion_rrhh:8,ingles:8,sostenibilidad:8}[m[1]],n=parseInt(m[2],10);if(!ult)return;var s=n<ult?n+1:1,nn=(s<10?"0":"")+s;a.href=m[1]+"_evaluacion"+nn+".html";a.textContent=n<ult?"Siguiente examen · EVA "+nn+" ›":"Volver a EVA 01 ↺";a.hidden=false;})();</script>
+      (function(){var a=document.getElementById("agente-next-exam"),m=location.pathname.match(/([a-z_]+)_evaluacion(\d+)\.html$/i);if(!a||!m)return;var ult={contabilidad:8,gestion_financiera:7,gestion_rrhh:8,ingles:10,sostenibilidad:8}[m[1]],n=parseInt(m[2],10);if(!ult)return;var s=n<ult?n+1:1,nn=(s<10?"0":"")+s;a.href=m[1]+"_evaluacion"+nn+".html";a.textContent=n<ult?"Siguiente examen · EVA "+nn+" ›":"Volver a EVA 01 ↺";a.hidden=false;})();</script>
       <h1>CONTABILIDAD Y FISCALIDAD - EVALUACIÓN 05</h1>
       <div id="live-stats-container" aria-live="polite">
         <span class="stat-item">Aciertos: <strong id="live-correct" class="stat-correct">0</strong></span>
@@ -511,58 +511,58 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Verificar que los estados financieros reflejen la situación económica real de la entidad. El Tema 8 lo define así: «a través de la auditoría, se busca verificar que los estados financieros reflejen de manera precisa la situación económica de la entidad»; es decir, comprobar que las cuentas anuales dan la «imagen fiel» de la empresa. Detectar irregularidades y recomendar mejoras en los procesos internos también aparecen en el tema, pero como consecuencias o fines secundarios de ese objetivo principal, no como el objetivo en sí. Determinar la responsabilidad de los directivos no es función del auditor: él emite una opinión sobre las cuentas, no juzga a las personas. Idea clave: auditoría = opinión sobre si las cuentas muestran la imagen fiel. Fundamento: Contabilidad y fiscalidad, Tema 8, página 3."
     },
     {
-      "sourceQuestion": 1014,
+      "sourceQuestion": 1026,
       "sourceEvaluation": 5,
       "repeated": false,
-      "topic": 8,
-      "page": 4,
-      "verified": true,
+      "topic": 15,
+      "page": 7,
+      "verified": false,
       "reviewed": true,
-      "question": "La auditoría según la obligatoriedad, puede ser",
+      "question": "¿Qué se debe hacer antes de introducir los asientos contables en CONTASOL?",
       "options": [
-        "Interna o externa",
-        "Contable o de gestión",
-        "Obligatoria o voluntaria",
-        "Total o parcial"
-      ],
-      "correctAnswer": 2,
-      "explanation": "Explicación: Obligatoria o voluntaria. El Tema 8 clasifica la auditoría con cuatro criterios distintos y hay que saber cuál va con cada par: según la obligatoriedad, es voluntaria (la motiva la propia empresa) u obligatoria (nace de obligaciones legales o contractuales). Las demás opciones son las otras clasificaciones: interna o externa es según la persona encargada (un empleado o un auditor independiente); contable o de gestión es según el objetivo; y total o parcial es según su amplitud (todas las cuentas anuales o solo una parte). Para memorizarlo: obligatoriedad → ¿me obligan?; persona → ¿quién la hace?; objetivo → ¿qué se revisa?; amplitud → ¿cuánto se revisa? Fundamento: Contabilidad y fiscalidad, Tema 8, página 4."
-    },
-    {
-      "sourceQuestion": 1019,
-      "sourceEvaluation": 5,
-      "repeated": false,
-      "topic": 8,
-      "page": 4,
-      "verified": true,
-      "reviewed": true,
-      "question": "La auditoría según el objeto, puede ser…",
-      "options": [
-        "Interna o externa",
-        "Contable o de gestión",
-        "Obligatoria o voluntaria",
-        "Total o parcial"
-      ],
-      "correctAnswer": 1,
-      "explanation": "Explicación: Contable o de gestión. Según el objetivo, el Tema 8 distingue la auditoría contable, que «verifica si la contabilidad refleja la imagen fiel de una empresa», y la de gestión, que «determina si los recursos empresariales se han utilizado conforme a lo planificado para alcanzar los objetivos». Las demás opciones corresponden a otros criterios: interna o externa, según la persona encargada (empleado propio o auditor independiente); obligatoria o voluntaria, según la obligatoriedad; total o parcial, según su amplitud. Ojo, porque el enunciado dice «objeto» y el tema dice «objetivo»: es el mismo criterio, el de qué se revisa. Fundamento: Contabilidad y fiscalidad, Tema 8, página 4."
-    },
-    {
-      "sourceQuestion": 1028,
-      "sourceEvaluation": 5,
-      "repeated": false,
-      "topic": 8,
-      "page": 4,
-      "verified": true,
-      "reviewed": true,
-      "question": "La auditoría según la persona que la realiza, puede ser…",
-      "options": [
-        "Interna o externa",
-        "Por objetivos financieros u objetivos",
-        "Obligatoria o voluntaria",
-        "Total o parcial"
+        "Seleccionar el PGC",
+        "Realizar una copia de seguridad",
+        "Emitir un informe",
+        "Realizar el proceso automático de cierre"
       ],
       "correctAnswer": 0,
-      "explanation": "Explicación: Interna o externa. Según la persona encargada, el Tema 8 distingue la auditoría interna, que «la realiza un empleado de la propia empresa», y la externa, que «la efectúa un consultor o auditor independiente» (como en el caso práctico del tema). Las demás opciones pertenecen a otros criterios: obligatoria o voluntaria es según la obligatoriedad; total o parcial, según la amplitud (todas las cuentas o solo una parte); y «por objetivos financieros u objetivos» no es una clasificación del tema (la correcta según el objetivo sería contable o de gestión). Recuerda: ¿quién la hace? → interna (de casa) o externa (independiente). Fundamento: Contabilidad y fiscalidad, Tema 8, página 4."
+      "explanation": "Explicación: Seleccionar el PGC. El Tema 15 dice que «el primer paso antes de introducir los asientos en Contasol será delimitar el Plan General Contable que se debe utilizar», desde la pestaña Empresa, opción PGC; así el programa carga las cuentas aprobadas por ese plan (el PGC normal o el de pymes) y podrás usarlas en los asientos. La copia de seguridad es recomendable, pero no es un paso previo obligatorio para contabilizar. Emitir un informe o hacer el cierre automático son tareas posteriores: primero se contabiliza y al final del ejercicio se cierra y se informa. Orden lógico: alta de la empresa → PGC → asientos → informes y cierre. Fundamento: Contabilidad y fiscalidad, Tema 15, página 7."
+    },
+    {
+      "sourceQuestion": 1087,
+      "sourceEvaluation": 5,
+      "repeated": false,
+      "topic": 15,
+      "page": 7,
+      "verified": true,
+      "reviewed": true,
+      "question": "¿Qué se debe hacer para acceder al alta de clientes en CONTASOL?",
+      "options": [
+        "Ir a la pestaña Diario y pulsar sobre Introducción de asientos",
+        "Ir a la pestaña Empresa y pulsar sobre Clientes",
+        "Ir a la pestaña Seguridad y pulsar sobre Copia de seguridad",
+        "Ir a la pestaña Impresión y seleccionar Cuentas anuales"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Explicación: Ir a la pestaña Empresa y pulsar sobre Clientes. El Tema 15 explica que, antes de introducir el primer asiento, conviene identificar las principales cuentas con las que se va a trabajar, como clientes y proveedores, y que «para acceder a las fichas de estos, se debe ir a la pestaña Empresa y de ahí pulsar sobre el icono de clientes o proveedores». Diario > Introducción de asientos es para registrar asientos; Copia de seguridad está en Archivo > Seguridad (no en una pestaña); e Impresión > Cuentas anuales sirve para emitir los estados al final del ejercicio. Truco: todo lo que es configurar la empresa y sus fichas (PGC, clientes, proveedores) está en la pestaña Empresa. Fundamento: Contabilidad y fiscalidad, Tema 15, página 7."
+    },
+    {
+      "sourceQuestion": 1057,
+      "sourceEvaluation": 5,
+      "repeated": false,
+      "topic": 15,
+      "page": 8,
+      "verified": true,
+      "reviewed": true,
+      "question": "¿En qué pestaña se introduce el primer asiento contable en CONTASOL?",
+      "options": [
+        "Empresa",
+        "Diario",
+        "Archivo",
+        "Contabilidad"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Explicación: Diario. El Tema 15 lo indica así: «para introducir el primer asiento, se debe acceder a la pestaña Diario y, de ahí, pulsar sobre Introducción de asientos». Antes hay que dar de alta la empresa (menú Archivo > Nuevo > Nueva empresa) y elegir el PGC (pestaña Empresa), pero los asientos siempre se registran en Diario, igual que en el libro Diario en papel, donde se anotan los hechos contables por orden de fecha. Archivo y Empresa son para crear y configurar la empresa, y «Contabilidad» no es la pestaña de los asientos en Contasol. Truco: asiento → libro Diario → pestaña Diario. Fundamento: Contabilidad y fiscalidad, Tema 15, página 8."
     },
     {
       "sourceQuestion": 1052,
@@ -709,22 +709,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Conocer los métodos y procedimientos de trabajo establecidos por la entidad. El Tema 8 explica que, al estudiar el control interno (los procedimientos que aseguran que los registros son fiables, que los activos están protegidos y que se cumplen las directrices de la dirección), el auditor empieza por una revisión preliminar, cuyo objetivo es «conocer los métodos y procedimientos de trabajo establecidos por la entidad». Después vienen las pruebas que «pretenden verificar que los sistemas de control interno establecidos por la empresa son aplicados tal y como se habían diseñado», que es la primera opción. Obtener evidencias para el informe es el fin de toda la auditoría, no de esta fase. Orden: primero conocer, después comprobar. Fundamento: Contabilidad y fiscalidad, Tema 8, página 9."
     },
     {
-      "sourceQuestion": 1012,
+      "sourceQuestion": 1039,
       "sourceEvaluation": 5,
       "repeated": false,
-      "topic": 9,
-      "page": 4,
+      "topic": 15,
+      "page": 9,
       "verified": true,
       "reviewed": true,
-      "question": "¿Cómo se define los costes fijos?",
+      "question": "¿Qué tipo de operaciones se pueden gestionar desde los iconos Repercutido/Soportado en CONTASOL?",
       "options": [
-        "Son aquellos que suceden independientemente del volumen de producción alcanzada.",
-        "Son aquellos que suceden dependiendo del volumen de producción alcanzada.",
-        "Son aquellos costes que cambian en función del nivel de producción. Estos costes no existen si la producción se detiene",
-        "Son aquellos costes que cambian parcialmente en función del nivel de producción. Estos costes no existen si la producción se detiene"
+        "Operaciones de clientes",
+        "Operaciones de proveedores",
+        "Registros del impuesto sobre el valor añadido",
+        "Asientos contables"
       ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: Son aquellos que suceden independientemente del volumen de producción alcanzada. El Tema 9 define los costes fijos como los que «suceden independientemente del volumen de producción alcanzado»: el alquiler de la nave o el seguro se pagan igual se fabriquen 10 o 1.000 unidades, e incluso si no se produce nada. Las demás opciones describen otros costes: los que «cambian en función del nivel de producción» y «no existen si la producción se detiene» son los costes variables (materias primas, por ejemplo); los que cambian solo parcialmente son los semivariables, y «dependiendo del volumen» es justo lo contrario de un coste fijo. Truco: fijo = lo pagas aunque la fábrica esté parada. Fundamento: Contabilidad y fiscalidad, Tema 9, página 4."
+      "correctAnswer": 2,
+      "explanation": "Explicación: Registros del impuesto sobre el valor añadido. El Tema 15 indica que, «para proceder a los registros del impuesto sobre el valor añadido y gestionar los libros de registro de IVA», en Contasol se accede a la pestaña Diario, a los iconos Repercutido y Soportado. Los nombres lo dicen: IVA repercutido es el que la empresa cobra a sus clientes en las ventas, e IVA soportado el que paga a sus proveedores en las compras; con ambos se lleva la liquidación del impuesto. Las operaciones de clientes o de proveedores en general (fichas, saldos, cobros, pagos) no se gestionan desde esos iconos, y los asientos contables se introducen con la opción «Introducción de asientos». Clave: repercutido/soportado = libros de IVA. Fundamento: Contabilidad y fiscalidad, Tema 15, página 9."
     },
     {
       "sourceQuestion": 1033,
@@ -763,40 +763,40 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Un coste que cambia en función del nivel de producción. El Tema 9 define los costes variables como los que «cambian en función del nivel de producción», no existen si la producción se detiene y aumentan a medida que se fabrican más unidades (por ejemplo, las materias primas). «Sucede independientemente del volumen de producción» es la definición de coste fijo. Que se pueda asignar directamente a un producto define el coste directo, y que se pueda imputar a un centro de costes tiene que ver con la organización del cálculo de costes. Ojo: directo/indirecto (a quién se asigna) y fijo/variable (cómo cambia con la producción) son clasificaciones distintas. Truco: variable = varía con lo que fabricas. Fundamento: Contabilidad y fiscalidad, Tema 9, página 4."
     },
     {
-      "sourceQuestion": 1010,
+      "sourceQuestion": 1075,
       "sourceEvaluation": 5,
       "repeated": false,
-      "topic": 9,
-      "page": 5,
+      "topic": 15,
+      "page": 11,
       "verified": true,
       "reviewed": true,
-      "question": "El salario de un trabajador que dedica todo su tiempo a la fabricación del producto X es un coste…",
+      "question": "¿Cuál es una ventaja de usar el software CONTASOL para el proceso de cierre?",
       "options": [
-        "Directo para ese producto",
-        "Coste indirecto",
-        "Coste semivariable",
-        "Coste semifijo"
+        "Permite la realización manual del proceso de cierre",
+        "Permite la realización automática del proceso de cierre",
+        "No requiere copias de seguridad",
+        "No permite emitir informes financieros"
       ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: Directo para ese producto. El Tema 9 usa exactamente este ejemplo: «el salario de un trabajador que dedica todo su tiempo a la fabricación del producto X es un coste directo para ese producto». Un coste es directo cuando puede asignarse sin dudas a un producto concreto (como la madera de una mesa o la tela de una camisa). Sería indirecto si el trabajador repartiera su tiempo entre varios productos (por ejemplo, un supervisor de toda la fábrica) y hubiera que repartir su sueldo con algún criterio. Semivariable y semifijo son clasificaciones según cómo varía el coste con el volumen de producción, no según a qué producto se asigna. Clave: directo = identificable con un producto. Fundamento: Contabilidad y fiscalidad, Tema 9, página 5."
+      "correctAnswer": 1,
+      "explanation": "Explicación: Permite la realización automática del proceso de cierre. El Tema 15 explica que el cierre es uno de los procesos más importantes y laboriosos, y que «una de las ventajas que nos aporta el software Contasol es la posibilidad de llevar a cabo el proceso de cierre de forma automática», desde un botón en la pestaña Diario, en un único paso o en varios. Hacerlo a mano no es la ventaja (eso se puede hacer sin programa). Que «no requiere copias de seguridad» es falso: el mismo tema insiste en hacerlas. Y Contasol sí permite emitir informes y estados financieros desde la pestaña Impresión. Clave: la ventaja de un programa contable es automatizar lo laborioso. Fundamento: Contabilidad y fiscalidad, Tema 15, página 11."
     },
     {
-      "sourceQuestion": 1029,
+      "sourceQuestion": 1051,
       "sourceEvaluation": 5,
       "repeated": false,
-      "topic": 9,
-      "page": 5,
+      "topic": 15,
+      "page": 15,
       "verified": true,
       "reviewed": true,
-      "question": "CT(Q)/(Q) ¿cómo se llama los costes que representa esta fórmula?",
+      "question": "¿Qué opción se utiliza para generar el balance de situación en CONTASOL?",
       "options": [
-        "Costes totales",
-        "Costes variables",
-        "Costes marginales (C´)",
-        "Costes medios (CmT)"
+        "Pestaña Diario",
+        "Pestaña Empresa",
+        "Pestaña Impresión",
+        "Pestaña Seguridad"
       ],
-      "correctAnswer": 3,
-      "explanation": "Explicación: Costes medios (CmT). El Tema 9 explica que, si dividimos el coste total de un periodo entre las unidades producidas, obtenemos los costes medios: CmT = CT(Q) / Q, es decir, lo que cuesta de media cada unidad. Los costes totales son CT = Cf + Cv, sin dividir entre nada. Los costes variables son solo la parte que cambia con la producción. Los costes marginales (C´) son otra cosa: «el incremento que tiene el coste total al incrementar la producción en una unidad», o sea, lo que cuesta fabricar una unidad más. Truco: «medio» = dividir entre Q; «marginal» = la unidad adicional. Fundamento: Contabilidad y fiscalidad, Tema 9, página 5."
+      "correctAnswer": 2,
+      "explanation": "Explicación: Pestaña Impresión. Según el Tema 15, desde la pestaña Impresión de Contasol se pueden imprimir los libros contables, generar modelos de IRPF, IS o IVA y emitir los estados contables: la opción de balance de situación (que ofrece dos tipos) y las cuentas anuales «la encontramos en la pestaña Impresión». La pestaña Diario es para introducir asientos, gestionar el IVA y hacer el cierre automático. La pestaña Empresa es para configurar la empresa (por ejemplo, elegir el PGC). Seguridad no es una pestaña: es una opción del menú Archivo para las copias de seguridad. Truco: si es para sacar en papel o PDF (libros, balances, cuentas anuales), está en Impresión. Fundamento: Contabilidad y fiscalidad, Tema 15, página 15."
     },
     {
       "sourceQuestion": 1077,

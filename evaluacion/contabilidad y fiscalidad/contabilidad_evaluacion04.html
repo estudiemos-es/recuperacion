@@ -394,7 +394,7 @@ html{scrollbar-color:var(--nx-violet) transparent}
         <a class="agente-home-link agente-next-link" id="agente-next-exam" href="#" hidden>Siguiente examen ›</a>
       </nav>
       <script>/* Botón «Siguiente examen»: la EVA siguiente de la misma asignatura; desde la última, vuelve a la EVA 01. */
-      (function(){var a=document.getElementById("agente-next-exam"),m=location.pathname.match(/([a-z_]+)_evaluacion(\d+)\.html$/i);if(!a||!m)return;var ult={contabilidad:8,gestion_financiera:7,gestion_rrhh:8,ingles:8,sostenibilidad:8}[m[1]],n=parseInt(m[2],10);if(!ult)return;var s=n<ult?n+1:1,nn=(s<10?"0":"")+s;a.href=m[1]+"_evaluacion"+nn+".html";a.textContent=n<ult?"Siguiente examen · EVA "+nn+" ›":"Volver a EVA 01 ↺";a.hidden=false;})();</script>
+      (function(){var a=document.getElementById("agente-next-exam"),m=location.pathname.match(/([a-z_]+)_evaluacion(\d+)\.html$/i);if(!a||!m)return;var ult={contabilidad:8,gestion_financiera:7,gestion_rrhh:8,ingles:10,sostenibilidad:8}[m[1]],n=parseInt(m[2],10);if(!ult)return;var s=n<ult?n+1:1,nn=(s<10?"0":"")+s;a.href=m[1]+"_evaluacion"+nn+".html";a.textContent=n<ult?"Siguiente examen · EVA "+nn+" ›":"Volver a EVA 01 ↺";a.hidden=false;})();</script>
       <h1>CONTABILIDAD Y FISCALIDAD - EVALUACIÓN 04</h1>
       <div id="live-stats-container" aria-live="polite">
         <span class="stat-item">Aciertos: <strong id="live-correct" class="stat-correct">0</strong></span>
@@ -475,22 +475,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Ayudas económicas proporcionadas por entidades públicas o privadas. El tema incluye las subvenciones recibidas entre las fuentes de financiación: consisten en obtener fondos de una administración pública para financiar proyectos concretos, normalmente sujetos al cumplimiento de requisitos. En el balance pyme figuran en el patrimonio neto (A-2 Subvenciones, donaciones y legados recibidos). No son ventas de productos, no son beneficios acumulados (eso son las reservas) ni inversiones en activos fijos. Fundamento: Contabilidad y fiscalidad, Tema 1, página 13."
     },
     {
-      "sourceQuestion": 19,
-      "sourceEvaluation": 1,
-      "repeated": true,
-      "topic": 1,
-      "page": 6,
-      "verified": true,
+      "sourceQuestion": 1074,
+      "sourceEvaluation": 4,
+      "repeated": false,
+      "topic": 14,
+      "page": 5,
+      "verified": false,
       "reviewed": true,
-      "question": "En el estudio de los grupos de Plan General Contable Pyme, ¿Qué comprende el grupo 1?",
+      "question": "¿Qué muestra el resultado de explotación en una empresa?",
       "options": [
-        "Comprende las cuentas relacionadas con el capital social, las reservas y otras partidas relacionadas con la financiación propia de la empresa.",
-        "Engloba las cuentas que registran los elementos patrimoniales destinados a ser utilizados de forma duradera en la actividad de la empresa, como terrenos o edificios.",
-        "Incluye las cuentas que representan las obligaciones y los derechos derivados de las operaciones comerciales habituales de la empresa, como clientes y proveedores.",
-        "Agrupa las cuentas relacionadas con los activos y pasivos financieros, como inversiones financieras, préstamos y partidas a cobrar o pagar a corto plazo."
+        "Beneficio neto después de impuestos",
+        "Beneficio operativo antes de deducir los intereses e impuestos",
+        "Flujo de caja libre",
+        "Ratio de endeudamiento"
       ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: El grupo 1, «Financiación básica», recoge el capital social, las reservas y otras partidas relacionadas con la financiación propia de la empresa. Las demás opciones describen otros grupos del PGC: el inmovilizado (terrenos, edificios) es el grupo 2; clientes y proveedores son el grupo 4 (acreedores y deudores por operaciones comerciales); y las inversiones financieras y préstamos a corto plazo son el grupo 5 (cuentas financieras). Fundamento: Contabilidad y fiscalidad, Tema 1, página 6."
+      "correctAnswer": 1,
+      "explanation": "Explicación: Beneficio operativo antes de deducir los intereses e impuestos. En la cuenta de pérdidas y ganancias analítica del Tema 14, el resultado de explotación (BAII o EBIT) es lo que queda tras restar a las ventas el coste de las ventas y los costes fijos de la actividad, antes de restar los gastos financieros (intereses) y el impuesto sobre beneficios. Muestra lo que gana la empresa con su negocio, sin que influya cómo se financia. El beneficio neto después de impuestos es la última línea (BDII), no el resultado de explotación. El flujo de caja mide dinero que entra y sale, y el endeudamiento es un ratio de financiación. Orden de la cuenta: explotación (BAII) → − intereses → BAI → − impuestos → beneficio neto. Fundamento: Contabilidad y fiscalidad, Tema 14, página 5."
     },
     {
       "sourceQuestion": 68,
@@ -547,22 +547,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Préstamos bancarios. La financiación propia procede de los socios y de la propia empresa: capital social, reservas y beneficios no distribuidos (los fondos propios). Un préstamo bancario es financiación ajena: son fondos obtenidos de una entidad financiera con la obligación de devolver el capital más los intereses acordados, y por eso figura en el pasivo de la empresa. Fundamento: Contabilidad y fiscalidad, Tema 1, página 12."
     },
     {
-      "sourceQuestion": 30,
-      "sourceEvaluation": 2,
-      "repeated": true,
-      "topic": 4,
-      "page": 5,
+      "sourceQuestion": 1038,
+      "sourceEvaluation": 4,
+      "repeated": false,
+      "topic": 14,
+      "page": 9,
       "verified": true,
       "reviewed": true,
-      "question": "Grava la propiedad de bienes inmuebles como viviendas, locales comerciales y terrenos. Es uno de los principales impuestos locales y su recaudación va destinada al municipio donde se encuentra el inmueble. ¿Qué impuesto es?",
+      "question": "¿Qué mide el ratio de rentabilidad financiera (ROE)?",
       "options": [
-        "IBI",
-        "IAE",
-        "IVTM",
-        "IVA"
+        "La eficiencia en el uso de los activos totales",
+        "La rentabilidad para los accionistas",
+        "La relación entre ventas y beneficios operativos",
+        "El flujo de caja generado por las operaciones"
       ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: IBI (Impuesto sobre bienes inmuebles). Es un impuesto local que grava la propiedad de viviendas, locales y terrenos, y su recaudación va al municipio donde está el inmueble. Los otros dos impuestos locales del tema gravan cosas distintas: el IAE, el ejercicio de actividades empresariales, profesionales o artísticas, y el IVTM, la titularidad de vehículos a motor. El IVA es estatal y grava el consumo. Fundamento: Contabilidad y fiscalidad, Tema 4, página 5."
+      "correctAnswer": 1,
+      "explanation": "Explicación: La rentabilidad para los accionistas. El Tema 14 define la rentabilidad financiera (ROE) como la relación entre el beneficio neto y los fondos propios: mide lo que ganan los propietarios por cada euro que han invertido, y por eso se compara con el coste de oportunidad, «la rentabilidad que los accionistas dejan de percibir al no invertir en otras alternativas». La eficiencia en el uso de los activos totales es la rentabilidad económica (ROA = BAII / activo). La relación entre ventas y beneficios operativos es el margen de ventas (BAII / ventas), uno de los componentes del ROA. El flujo de caja de las operaciones es el cash flow. Truco: ROE → E de «equity», el dinero de los socios. Fundamento: Contabilidad y fiscalidad, Tema 14, página 9."
     },
     {
       "sourceQuestion": 70,
@@ -691,22 +691,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Para imputar los ingresos y los gastos al ejercicio que les corresponde. La periodificación aplica el principio de devengo, que imputa ingresos y gastos al ejercicio en que se producen, independientemente de cuándo se cobren o se paguen; se usan las cuentas (480) y (485). La prudencia es otro principio (por ella se registran los deterioros), y liquidar el impuesto de sociedades y presentar las cuentas en el Registro Mercantil son motivos del cierre, no de la periodificación. Fundamento: Contabilidad y fiscalidad, Tema 6, página 8."
     },
     {
-      "sourceQuestion": 39,
-      "sourceEvaluation": 1,
-      "repeated": true,
-      "topic": 2,
-      "page": 10,
+      "sourceQuestion": 1061,
+      "sourceEvaluation": 4,
+      "repeated": false,
+      "topic": 15,
+      "page": 5,
       "verified": true,
       "reviewed": true,
-      "question": "La amortización es",
+      "question": "¿Qué información se introduce en la pestaña \"Datos Generales\" al dar de alta una empresa en CONTASOL?",
       "options": [
-        "La depreciación se refiere a la reducción del valor de los activos fijos como resultado de su uso en el proceso de producción.",
-        "La expresión contable de la pérdida de valor de los elementos del activo corriente, que se produce cuando estos colaboran en el proceso productivo",
-        "La expresión contable de la pérdida de valor de los elementos del pasivo corriente, que se produce cuando estos colaboran en el proceso productivo",
-        "La expresión contable de la pérdida de valor de los elementos del pasivo no corriente, que se produce cuando estos colaboran en el proceso productivo"
+        "Datos de contacto y registrales de la empresa",
+        "Datos de localización, contacto y de acceso",
+        "Información sobre tipos impositivos",
+        "Ejercicio contable que desarrolla"
       ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: «La depreciación se refiere a la reducción del valor de los activos fijos como resultado de su uso en el proceso de producción», que es la definición que da el tema. La amortización es el reflejo contable de esa pérdida de valor y solo afecta a los activos fijos (activo no corriente, es decir, el inmovilizado), que permanecen en la empresa más de un ejercicio. Las demás opciones fallan porque hablan del activo corriente o del pasivo, y el pasivo no se deprecia: son deudas. Fundamento: Contabilidad y fiscalidad, Tema 2, página 10."
+      "correctAnswer": 1,
+      "explanation": "Explicación: Datos de localización, contacto y de acceso. El Tema 15 explica que el alta de una empresa en Contasol se completa en tres pantallas: «Datos generales: datos de localización, contacto y de acceso»; «Otros datos»: el contacto por e-mail y los datos registrales; y «Tipos de contabilidad», donde se elige entre contabilidad general o estimación directa u objetiva. Después, en Configuración, se introducen los tipos impositivos, la actividad, el tipo de cuentas anuales, el ejercicio contable y los dígitos de las cuentas. Por eso «datos de contacto y registrales» pertenece a Otros datos, y «tipos impositivos» y «ejercicio contable» a Configuración. Truco: Datos generales = dónde está y cómo se contacta y accede. Fundamento: Contabilidad y fiscalidad, Tema 15, página 5."
     },
     {
       "sourceQuestion": 36,
@@ -799,22 +799,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: 1 mes desde su aprobación. Las cuentas anuales se depositan en el Registro Mercantil en el plazo de un mes desde que las aprueba la junta general ordinaria. No lo confundas con el plazo de los libros oficiales: cuatro meses desde el cierre del ejercicio (el 30 de abril si el ejercicio coincide con el año natural). Los plazos de 3 meses, 6 meses o 1 año no son los que recoge el tema. Fundamento: Contabilidad y fiscalidad, Tema 7, página 6."
     },
     {
-      "sourceQuestion": 29,
-      "sourceEvaluation": 1,
-      "repeated": true,
-      "topic": 3,
-      "page": 6,
+      "sourceQuestion": 1070,
+      "sourceEvaluation": 4,
+      "repeated": false,
+      "topic": 15,
+      "page": 5,
       "verified": true,
       "reviewed": true,
-      "question": "La cuenta (640) Sueldos y salarios ¿Qué refleja?",
+      "question": "¿Qué tipo de contabilización se puede elegir al configurar una nueva empresa en CONTASOL?",
       "options": [
-        "Refleja el salario bruto e indemnizaciones que adeudamos a las personas trabajadoras de una empresa.",
-        "Refleja las entregas a cuenta de futuros salarios que realiza la empresa a la persona trabajadora.",
-        "Refleja el salario líquido adeudado a las personas trabajadoras de una empresa.",
-        "Refleja el salario bruto adeudado a las personas trabajadoras de una empresa."
+        "Solo contabilidad general",
+        "Solo estimación directa",
+        "Contabilidad general y estimación directa",
+        "Estimación indirecta y contabilidad general"
       ],
-      "correctAnswer": 3,
-      "explanation": "Explicación: Refleja el salario bruto adeudado a las personas trabajadoras. La (640) recoge el sueldo bruto, es decir, antes de restar la Seguridad Social del trabajador y la retención de IRPF; el líquido que cobra el trabajador va a la (465) o a tesorería. Las indemnizaciones tienen su propia cuenta, la (641), y las entregas a cuenta de futuros salarios se registran en la (460) Anticipo de remuneraciones. Fundamento: Contabilidad y fiscalidad, Tema 3, página 6."
+      "correctAnswer": 2,
+      "explanation": "Explicación: Contabilidad general y estimación directa. En la pantalla «Tipos de contabilidad» del alta en Contasol, el Tema 15 indica que se puede elegir entre dos opciones: contabilidad general, para las pymes, y estimación directa u objetiva, preferentemente para empresarios individuales que tributan en ese régimen. Por eso las opciones que dicen «solo» una de ellas son incompletas, y la estimación indirecta no aparece como opción en el programa. Recuerda: sociedad o pyme → contabilidad general; autónomo en estimación directa u objetiva → estimación directa. Fundamento: Contabilidad y fiscalidad, Tema 15, página 5."
     },
     {
       "sourceQuestion": 60,
@@ -853,40 +853,40 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: El estado de cambios en el patrimonio neto y el estado de flujos de efectivo. El tema lo indica expresamente: las pymes no están obligadas a elaborar el ECPN ni el estado de flujos de efectivo. El balance, la cuenta de pérdidas y ganancias y la memoria sí son obligatorios. La opción que cita solo el estado de flujos de efectivo está incompleta. Fundamento: Contabilidad y fiscalidad, Tema 13, página 15."
     },
     {
-      "sourceQuestion": 18,
-      "sourceEvaluation": 1,
-      "repeated": true,
-      "topic": 3,
-      "page": 7,
+      "sourceQuestion": 1008,
+      "sourceEvaluation": 4,
+      "repeated": false,
+      "topic": 15,
+      "page": 5,
       "verified": true,
       "reviewed": true,
-      "question": "El día 30/01/XX, la empresa Trapos Sucios, S.L, paga la nómina del personal por banco, cuyos datos son los siguientes: -Sueldos y Salarios brutos : 2.000€. -Seg. Social cargo de la empresa: 500€ -Seguridad social a cargo del trabajador: 200€ -IRPF que se le práctica: 150 € -Se deja a deber ¿Cuál sería el asiento contable de dicha nómina?",
+      "question": "¿Cuál es el primer paso para efectuar las operaciones de contabilización en CONTASOL?",
       "options": [
-        "Debe: (640) Sueldos y Salarios 2000 € y (642) Seguridad Social a cargo de la empresa 500 €Haber: (4751) HP acreedora retenciones practicadas 150 €, (476) Organismo S. Social 700 € y (465) Remuneraciones pendientes de pago 1.650 €",
-        "Debe: (640) Sueldos y Salarios 2000 € y (642) Seguridad Social a cargo de la empresa 700 €Haber: (4751) HP acreedora retenciones practicadas 150 €, (476) Organismo S. Social 700 € y (465) Remuneraciones pendientes de pago 1.850 €",
-        "Debe: (640) Sueldos y Salarios 2000 € Haber: (4751) HP acreedora retenciones practicadas 150 € y (465) Remuneraciones pendientes de pago 1.850 €",
-        "Debe: (640) Sueldos y Salarios 2000 € Haber: (465) Remuneraciones pendientes de pago 2.000 €"
+        "Acceder al menú Diario",
+        "Acceder al menú Empresa",
+        "Acceder al menú Archivo",
+        "Acceder al menú Contabilidad"
       ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: Debe: (640) 2.000 € y (642) 500 €; Haber: (4751) 150 €, (476) 700 € y (465) 1.650 €. El gasto de la empresa es el sueldo bruto (640) más su propia cuota de Seguridad Social (642). En el haber, la (476) recoge toda la deuda con la Seguridad Social, la de la empresa y la del trabajador: 500 + 200 = 700 €. La retención de IRPF se debe a Hacienda (4751) y, como la nómina queda a deber, el líquido va a la (465): 2.000 – 200 – 150 = 1.650 €. Las otras opciones cargan mal la cuota de la empresa (700 en vez de 500) u olvidan la Seguridad Social. Fundamento: Contabilidad y fiscalidad, Tema 3, página 7."
+      "correctAnswer": 2,
+      "explanation": "Explicación: Acceder al menú Archivo. En el Tema 15 se explica que «el primer paso para poder efectuar las operaciones de contabilización y posterior análisis sería realizar el alta de la empresa» y que, para ello, tras instalar Contasol, «accedemos al menú Archivo». Sin empresa dada de alta no se puede contabilizar nada. El menú Diario se usa después, una vez creada la empresa, para introducir los asientos («pestaña Diario > Introducción de asientos»). Los menús Empresa y Contabilidad no son el punto de partida que indica el tema. Orden que debes recordar: Archivo (alta de la empresa) → datos → Diario (asientos). Fundamento: Contabilidad y fiscalidad, Tema 15, página 5."
     },
     {
-      "sourceQuestion": 31,
-      "sourceEvaluation": 2,
-      "repeated": true,
-      "topic": 5,
+      "sourceQuestion": 1086,
+      "sourceEvaluation": 4,
+      "repeated": false,
+      "topic": 15,
       "page": 6,
       "verified": true,
       "reviewed": true,
-      "question": "Una empresa vende mercaderías por importe de 6.000 € más IVA (21%). y se lo deja a deber . El asiento de venta seria:",
+      "question": "¿En qué menú se encuentra la opción para realizar una copia de seguridad en CONTASOL?",
       "options": [
-        "En el debe: (430) Clientes por 7.260 €En el Haber: (700 ) Venta de mercadería por 6.000 € y (477) HP: IVA repercutido por 1.260 €",
-        "En el debe: (400) Proveedores por 7.260 €En el Haber: (700 ) Venta de mercadería por 6.000 € y (477) HP: IVA soportado por 1.260 €",
-        "En el debe: (430) Clientes por 7.260 €En el Haber: (700 ) Venta de mercadería por 6.000 € y (472) HP: IVA soportado por 1.260 €",
-        "En el debe: (700 ) Venta de mercadería por 6.000 € y (477) HP: IVA repercutido por 1.260 € En el Haber: (430) Clientes por 7.260 €"
+        "Empresa",
+        "Diario",
+        "Archivo",
+        "Seguridad"
       ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: Debe: (430) Clientes 7.260 €; Haber: (700) Ventas de mercaderías 6.000 € y (477) HP IVA repercutido 1.260 €. En una venta a crédito el cliente nos debe el total con IVA (6.000 + 21 % = 7.260 €). El ingreso es la base sin IVA (700), y el IVA que cobramos al cliente se debe a Hacienda, por eso es IVA repercutido (477). Los errores típicos son usar (400) Proveedores, que es para compras; usar el IVA soportado (472), que es el de las compras; o invertir el debe y el haber. Fundamento: Contabilidad y fiscalidad, Tema 5, página 6."
+      "correctAnswer": 2,
+      "explanation": "Explicación: Archivo. El Tema 15 indica que, para crear copias de seguridad en Contasol, «se debe acceder al menú Archivo y, dentro de este, acceder a la opción Seguridad y al botón Copia de seguridad»; y para programarlas automáticamente (por ejemplo, cada 7 días) se usa el «Asistente de copias» de esa misma opción. La trampa está en la opción «Seguridad»: existe, pero es una opción dentro del menú Archivo, no un menú propio. Empresa sirve para configurar la empresa (PGC, clientes, proveedores) y Diario para los asientos, el IVA y el cierre. Recuerda la ruta completa: Archivo > Seguridad > Copia de seguridad (o Asistente de copias). Fundamento: Contabilidad y fiscalidad, Tema 15, página 6."
     },
     {
       "sourceQuestion": 38,

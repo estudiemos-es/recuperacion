@@ -394,7 +394,7 @@ html{scrollbar-color:var(--nx-violet) transparent}
         <a class="agente-home-link agente-next-link" id="agente-next-exam" href="#" hidden>Siguiente examen ›</a>
       </nav>
       <script>/* Botón «Siguiente examen»: la EVA siguiente de la misma asignatura; desde la última, vuelve a la EVA 01. */
-      (function(){var a=document.getElementById("agente-next-exam"),m=location.pathname.match(/([a-z_]+)_evaluacion(\d+)\.html$/i);if(!a||!m)return;var ult={contabilidad:8,gestion_financiera:7,gestion_rrhh:8,ingles:8,sostenibilidad:8}[m[1]],n=parseInt(m[2],10);if(!ult)return;var s=n<ult?n+1:1,nn=(s<10?"0":"")+s;a.href=m[1]+"_evaluacion"+nn+".html";a.textContent=n<ult?"Siguiente examen · EVA "+nn+" ›":"Volver a EVA 01 ↺";a.hidden=false;})();</script>
+      (function(){var a=document.getElementById("agente-next-exam"),m=location.pathname.match(/([a-z_]+)_evaluacion(\d+)\.html$/i);if(!a||!m)return;var ult={contabilidad:8,gestion_financiera:7,gestion_rrhh:8,ingles:10,sostenibilidad:8}[m[1]],n=parseInt(m[2],10);if(!ult)return;var s=n<ult?n+1:1,nn=(s<10?"0":"")+s;a.href=m[1]+"_evaluacion"+nn+".html";a.textContent=n<ult?"Siguiente examen · EVA "+nn+" ›":"Volver a EVA 01 ↺";a.hidden=false;})();</script>
       <h1>CONTABILIDAD Y FISCALIDAD - EVALUACIÓN 03</h1>
       <div id="live-stats-container" aria-live="polite">
         <span class="stat-item">Aciertos: <strong id="live-correct" class="stat-correct">0</strong></span>
@@ -583,22 +583,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: (712) Variación de existencias de productos terminados. Los productos terminados son fabricados por la empresa y su variación se lleva al grupo 7. En cambio, las existencias compradas se regularizan en el grupo 6: (610) para mercaderías y (611) para materias primas. La (612) corresponde a otros aprovisionamientos, no a productos terminados. Fundamento: Contabilidad y fiscalidad, Tema 6, página 5."
     },
     {
-      "sourceQuestion": 8,
+      "sourceQuestion": 1007,
       "sourceEvaluation": 3,
       "repeated": false,
-      "topic": 6,
+      "topic": 14,
       "page": 6,
-      "verified": false,
+      "verified": true,
       "reviewed": true,
-      "question": "La empresa Trapos Sucios, SL adquiere el día 01/07/20X4 una máquina por 25 000 € que amortiza totalmente de forma constante durante cinco años. Como amortiza el bien totalmente, el valor residual será igual a 0. ¿Cuál sería la cuota de amortización para dicho ejercicio?",
+      "question": "¿Qué mide el cash flow financiero?",
       "options": [
-        "0",
-        "5000",
-        "2500",
-        "500"
+        "La diferencia entre las entradas y salidas de dinero durante un periodo específico",
+        "Los beneficios netos después de impuestos",
+        "El valor total de los activos menos los pasivos",
+        "Los ingresos operativos excluyendo intereses y amortización"
       ],
-      "correctAnswer": 2,
-      "explanation": "Explicación: 2.500 €. Con amortización constante y valor residual 0, la cuota anual es 25.000 / 5 = 5.000 €. Pero la máquina se compró el 1 de julio, así que en el primer ejercicio solo se amortizan 6 meses: 5.000 × 6/12 = 2.500 €. 5.000 € sería un año completo, 500 € sale de un error de cálculo y 0 € no tiene sentido, porque el bien ya se usa en la actividad. Fundamento: Contabilidad y fiscalidad, Tema 6, página 6."
+      "correctAnswer": 0,
+      "explanation": "Explicación: La diferencia entre las entradas y salidas de dinero durante un periodo específico. El Tema 14 explica que el cash flow o flujo de caja hace referencia a las entradas y salidas de efectivo, y que el cash flow financiero «se obtiene al calcular la diferencia entre las entradas y salidas de dinero durante un periodo específico, proporcionando una visión de los flujos reales de tesorería». Los beneficios netos después de impuestos son el resultado contable, que incluye gastos que no suponen salida de dinero (como amortizaciones y provisiones). Activos menos pasivos es el patrimonio neto. Los ingresos operativos sin intereses ni amortización no miden el dinero que realmente entra y sale. Clave: cash flow financiero = tesorería real. Fundamento: Contabilidad y fiscalidad, Tema 14, página 6."
     },
     {
       "sourceQuestion": 85,
@@ -619,40 +619,40 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Método de la amortización constante (lineal). El tema recoge tres métodos: según tablas (se aplica si la empresa no elige otro), por números dígitos (creciente o decreciente) y lineal o constante (cuota fija según la vida útil). La «depreciación acelerada», el «valor razonable» y el «saldo decreciente» no aparecen en el tema como métodos de amortización. Fundamento: Contabilidad y fiscalidad, Tema 6, página 6."
     },
     {
-      "sourceQuestion": 10,
+      "sourceQuestion": 1050,
       "sourceEvaluation": 3,
       "repeated": false,
-      "topic": 6,
-      "page": 8,
+      "topic": 14,
+      "page": 6,
       "verified": true,
       "reviewed": true,
-      "question": "La empresa SOMOSARTE S.L. contrata un seguro el 1 de octubre de 2024 hasta el 30 de septiembre de 2025, por el que paga 500 euros. ¿Qué cuenta tiene que utilizar para contabilizar la parte del pago del seguro que corresponde al año 2025?",
+      "question": "¿Cuál es la fórmula para calcular el cash flow económico?",
       "options": [
-        "(625) Primas de seguro.",
-        "(570) Cajas.",
-        "(407) Anticipo a proveedores.",
-        "(480) Gastos anticipados."
+        "Beneficios Netos más Amortizaciones más Provisiones",
+        "Ingresos Totales menos Costes Totales",
+        "Activo Total menos Pasivo Total",
+        "Beneficio Neto menos Impuestos"
       ],
-      "correctAnswer": 3,
-      "explanation": "Explicación: (480) Gastos anticipados. Por el principio de devengo, cada gasto se imputa al ejercicio al que corresponde, se pague cuando se pague. Del seguro pagado en 2024 (de octubre de 2024 a septiembre de 2025), 9 de los 12 meses son de 2025: 500 × 9/12 = 375 €. Al cierre de 2024 esa parte se saca del gasto (abono en la 625) y se lleva a (480) Gastos anticipados; en 2025 se devuelve al gasto. La (625) recoge la parte de 2024, y la (570) y la (407) no tienen relación con la periodificación. Fundamento: Contabilidad y fiscalidad, Tema 6, página 8."
+      "correctAnswer": 0,
+      "explanation": "Explicación: Beneficios netos + Amortizaciones + Provisiones. Es la fórmula del Tema 14: «Cash flow económico = Beneficios netos + Amortizaciones + Provisiones». Se suman porque las amortizaciones y provisiones son gastos contables que han reducido el beneficio, pero no han supuesto una salida real de dinero; al añadirlas, se mide la capacidad de la empresa para generar recursos. «Ingresos menos costes» es el beneficio, no el cash flow. «Activo menos pasivo» es el patrimonio neto. «Beneficio neto menos impuestos» no tiene sentido, porque el beneficio neto ya es después de impuestos. No lo confundas con el cash flow financiero, que es la diferencia entre entradas y salidas reales de dinero. Fundamento: Contabilidad y fiscalidad, Tema 14, página 6."
     },
     {
-      "sourceQuestion": 41,
+      "sourceQuestion": 1056,
       "sourceEvaluation": 3,
       "repeated": false,
-      "topic": 6,
-      "page": 8,
+      "topic": 14,
+      "page": 6,
       "verified": true,
       "reviewed": true,
-      "question": "En virtud del principio de devengo, que establece que los ingresos y gastos se imputarán al ejercicio que correspondan, independientemente de la fecha de su cobro o pago. ¿Qué cuentas se utilizaría para dicha corrección?",
+      "question": "¿Qué indica el umbral de rentabilidad?",
       "options": [
-        "(485) Gastos anticipados y (480) Ingresos anticipados",
-        "(480) Corrección de ingresos y gastos",
-        "Los gastos e ingresos se deben contabilizar en el momento que se produzcan así que no procede ninguna corrección.",
-        "(480) Gastos anticipados y (485) Ingresos anticipados"
+        "El punto en el que los ingresos cubren todos los costes fijos y variables",
+        "El nivel de endeudamiento óptimo",
+        "El porcentaje de retorno sobre la inversión",
+        "El valor de mercado de los activos"
       ],
-      "correctAnswer": 3,
-      "explanation": "Explicación: (480) Gastos anticipados y (485) Ingresos anticipados. Para aplicar el principio de devengo se periodifica: la 480 recoge la parte de un gasto ya registrado que corresponde al ejercicio siguiente y la 485 hace lo mismo con los ingresos. La primera opción intercambia los nombres de las cuentas, la (480) no se llama «Corrección de ingresos y gastos», y la opción de «no corregir» contradice precisamente el principio de devengo. Fundamento: Contabilidad y fiscalidad, Tema 6, página 8."
+      "correctAnswer": 0,
+      "explanation": "Explicación: El punto en el que los ingresos cubren todos los costes fijos y variables. El Tema 14 define el umbral de rentabilidad o punto muerto como «la cantidad mínima de ventas necesaria para cubrir tanto los costes variables como los costes fijos del ejercicio»: en ese punto el beneficio es cero, por encima hay beneficios y por debajo pérdidas. Se calcula Q = Costes fijos / (Precio − Coste variable unitario). Ejemplo del Tema 11: 30.000 / (40 − 10) = 1.000 unidades. No indica el endeudamiento óptimo, ni un porcentaje de retorno sobre la inversión (eso es la rentabilidad), ni el valor de mercado de los activos. Clave: punto muerto = ni gano ni pierdo. Fundamento: Contabilidad y fiscalidad, Tema 14, página 6."
     },
     {
       "sourceQuestion": 81,
@@ -691,22 +691,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Principio de devengo. Establece que los ingresos y gastos se imputan al ejercicio al que corresponden, independientemente de la fecha de cobro o pago, y es la base de la periodificación (cuentas 480 y 485). El principio de prudencia obliga a tener en cuenta los riesgos en cuanto se conocen (por ejemplo, con los deterioros). «Principio de contabilidad» y «principio de fiscalidad» no son principios contables. Fundamento: Contabilidad y fiscalidad, Tema 6, página 8."
     },
     {
-      "sourceQuestion": 11,
+      "sourceQuestion": 1103,
       "sourceEvaluation": 3,
       "repeated": false,
-      "topic": 6,
-      "page": 10,
+      "topic": 14,
+      "page": 7,
       "verified": true,
       "reviewed": true,
-      "question": "La regularización de ingresos y gastos nos facilitará el …...",
+      "question": "¿Cuál es el umbral de rentabilidad de una empresa que vende sus productos a 10€, tiene unos costes fijos de 10.000€ y el coste variable unitario es de 5€/unidad?",
       "options": [
-        "resultado del ejercicio antes de impuestos, que consistirá en enfrentar todos los ingresos y gastos acaecidos durante el ejercicio económico",
-        "resultado del ejercicio después de impuestos, que consistirá en enfrentar todos los ingresos y gastos acaecidos durante el ejercicio económico",
-        "resultado del ejercicio antes de impuestos, que consistirá en enfrentar todos los activos y pasivos acaecidos durante el ejercicio económico",
-        "resultado del ejercicio después de impuestos, que consistirá en enfrentar todos los activos y pasivos acaecidos durante el ejercicio económico"
+        "15.000 unidades",
+        "2.000 unidades",
+        "667 unidades",
+        "10.000 unidades"
       ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: El resultado del ejercicio antes de impuestos, que consiste en enfrentar todos los ingresos y gastos del ejercicio económico. Se cierran las cuentas de los grupos 6 y 7 contra la (129) Resultado del ejercicio. Es «antes de impuestos» porque el impuesto de sociedades se calcula y contabiliza después, a partir de ese resultado. Las opciones con «después de impuestos» o con «activos y pasivos» fallan: los activos y pasivos son cuentas de balance y no se regularizan. Fundamento: Contabilidad y fiscalidad, Tema 6, página 10."
+      "correctAnswer": 1,
+      "explanation": "Explicación: 2.000 unidades. El umbral de rentabilidad o punto muerto es la cantidad que hay que vender para que el beneficio sea cero: Q = Costes fijos / (Precio − Coste variable unitario) = 10.000 / (10 − 5) = 10.000 / 5 = 2.000 unidades. Cada unidad deja 5 € de margen de cobertura y hacen falta 2.000 para cubrir los 10.000 € de costes fijos; comprobación: 2.000 × 10 = 20.000 € de ingresos = 10.000 fijos + 2.000 × 5 variables. 667 sale de dividir entre 15 (sumando precio y coste en vez de restarlos); 10.000 es confundir las unidades con los costes fijos; 15.000 no sale de la fórmula. Truco: divide los fijos entre lo que te deja cada unidad (precio − variable). Fundamento: Contabilidad y fiscalidad, Tema 14, página 7."
     },
     {
       "sourceQuestion": 6,
@@ -745,22 +745,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Establecer criterios contables comunes. El PGC es el instrumento básico de normalización contable: fija las reglas y principios que deben seguirse al elaborar y presentar la información contable. Sin él, cada empresa «hablaría un idioma diferente» y sería imposible comparar sus cuentas. Las relaciones laborales, la seguridad o el mercado de valores se regulan con otras normas. Fundamento: Contabilidad y fiscalidad, Tema 1, página 4."
     },
     {
-      "sourceQuestion": 13,
+      "sourceQuestion": 1060,
       "sourceEvaluation": 3,
       "repeated": false,
-      "topic": 7,
-      "page": 5,
+      "topic": 14,
+      "page": 8,
       "verified": true,
       "reviewed": true,
-      "question": "¿Cómo se llama el documento que recoge los cambios que surjan en el patrimonio neto?",
+      "question": "¿Qué representa el EBITDA en una empresa?",
       "options": [
-        "Estado de flujos de efectivo",
-        "Estado de cambios en el patrimonio neto (ECPN)",
-        "Cuenta de pérdidas y ganancias",
-        "Balance de situación"
+        "Ingresos netos después de impuestos",
+        "Ingresos operativos excluyendo intereses, impuestos, depreciación y amortización",
+        "Costes fijos de la empresa",
+        "Valor total de los activos"
       ],
       "correctAnswer": 1,
-      "explanation": "Explicación: Estado de cambios en el patrimonio neto (ECPN). Es la cuenta anual que recoge las variaciones del patrimonio neto durante el ejercicio y explica a qué se deben: ingresos y gastos reconocidos, operaciones con los socios (ampliaciones de capital, dividendos) y ajustes por cambios de criterio o corrección de errores. El balance muestra el patrimonio en una fecha, la cuenta de pérdidas y ganancias informa del resultado y el estado de flujos de efectivo, de los cobros y pagos. Fundamento: Contabilidad y fiscalidad, Tema 7, página 5."
+      "explanation": "Explicación: Ingresos operativos excluyendo intereses, impuestos, depreciación y amortización. El Tema 14 describe el EBITDA como el indicador que «muestra los ingresos de una empresa basándose únicamente en su gestión operativa, excluyendo intereses, impuestos, depreciación de activos y amortización», y lo calcula como beneficio de explotación + amortización (o beneficio neto + impuestos + intereses + amortización). Así se ve si el negocio en sí genera dinero, sin que influyan la forma de financiarse ni los impuestos. «Ingresos netos después de impuestos» es el beneficio neto. Los costes fijos y el valor de los activos no tienen que ver con el EBITDA. Truco: las letras I, T, D, A son lo que se excluye (intereses, impuestos, depreciación, amortización). Fundamento: Contabilidad y fiscalidad, Tema 14, página 8."
     },
     {
       "sourceQuestion": 64,
@@ -961,22 +961,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Recursos aportados por los accionistas (o socios). El capital social se fija al crear la empresa con las aportaciones de los socios, que pueden ser dinerarias o no dinerarias (maquinaria, construcciones, vehículos…), y puede aumentar con ampliaciones posteriores. Es fondo propio, no deuda. Los beneficios retenidos son las reservas, y los intereses de préstamos son un gasto financiero. Fundamento: Contabilidad y fiscalidad, Tema 1, página 8."
     },
     {
-      "sourceQuestion": 20,
+      "sourceQuestion": 1069,
       "sourceEvaluation": 3,
       "repeated": false,
-      "topic": 7,
+      "topic": 14,
       "page": 8,
-      "verified": false,
+      "verified": true,
       "reviewed": true,
-      "question": "En el balance de situación, ¿cómo se ordena el patrimonio neto y el pasivo?",
+      "question": "¿Qué mide la rentabilidad económica?",
       "options": [
-        "De mayor a menor exigibilidad.",
-        "De mayor a menor liquidez.",
-        "De menor a mayor liquidez.",
-        "De menor a mayor exigibilidad."
+        "El beneficio después de impuestos sobre el capital social",
+        "El beneficio antes de intereses e impuestos sobre el activo total",
+        "Los ingresos totales menos los gastos variables",
+        "El flujo de caja neto"
       ],
-      "correctAnswer": 3,
-      "explanation": "Explicación: De menor a mayor exigibilidad. En el lado derecho del balance se ordenan las fuentes de financiación según cuándo hay que devolverlas: primero el patrimonio neto, que no es exigible porque son recursos de los propios socios; después el pasivo no corriente (deudas a largo plazo) y, al final, el pasivo corriente (deudas a corto plazo, las más exigibles). La liquidez es el criterio que ordena el activo, no el pasivo. El tema presenta el balance en ese orden (patrimonio neto, pasivo no corriente y pasivo corriente), aunque no formula la regla de forma expresa. Fundamento: Contabilidad y fiscalidad, Tema 7, página 8."
+      "correctAnswer": 1,
+      "explanation": "Explicación: El beneficio antes de intereses e impuestos sobre el activo total. El Tema 14 define la rentabilidad económica (ROI o ROA) como «la relación entre el beneficio antes de intereses e impuestos (BAII) y el activo total»: mide lo que rinden todas las inversiones de la empresa, sin tener en cuenta cómo se financian. Ejemplo del tema: 5.500.000 / 30.000.000 × 100 = 18,33 %. «El beneficio después de impuestos sobre el capital» se acerca a la rentabilidad financiera (ROE = beneficio neto / fondos propios). «Ingresos menos gastos variables» es un margen, y el flujo de caja neto mide dinero, no rentabilidad. Truco: económica = BAII / activo; financiera = beneficio neto / fondos propios. Fundamento: Contabilidad y fiscalidad, Tema 14, página 8."
     },
     {
       "sourceQuestion": 43,

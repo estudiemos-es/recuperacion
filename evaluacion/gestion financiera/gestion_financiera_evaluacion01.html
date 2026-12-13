@@ -394,7 +394,7 @@ html{scrollbar-color:var(--nx-violet) transparent}
         <a class="agente-home-link agente-next-link" id="agente-next-exam" href="#" hidden>Siguiente examen ›</a>
       </nav>
       <script>/* Botón «Siguiente examen»: la EVA siguiente de la misma asignatura; desde la última, vuelve a la EVA 01. */
-      (function(){var a=document.getElementById("agente-next-exam"),m=location.pathname.match(/([a-z_]+)_evaluacion(\d+)\.html$/i);if(!a||!m)return;var ult={contabilidad:8,gestion_financiera:7,gestion_rrhh:8,ingles:8,sostenibilidad:8}[m[1]],n=parseInt(m[2],10);if(!ult)return;var s=n<ult?n+1:1,nn=(s<10?"0":"")+s;a.href=m[1]+"_evaluacion"+nn+".html";a.textContent=n<ult?"Siguiente examen · EVA "+nn+" ›":"Volver a EVA 01 ↺";a.hidden=false;})();</script>
+      (function(){var a=document.getElementById("agente-next-exam"),m=location.pathname.match(/([a-z_]+)_evaluacion(\d+)\.html$/i);if(!a||!m)return;var ult={contabilidad:8,gestion_financiera:7,gestion_rrhh:8,ingles:10,sostenibilidad:8}[m[1]],n=parseInt(m[2],10);if(!ult)return;var s=n<ult?n+1:1,nn=(s<10?"0":"")+s;a.href=m[1]+"_evaluacion"+nn+".html";a.textContent=n<ult?"Siguiente examen · EVA "+nn+" ›":"Volver a EVA 01 ↺";a.hidden=false;})();</script>
       <h1>GESTIÓN FINANCIERA - EVALUACIÓN 01</h1>
       <div id="live-stats-container" aria-live="polite">
         <span class="stat-item">Aciertos: <strong id="live-correct" class="stat-correct">0</strong></span>
@@ -475,58 +475,58 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Estar afecto a la actividad de la empresa. Para disfrutar de las ventajas fiscales del leasing, el tema exige que se cumplan a la vez estas condiciones: que los bienes estén afectos a la actividad empresarial, que el contrato incluya la opción de compra al final, que las cuotas sean constantes o progresivas, y un plazo mínimo de 2 años en el leasing mobiliario y de 10 en el inmobiliario. Por eso «2 años de vida útil» confunde el plazo del contrato con la vida del bien, el valor residual del 50 % no es un requisito y el leasing también puede ser inmobiliario. Fundamento: Gestión financiera, Tema 6, página 10."
     },
     {
-      "sourceQuestion": 17,
+      "sourceQuestion": 1045,
       "sourceEvaluation": 1,
       "repeated": false,
-      "topic": 1,
-      "page": 6,
-      "verified": true,
+      "topic": 11,
+      "page": 13,
+      "verified": false,
       "reviewed": true,
-      "question": "¿Cómo se llama el mercado financiero en el cual se prestan dinero entre los bancos a un precio determinado?",
+      "question": "La operación por la que uno o varios accionistas ofrecen en venta sus acciones y el capital social no varía, sólo cambia de manos se denomina:",
       "options": [
-        "Mercado Monetario",
-        "Mercado Interbancario",
-        "Mercado de Deuda Pública",
-        "Mercado de Futuro y Opciones"
+        "OPS",
+        "OPV.",
+        "OPA.",
+        "OPT"
       ],
       "correctAnswer": 1,
-      "explanation": "Explicación: Mercado interbancario. Es el mercado en el que los bancos se prestan dinero entre sí a un precio determinado (el tipo de interés interbancario) para cubrir sus necesidades de liquidez. El tema lo incluye entre los principales mercados financieros junto al monetario, el de capitales, el de divisas, el de futuros y opciones y el de deuda pública anotada. El mercado monetario negocia activos a corto plazo con alta liquidez y poco riesgo, pero no es el mercado de préstamos entre bancos; la deuda pública y los futuros y opciones son mercados de otros productos. Fundamento: Gestión financiera, Tema 1, página 6."
+      "explanation": "Explicación: OPV (oferta pública de venta). En una OPV, uno o varios accionistas ponen a la venta acciones que ya existen: la empresa no recibe dinero nuevo y el capital social no varía, solo cambia de manos (por ejemplo, cuando el Estado vende su participación en una empresa o cuando una empresa sale a bolsa vendiendo acciones de sus socios). La OPS (oferta pública de suscripción) es distinta: se emiten acciones nuevas, el dinero entra en la empresa y el capital aumenta, como en una ampliación de capital. La OPA (oferta pública de adquisición) es lo contrario de vender: alguien ofrece comprar acciones a los accionistas para tomar el control. «OPT» no es una operación bursátil. Nota: el Tema 11 solo cita la OPV y la OPA en su esquema resumen. Fundamento: Gestión financiera, Tema 11, página 13."
     },
     {
-      "sourceQuestion": 31,
+      "sourceQuestion": 1072,
       "sourceEvaluation": 1,
       "repeated": false,
-      "topic": 1,
-      "page": 6,
+      "topic": 12,
+      "page": 5,
+      "verified": false,
+      "reviewed": true,
+      "question": "El índice bursátil principal en Europa es:",
+      "options": [
+        "Dow Jones.",
+        "IBEX 35.",
+        "Eurostoxx 50.",
+        "Nasdaq 100."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Explicación: Eurostoxx 50. Es el índice de referencia de la zona euro: recoge las 50 mayores empresas de los países que usan el euro, por eso se considera el principal índice bursátil europeo, y sobre él se negocian muchos futuros y opciones. El IBEX 35 es el índice de la bolsa española (las 35 empresas más líquidas), es decir, de un solo país. El Dow Jones y el Nasdaq 100 son índices de Estados Unidos: el Dow Jones agrupa 30 grandes empresas industriales y el Nasdaq 100 las mayores tecnológicas. Truco: «Euro» en el nombre = Europa. Nota: el texto extraído de los temas no desarrolla los índices bursátiles; esta explicación se basa en conocimiento general de los mercados. Fundamento: Gestión financiera, Tema 12, página 5."
+    },
+    {
+      "sourceQuestion": 1098,
+      "sourceEvaluation": 1,
+      "repeated": false,
+      "topic": 12,
+      "page": 5,
       "verified": true,
       "reviewed": true,
-      "question": "Los agentes encargados en poner en contacto a ahorradores (unidades económicas exceso)y deudores (unidades económicas con déficit), ¿Cómo se llaman?",
+      "question": "Un producto derivado:",
       "options": [
-        "Instituciones Financieras",
-        "Mercado Financiero",
-        "Instrumentos Financieros",
-        "Intermediarios Financieros"
+        "No depende de ningún otro activo.",
+        "Se liquidan a la firma.",
+        "Normalmente no cotizan en mercados de valores",
+        "Necesita una inversión inicial muy inferior."
       ],
       "correctAnswer": 3,
-      "explanation": "Explicación: Intermediarios financieros. Según el tema, son los que ponen en contacto a las unidades económicas con déficit (necesitan financiación) con las unidades con exceso (ahorradores); por ejemplo, bancos, sociedades de leasing o aseguradoras. Las instituciones financieras velan por el correcto funcionamiento del sistema, los mercados son los mecanismos donde se intercambian los activos y los instrumentos son los contratos (activos o pasivos financieros) que se negocian. Fundamento: Gestión financiera, Tema 1, página 6."
-    },
-    {
-      "sourceQuestion": 32,
-      "sourceEvaluation": 1,
-      "repeated": false,
-      "topic": 1,
-      "page": 6,
-      "verified": true,
-      "reviewed": true,
-      "question": "Dentro del sistema financiero español ¿Cómo se llama el/los ente/s que se encarga de velar por el correcto funcionamiento y estabilidad del sistema financiero?",
-      "options": [
-        "Instituciones Financieras",
-        "Mercado Financiero",
-        "Instrumentos Financieros",
-        "Intermediarios Financieros"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: Instituciones financieras. Son las encargadas de velar por el correcto funcionamiento y la estabilidad del sistema financiero. En España la máxima autoridad es el Gobierno, a través del Ministerio de Economía, y en la UE intervienen instituciones como el ECOFIN o el Banco Central Europeo. No las confundas con los intermediarios, que ponen en contacto a ahorradores y demandantes de fondos, ni con los mercados o los instrumentos financieros. Fundamento: Gestión financiera, Tema 1, página 6."
+      "explanation": "Explicación: Necesita una inversión inicial muy inferior. El Tema 12 dice que en un derivado «la inversión inicial es muy inferior a si tuviésemos que comprar directamente el activo subyacente» (por ejemplo, solo pagas la prima de una opción o la garantía de un futuro), lo que produce el efecto de apalancamiento. Las otras opciones contradicen la definición del tema: un derivado sí depende de otro activo, porque su valor «viene determinado por el valor de un activo, denominado activo subyacente»; no se liquida a la firma, sino en una fecha futura; y el tema indica que «normalmente cotizan en mercados de valores» (aunque algunos son OTC). Clave: poca inversión para controlar mucho subyacente. Fundamento: Gestión financiera, Tema 12, página 5."
     },
     {
       "sourceQuestion": 49,
@@ -583,40 +583,40 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Las respuestas anteriores son correctas. Según el tema, la función principal del sistema financiero es fomentar el ahorro, captarlo y canalizarlo hacia la inversión, y sus otras funciones son facilitar los medios para la gestión de cobros y pagos y proporcionar herramientas para gestionar los riesgos. Cada una de las tres primeras opciones es una de esas funciones, por eso la respuesta completa es la que las reúne todas. Fundamento: Gestión financiera, Tema 1, página 5."
     },
     {
-      "sourceQuestion": 27,
+      "sourceQuestion": 1005,
       "sourceEvaluation": 1,
       "repeated": false,
-      "topic": 1,
-      "page": 8,
+      "topic": 12,
+      "page": 6,
       "verified": true,
       "reviewed": true,
-      "question": "¿Cómo se llama la institución financiera que establece normas para los bancos centrales de los diferentes países, de forma que mantenga la estabilidad de precios?",
+      "question": "Con un contrato de derivados buscamos:",
       "options": [
-        "Banco Central Europeo",
-        "En el estado español la mayor autoridad monetaria es el Banco de España y en segundo lugar, el Banco Europeo",
-        "En el estado español la mayor autoridad es el Banco de España para implantar políticas monetarias en la zona euro",
-        "El Banco de España"
+        "No especular.",
+        "Eliminar todos los riesgos.",
+        "Aumentar volatilidad.",
+        "Reducir volatilidad."
       ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: Banco Central Europeo. Es la institución que preside al resto y establece las normas para los bancos centrales de los distintos países, para mantener la estabilidad de precios. Las demás opciones colocan al Banco de España por encima, pero según el tema este colabora con las instituciones europeas y, en España, ejecuta las funciones del Eurosistema y del BCE: no es la autoridad monetaria de la zona euro. Fundamento: Gestión financiera, Tema 1, página 8."
+      "correctAnswer": 3,
+      "explanation": "Explicación: Reducir volatilidad. El Tema 12 indica que una de las finalidades de los derivados es «reducir la volatilidad del subyacente, asegurando el precio futuro de los activos subyacentes»: es la función de cobertura, como el productor de arroz japonés del origen histórico que fijaba su precio de antemano para no sufrir los cambios del mercado. Aumentar la volatilidad es lo contrario. «No especular» es falso porque los derivados también se usan para especular (el tema lo menciona: se puede ganar o perder mucho). Y no eliminan todos los riesgos: tienen sus propios riesgos (de contraparte, de mercado, de liquidez). Idea clave: cobertura = asegurar el precio para no depender de los vaivenes. Fundamento: Gestión financiera, Tema 12, página 6."
     },
     {
-      "sourceQuestion": 10,
+      "sourceQuestion": 1081,
       "sourceEvaluation": 1,
       "repeated": false,
-      "topic": 1,
-      "page": 9,
+      "topic": 12,
+      "page": 7,
       "verified": true,
       "reviewed": true,
-      "question": "¿Cuál es la principal función del Banco de España?",
+      "question": "De estos derivados cual pertenece a un mercado OTC:",
       "options": [
-        "Emitir euros",
-        "Supervisar las entidades de crédito en España",
-        "Asegurar depósitos hasta 100.000 €",
-        "Administrar el comercio internacional"
+        "Forwards.",
+        "Opciones.",
+        "Futuros.",
+        "Ninguno de los anteriores."
       ],
-      "correctAnswer": 1,
-      "explanation": "Explicación: Supervisar las entidades de crédito en España. Además, el Banco de España colabora con las instituciones europeas (ejecuta en España las funciones del Eurosistema y del BCE), colabora con el Tesoro en la emisión de deuda y gestiona la CIRBE (Central de Información de Riesgos). Garantizar los depósitos hasta 100.000 € es función del Fondo de Garantía de Depósitos, y la emisión del euro se rige por el Eurosistema, no es su función principal. Fundamento: Gestión financiera, Tema 1, página 9."
+      "correctAnswer": 0,
+      "explanation": "Explicación: Forwards. El Tema 12 clasifica los derivados según el mercado: en los mercados no organizados (OTC) se negocian, por ejemplo, «los swaps y los forwards», contratos a medida entre dos partes, flexibles pero con más riesgo de crédito; en los mercados organizados se negocian los «futuros financieros y opciones financieras», contratos estandarizados con cámara de compensación. Por eso opciones y futuros no son OTC, y como sí hay una respuesta correcta, «ninguno» es falso. Truco: si se puede hacer «a medida» (fecha e importe libres), es OTC; si está estandarizado y cotiza, es mercado organizado. Fundamento: Gestión financiera, Tema 12, página 7."
     },
     {
       "sourceQuestion": 21,
@@ -709,40 +709,40 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Toda la financiación interna son fondos propios. La financiación interna (autofinanciación) procede de la propia actividad de la empresa: reservas, amortizaciones y provisiones, y no se devuelve a nadie, por lo que siempre es financiación propia. Pero no todos los fondos propios son internos: el capital también es propio, pero lo aportan los socios desde fuera. Por eso el capital no es componente de la financiación interna, y los préstamos son financiación ajena. Fundamento: Gestión financiera, Tema 2, página 10."
     },
     {
-      "sourceQuestion": 9,
+      "sourceQuestion": 1090,
       "sourceEvaluation": 1,
       "repeated": false,
-      "topic": 2,
-      "page": 5,
+      "topic": 12,
+      "page": 7,
       "verified": true,
       "reviewed": true,
-      "question": "¿Cómo se llama “ estudia la capacidad que va a tener la empresa para devolver sus deudas a corto plazo (liquidez), y las deudas a largo plazo (solvencia)”?",
+      "question": "Un mercado OTC:",
       "options": [
-        "Función del análisis financiero",
-        "Función logística",
-        "Función de aprovisionamiento",
-        "Función de análisis de RRHH"
+        "Es un mercado sin regulación.",
+        "Es un mercado de materias primas.",
+        "Es un mercado solo para futuros.",
+        "Es un mercado estandarizado."
       ],
       "correctAnswer": 0,
-      "explanation": "Explicación: Función del análisis financiero. El tema la define literalmente: el análisis financiero estudia la capacidad de la empresa para devolver sus deudas a corto plazo (liquidez) y a largo plazo (solvencia), y con ello determina su equilibrio financiero. Las funciones logística, de aprovisionamiento o de recursos humanos son áreas de la empresa que no se ocupan de la capacidad de pago. Fundamento: Gestión financiera, Tema 2, página 5."
+      "explanation": "Explicación: Es un mercado sin regulación. El Tema 12 explica que en los mercados no organizados u OTC (over the counter) los inversores «usan un mercado sin regulación donde realizan de forma bilateral y a medida sus transacciones»: no hay contratos estandarizados y cada operación se ajusta a lo que pactan las partes (como los forwards y los swaps). Por eso es falso que sea un mercado estandarizado: eso define a los mercados organizados. No es un mercado de materias primas (en él se negocian también tipos de interés y divisas), y en él no se negocian futuros, sino forwards: los futuros van a mercados organizados como el MEFF. Clave: OTC = sin regulación, a medida y entre dos partes. Fundamento: Gestión financiera, Tema 12, página 7."
     },
     {
-      "sourceQuestion": 13,
+      "sourceQuestion": 1101,
       "sourceEvaluation": 1,
       "repeated": false,
-      "topic": 2,
-      "page": 8,
+      "topic": 12,
+      "page": 9,
       "verified": true,
       "reviewed": true,
-      "question": "¿Qué es el ratio de disponibilidad?",
+      "question": "El mercado oficial de futuros y opciones en España es:",
       "options": [
-        "Relación entre el dinero en efectivo y el pasivo corriente",
-        "Relación entre el activo corriente y el pasivo corriente",
-        "Relación entre el patrimonio neto y el pasivo total",
-        "Relación entre el activo fijo y el pasivo a largo plazo"
+        "MEFF.",
+        "OTC.",
+        "MOFO.",
+        "CBOT."
       ],
       "correctAnswer": 0,
-      "explanation": "Explicación: Relación entre el dinero en efectivo (disponible) y el pasivo corriente. El ratio de disponibilidad es Disponible / Pasivo corriente y mide la capacidad de pagar las deudas a corto plazo solo con la tesorería, en el muy corto plazo. En el caso práctico del tema: 200 / 420 = 0,48. Activo corriente / pasivo corriente es el ratio de liquidez, y patrimonio neto / pasivo y activo fijo / pasivo a largo plazo son relaciones de largo plazo (autonomía y estructura), no de disponibilidad. Fundamento: Gestión financiera, Tema 2, página 8."
+      "explanation": "Explicación: MEFF. El Tema 12 indica que «el mercado oficial de futuros en España es el MEFF (Mercado organizado oficial de Opciones y Futuros Financieros en España)», que además liquida diariamente las posiciones calculando beneficios y pérdidas. OTC no es un mercado concreto: es el nombre genérico de los mercados no organizados y sin regulación, justo lo contrario de un mercado oficial. El CBOT (Chicago Board of Trade) es el mercado de futuros más antiguo e importante del mundo, pero está en Estados Unidos. «MOFO» no existe. Truco: MEFF = Mercado Español de Futuros Financieros. Fundamento: Gestión financiera, Tema 12, página 9."
     },
     {
       "sourceQuestion": 22,
@@ -763,22 +763,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: El balance y la cuenta de resultados (pérdidas y ganancias). Son los dos estados financieros básicos: el balance muestra lo que la empresa tiene y debe en una fecha (activo, pasivo y patrimonio neto) y la cuenta de resultados recoge el beneficio o la pérdida del periodo. El tema añade como estados fundamentales el de flujos de efectivo y el de cambios en el patrimonio neto. En cambio, el fondo de maniobra y los ratios no son estados financieros, sino indicadores que se calculan a partir de ellos, y las deudas financieras son solo una partida del balance. Fundamento: Gestión financiera, Tema 2, página 5."
     },
     {
-      "sourceQuestion": 29,
+      "sourceQuestion": 1066,
       "sourceEvaluation": 1,
       "repeated": false,
-      "topic": 2,
-      "page": 8,
-      "verified": false,
+      "topic": 12,
+      "page": 10,
+      "verified": true,
       "reviewed": true,
-      "question": "Si una empresa arroja los siguientes datos: activo no corriente = 1.800; existencias = 200; realizable = 600; disponible = 400; patrimonio neto = 2.000; pasivo no corriente = 600, y pasivo corriente = 400, ¿cuál sería el ratio de solvencia y su significado?",
+      "question": "La prima en una opción supone:",
       "options": [
-        "El ratio de solvencia sería 2,5 , lo que significa que la empresa va a generar suficientes recursos para hacer frente a las deudas.",
-        "El ratio de solvencia sería 3, lo que significa que la empresa genera 3 veces más de lo que tiene que devolver.",
-        "El ratio de solvencia 7.5, lo que significa que la empresa tiene fondos suficientes para hacer frente a las deudas a corto plazo.",
-        "El ratio es 0.9, lo que significa que la empresa no genera lo suficiente para lo que tiene que devolver."
+        "Obligatoriedad de compra.",
+        "Fijar el precio de mercado al vencimiento.",
+        "Garantía de la operación.",
+        "Derecho de compra."
       ],
-      "correctAnswer": 1,
-      "explanation": "Explicación: El ratio de solvencia sería 3, lo que significa que la empresa tiene 3 veces más activo que deudas. El ratio de garantía o solvencia es Activo total / Pasivo total (exigible). Activo = 1.800 + 200 + 600 + 400 = 3.000; pasivo = 600 + 400 = 1.000 (el patrimonio neto no se incluye porque no es deuda); 3.000 / 1.000 = 3, muy por encima del mínimo de 1,5 que maneja el tema. 2,5 y 0,9 son cálculos erróneos, y 7,5 no sale de los datos; además, ese ratio hablaría del corto plazo, que es la liquidez, no la solvencia. Fundamento: Gestión financiera, Tema 2, página 8."
+      "correctAnswer": 3,
+      "explanation": "Explicación: Derecho de compra. El Tema 12 explica que una opción da «el derecho a comprar o vender un activo subyacente a un precio pactado» y que «se articula mediante el pago de una prima por parte del comprador por el derecho, mientras que el vendedor recibe la prima y asume una obligación». Así que la prima es el precio que pagas por tener el derecho (en una call, el de comprar). Quien paga la prima no está obligado a comprar: puede ejercer o no; el obligado es el vendedor de la opción. La prima no fija el precio de mercado al vencimiento (lo fija el mercado) ni es una garantía de la operación. Clave: prima = lo que cuesta el derecho, no una obligación. Fundamento: Gestión financiera, Tema 12, página 10."
     },
     {
       "sourceQuestion": 72,
@@ -799,22 +799,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Liquidez. El tema define la liquidez como la capacidad de convertir los activos en dinero para pagar las deudas a corto plazo, es decir, para hacer frente a los pagos. La tesorería es el dinero disponible (una partida, no una capacidad), el fondo de maniobra es el colchón entre activo y pasivo corrientes, y el endeudamiento mide la proporción de deudas. Ojo: el tema reserva el término solvencia para la capacidad de pagar las deudas a largo plazo. Fundamento: Gestión financiera, Tema 2, página 5."
     },
     {
-      "sourceQuestion": 11,
+      "sourceQuestion": 1073,
       "sourceEvaluation": 1,
       "repeated": false,
-      "topic": 2,
-      "page": 7,
-      "verified": false,
+      "topic": 12,
+      "page": 11,
+      "verified": true,
       "reviewed": true,
-      "question": "Si tengo una Pasivo corriente de 50.000 € y un Activo Corriente de 20.000 ¿Cuál sería su Fondo de Maniobra?",
+      "question": "Que derivado financiero se sustenta en el intercambio de flujos financieros:",
       "options": [
-        "Tiene un fondo de maniobra positivo de 30.000 € por lo que a priori la empresa no tiene problemas para hacer frente a sus deudas.",
-        "Tiene un fondo de maniobra negativo de 30.000 € por lo que la empresa a corto plazo no tendrá capacidad suficiente para hacer frente a sus deudas.",
-        "Tiene un fondo de maniobra positivo de 50.000€ ya que el Fondo de maniobra es igual al Pasivo Circulante.",
-        "El Fondo de maniobra sería de 70.000€, y es positivo"
+        "IRS.",
+        "FORWARDS.",
+        "OPCIONES.",
+        "FUTUROS."
       ],
-      "correctAnswer": 1,
-      "explanation": "Explicación: Fondo de maniobra negativo de 30.000 €, así que a corto plazo la empresa no tendrá capacidad suficiente para pagar sus deudas. FM = Activo corriente – Pasivo corriente = 20.000 – 50.000 = –30.000 €. Cuando AC < PC, el FM es negativo: no hay colchón de seguridad y la empresa está en situación de suspensión de pagos. Las otras opciones cambian el signo, igualan el FM al pasivo o suman en vez de restar. Fundamento: Gestión financiera, Tema 2, página 7."
+      "correctAnswer": 0,
+      "explanation": "Explicación: IRS. El Tema 12 define el swap como el derivado en el que «dos partes acuerdan el intercambio (swap en inglés es intercambio) de dos flujos financieros (ingresos y pagos) sobre un nominal fijado en un tiempo definido», y el IRS (interest rate swap) es el de tipos de interés: una parte paga un interés fijo y recibe de la otra un interés variable referenciado a un índice como el Euribor. Los forwards, los futuros y las opciones no consisten en intercambiar flujos periódicos: son acuerdos o derechos para comprar o vender un activo en el futuro a un precio pactado. Dato del tema: los swaps son casi el 80 % del mercado mundial de derivados. Fundamento: Gestión financiera, Tema 12, página 11."
     },
     {
       "sourceQuestion": 34,
@@ -835,22 +835,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Un colchón de seguridad. El fondo de maniobra (AC – PC) es la parte del activo corriente que queda tras cubrir las deudas a corto plazo: un margen para pagar las deudas inmediatas sin dificultad y seguir invirtiendo. Lo que se renuncia al tomar una decisión es el coste de oportunidad, la liquidez es la capacidad de convertir activos en dinero y el ahorro para crecer es la autofinanciación. Fundamento: Gestión financiera, Tema 2, página 7."
     },
     {
-      "sourceQuestion": 16,
+      "sourceQuestion": 1092,
       "sourceEvaluation": 1,
       "repeated": false,
-      "topic": 2,
-      "page": 7,
+      "topic": 12,
+      "page": 12,
       "verified": true,
       "reviewed": true,
-      "question": "Si el activo corriente es superior al pasivo corriente ¿Qué significa?",
+      "question": "El punto de equilibrio en un warrant depende de:",
       "options": [
-        "Fondo de maniobra es negativo",
-        "Con total seguridad, tenemos fondos suficiente para hacer frente toda la deudas L/P",
-        "Fondo de maniobra es positivo",
-        "Que la empresa invirtió mucho dinero en ANC (activo no corriente) y que no podrá asumir las deudas ya que se encuentra en insolvencia y pronto en quiebra."
+        "El interés.",
+        "La prima.",
+        "La ratio y la prima.",
+        "La fecha de liquidación."
       ],
       "correctAnswer": 2,
-      "explanation": "Explicación: El fondo de maniobra es positivo. Si AC > PC, FM = AC – PC > 0: la empresa tiene un colchón para hacer frente a sus deudas a corto plazo. No garantiza «con total seguridad» las deudas a largo plazo, porque eso depende de la solvencia, y tampoco indica insolvencia ni quiebra (eso se asocia a un FM negativo). En el caso práctico del tema, AC = 575 y PC = 420, así que FM = 155 > 0. Fundamento: Gestión financiera, Tema 2, página 7."
+      "explanation": "Explicación: La ratio y la prima. El Tema 12 da la fórmula del punto de equilibrio (break even) de un warrant: precio de ejercicio + (prima pagada / ratio). En el ejemplo del tema: 9 € + (0,5 € / 0,5) = 9 + 1 = 10 €; por encima de ese precio del subyacente, el warrant empieza a dar beneficio. La ratio es el porcentaje de subyacente que te da derecho a comprar o vender cada warrant. Por eso no depende solo de la prima: la prima se reparte según la ratio. El interés y la fecha de liquidación no aparecen en la fórmula. Truco: en el warrant, a lo que pagas (prima) le aplicas cuánto subyacente controlas (ratio). Fundamento: Gestión financiera, Tema 12, página 12."
     },
     {
       "sourceQuestion": 76,
@@ -961,22 +961,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Como toda disposición dineraria realizada por la Administración General del Estado, las entidades de la administración local o la administración de las comunidades autónomas, a favor de personas públicas o privadas. Las dos palabras clave son «dineraria» y «públicas o privadas»: las otras opciones quitan «dineraria» o limitan los beneficiarios a personas públicas. Además, la subvención es a fondo perdido: no se devuelve si se cumplen las condiciones. Fundamento: Gestión financiera, Tema 3, página 5."
     },
     {
-      "sourceQuestion": 48,
+      "sourceQuestion": 1050,
       "sourceEvaluation": 1,
       "repeated": false,
-      "topic": 3,
-      "page": 6,
+      "topic": 13,
+      "page": 5,
       "verified": true,
       "reviewed": true,
-      "question": "¿Cuáles son las fases en un proceso de subvención?",
+      "question": "Criterios de valorización:",
       "options": [
-        "Publicación, presentación, resolución, concesión y registro.",
-        "Publicación, presentación, resolución, concesión y justificación del cumplimiento del objeto.",
-        "Publicación, presentación, resolución, concesión y reintegro.",
-        "Publicación y presentación de solicitud"
+        "Liquidez, rentabilidad y riesgo.",
+        "Liquidez, rentabilidad y tiempo.",
+        "Interés, rentabilidad y riesgo.",
+        "Liquidez, interés y riesgo."
       ],
-      "correctAnswer": 1,
-      "explanation": "Explicación: Publicación, presentación, resolución, concesión y justificación del cumplimiento del objeto. Son las cinco fases que recoge el tema: publicación de la subvención (bases), presentación de la solicitud, resolución de las solicitudes, concesión y, por último, justificación de que se cumplió la finalidad. El registro y el reintegro no son fases del proceso (el reintegro solo procede si se incumplen las condiciones), y la última opción solo incluye dos fases. Fundamento: Gestión financiera, Tema 3, página 6."
+      "correctAnswer": 0,
+      "explanation": "Explicación: Liquidez, rentabilidad y riesgo. Son los tres criterios para valorar una inversión según el Tema 13 (y, en general, cualquier activo financiero según el Tema 1): la rentabilidad (lo que se gana), la liquidez (lo rápido que se recupera el dinero) y el riesgo (la posibilidad de no obtener lo previsto, que aumenta cuanto más dura el proyecto). El Tema 1 añade cómo se relacionan: a más riesgo, más rentabilidad exigida; y a más liquidez, menos rentabilidad. El tiempo y el interés no son criterios en sí mismos: el tiempo influye en la liquidez y en el riesgo, y el interés es una forma de medir la rentabilidad. Truco: las tres patas de cualquier inversión. Fundamento: Gestión financiera, Tema 13, página 5."
     },
     {
       "sourceQuestion": 62,

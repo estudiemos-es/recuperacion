@@ -394,7 +394,7 @@ html{scrollbar-color:var(--nx-violet) transparent}
         <a class="agente-home-link agente-next-link" id="agente-next-exam" href="#" hidden>Siguiente examen ›</a>
       </nav>
       <script>/* Botón «Siguiente examen»: la EVA siguiente de la misma asignatura; desde la última, vuelve a la EVA 01. */
-      (function(){var a=document.getElementById("agente-next-exam"),m=location.pathname.match(/([a-z_]+)_evaluacion(\d+)\.html$/i);if(!a||!m)return;var ult={contabilidad:8,gestion_financiera:7,gestion_rrhh:8,ingles:8,sostenibilidad:8}[m[1]],n=parseInt(m[2],10);if(!ult)return;var s=n<ult?n+1:1,nn=(s<10?"0":"")+s;a.href=m[1]+"_evaluacion"+nn+".html";a.textContent=n<ult?"Siguiente examen · EVA "+nn+" ›":"Volver a EVA 01 ↺";a.hidden=false;})();</script>
+      (function(){var a=document.getElementById("agente-next-exam"),m=location.pathname.match(/([a-z_]+)_evaluacion(\d+)\.html$/i);if(!a||!m)return;var ult={contabilidad:8,gestion_financiera:7,gestion_rrhh:8,ingles:10,sostenibilidad:8}[m[1]],n=parseInt(m[2],10);if(!ult)return;var s=n<ult?n+1:1,nn=(s<10?"0":"")+s;a.href=m[1]+"_evaluacion"+nn+".html";a.textContent=n<ult?"Siguiente examen · EVA "+nn+" ›":"Volver a EVA 01 ↺";a.hidden=false;})();</script>
       <h1>GESTIÓN FINANCIERA - EVALUACIÓN 06</h1>
       <div id="live-stats-container" aria-live="polite">
         <span class="stat-item">Aciertos: <strong id="live-correct" class="stat-correct">0</strong></span>
@@ -457,544 +457,544 @@ html{scrollbar-color:var(--nx-violet) transparent}
   "title": "GESTIÓN FINANCIERA - EVALUACIÓN 06",
   "items": [
     {
-      "sourceQuestion": 1045,
+      "sourceQuestion": 17,
       "sourceEvaluation": 6,
       "repeated": false,
-      "topic": 11,
-      "page": 13,
-      "verified": false,
+      "topic": 1,
+      "page": 6,
+      "verified": true,
       "reviewed": true,
-      "question": "La operación por la que uno o varios accionistas ofrecen en venta sus acciones y el capital social no varía, sólo cambia de manos se denomina:",
+      "question": "¿Cómo se llama el mercado financiero en el cual se prestan dinero entre los bancos a un precio determinado?",
       "options": [
-        "OPS",
-        "OPV.",
-        "OPA.",
-        "OPT"
+        "Mercado Monetario",
+        "Mercado Interbancario",
+        "Mercado de Deuda Pública",
+        "Mercado de Futuro y Opciones"
       ],
       "correctAnswer": 1,
-      "explanation": "Explicación: OPV (oferta pública de venta). En una OPV, uno o varios accionistas ponen a la venta acciones que ya existen: la empresa no recibe dinero nuevo y el capital social no varía, solo cambia de manos (por ejemplo, cuando el Estado vende su participación en una empresa o cuando una empresa sale a bolsa vendiendo acciones de sus socios). La OPS (oferta pública de suscripción) es distinta: se emiten acciones nuevas, el dinero entra en la empresa y el capital aumenta, como en una ampliación de capital. La OPA (oferta pública de adquisición) es lo contrario de vender: alguien ofrece comprar acciones a los accionistas para tomar el control. «OPT» no es una operación bursátil. Nota: el Tema 11 solo cita la OPV y la OPA en su esquema resumen. Fundamento: Gestión financiera, Tema 11, página 13."
+      "explanation": "Explicación: Mercado interbancario. Es el mercado en el que los bancos se prestan dinero entre sí a un precio determinado (el tipo de interés interbancario) para cubrir sus necesidades de liquidez. El tema lo incluye entre los principales mercados financieros junto al monetario, el de capitales, el de divisas, el de futuros y opciones y el de deuda pública anotada. El mercado monetario negocia activos a corto plazo con alta liquidez y poco riesgo, pero no es el mercado de préstamos entre bancos; la deuda pública y los futuros y opciones son mercados de otros productos. Fundamento: Gestión financiera, Tema 1, página 6."
     },
     {
-      "sourceQuestion": 1072,
+      "sourceQuestion": 31,
       "sourceEvaluation": 6,
       "repeated": false,
-      "topic": 12,
-      "page": 5,
-      "verified": false,
-      "reviewed": true,
-      "question": "El índice bursátil principal en Europa es:",
-      "options": [
-        "Dow Jones.",
-        "IBEX 35.",
-        "Eurostoxx 50.",
-        "Nasdaq 100."
-      ],
-      "correctAnswer": 2,
-      "explanation": "Explicación: Eurostoxx 50. Es el índice de referencia de la zona euro: recoge las 50 mayores empresas de los países que usan el euro, por eso se considera el principal índice bursátil europeo, y sobre él se negocian muchos futuros y opciones. El IBEX 35 es el índice de la bolsa española (las 35 empresas más líquidas), es decir, de un solo país. El Dow Jones y el Nasdaq 100 son índices de Estados Unidos: el Dow Jones agrupa 30 grandes empresas industriales y el Nasdaq 100 las mayores tecnológicas. Truco: «Euro» en el nombre = Europa. Nota: el texto extraído de los temas no desarrolla los índices bursátiles; esta explicación se basa en conocimiento general de los mercados. Fundamento: Gestión financiera, Tema 12, página 5."
-    },
-    {
-      "sourceQuestion": 1098,
-      "sourceEvaluation": 6,
-      "repeated": false,
-      "topic": 12,
-      "page": 5,
-      "verified": true,
-      "reviewed": true,
-      "question": "Un producto derivado:",
-      "options": [
-        "No depende de ningún otro activo.",
-        "Se liquidan a la firma.",
-        "Normalmente no cotizan en mercados de valores",
-        "Necesita una inversión inicial muy inferior."
-      ],
-      "correctAnswer": 3,
-      "explanation": "Explicación: Necesita una inversión inicial muy inferior. El Tema 12 dice que en un derivado «la inversión inicial es muy inferior a si tuviésemos que comprar directamente el activo subyacente» (por ejemplo, solo pagas la prima de una opción o la garantía de un futuro), lo que produce el efecto de apalancamiento. Las otras opciones contradicen la definición del tema: un derivado sí depende de otro activo, porque su valor «viene determinado por el valor de un activo, denominado activo subyacente»; no se liquida a la firma, sino en una fecha futura; y el tema indica que «normalmente cotizan en mercados de valores» (aunque algunos son OTC). Clave: poca inversión para controlar mucho subyacente. Fundamento: Gestión financiera, Tema 12, página 5."
-    },
-    {
-      "sourceQuestion": 1005,
-      "sourceEvaluation": 6,
-      "repeated": false,
-      "topic": 12,
+      "topic": 1,
       "page": 6,
       "verified": true,
       "reviewed": true,
-      "question": "Con un contrato de derivados buscamos:",
+      "question": "Los agentes encargados en poner en contacto a ahorradores (unidades económicas exceso)y deudores (unidades económicas con déficit), ¿Cómo se llaman?",
       "options": [
-        "No especular.",
-        "Eliminar todos los riesgos.",
-        "Aumentar volatilidad.",
-        "Reducir volatilidad."
+        "Instituciones Financieras",
+        "Mercado Financiero",
+        "Instrumentos Financieros",
+        "Intermediarios Financieros"
       ],
       "correctAnswer": 3,
-      "explanation": "Explicación: Reducir volatilidad. El Tema 12 indica que una de las finalidades de los derivados es «reducir la volatilidad del subyacente, asegurando el precio futuro de los activos subyacentes»: es la función de cobertura, como el productor de arroz japonés del origen histórico que fijaba su precio de antemano para no sufrir los cambios del mercado. Aumentar la volatilidad es lo contrario. «No especular» es falso porque los derivados también se usan para especular (el tema lo menciona: se puede ganar o perder mucho). Y no eliminan todos los riesgos: tienen sus propios riesgos (de contraparte, de mercado, de liquidez). Idea clave: cobertura = asegurar el precio para no depender de los vaivenes. Fundamento: Gestión financiera, Tema 12, página 6."
+      "explanation": "Explicación: Intermediarios financieros. Según el tema, son los que ponen en contacto a las unidades económicas con déficit (necesitan financiación) con las unidades con exceso (ahorradores); por ejemplo, bancos, sociedades de leasing o aseguradoras. Las instituciones financieras velan por el correcto funcionamiento del sistema, los mercados son los mecanismos donde se intercambian los activos y los instrumentos son los contratos (activos o pasivos financieros) que se negocian. Fundamento: Gestión financiera, Tema 1, página 6."
     },
     {
-      "sourceQuestion": 1081,
+      "sourceQuestion": 32,
       "sourceEvaluation": 6,
       "repeated": false,
-      "topic": 12,
-      "page": 7,
+      "topic": 1,
+      "page": 6,
       "verified": true,
       "reviewed": true,
-      "question": "De estos derivados cual pertenece a un mercado OTC:",
+      "question": "Dentro del sistema financiero español ¿Cómo se llama el/los ente/s que se encarga de velar por el correcto funcionamiento y estabilidad del sistema financiero?",
       "options": [
-        "Forwards.",
-        "Opciones.",
-        "Futuros.",
-        "Ninguno de los anteriores."
+        "Instituciones Financieras",
+        "Mercado Financiero",
+        "Instrumentos Financieros",
+        "Intermediarios Financieros"
       ],
       "correctAnswer": 0,
-      "explanation": "Explicación: Forwards. El Tema 12 clasifica los derivados según el mercado: en los mercados no organizados (OTC) se negocian, por ejemplo, «los swaps y los forwards», contratos a medida entre dos partes, flexibles pero con más riesgo de crédito; en los mercados organizados se negocian los «futuros financieros y opciones financieras», contratos estandarizados con cámara de compensación. Por eso opciones y futuros no son OTC, y como sí hay una respuesta correcta, «ninguno» es falso. Truco: si se puede hacer «a medida» (fecha e importe libres), es OTC; si está estandarizado y cotiza, es mercado organizado. Fundamento: Gestión financiera, Tema 12, página 7."
+      "explanation": "Explicación: Instituciones financieras. Son las encargadas de velar por el correcto funcionamiento y la estabilidad del sistema financiero. En España la máxima autoridad es el Gobierno, a través del Ministerio de Economía, y en la UE intervienen instituciones como el ECOFIN o el Banco Central Europeo. No las confundas con los intermediarios, que ponen en contacto a ahorradores y demandantes de fondos, ni con los mercados o los instrumentos financieros. Fundamento: Gestión financiera, Tema 1, página 6."
     },
     {
-      "sourceQuestion": 1090,
+      "sourceQuestion": 27,
       "sourceEvaluation": 6,
       "repeated": false,
-      "topic": 12,
-      "page": 7,
-      "verified": true,
-      "reviewed": true,
-      "question": "Un mercado OTC:",
-      "options": [
-        "Es un mercado sin regulación.",
-        "Es un mercado de materias primas.",
-        "Es un mercado solo para futuros.",
-        "Es un mercado estandarizado."
-      ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: Es un mercado sin regulación. El Tema 12 explica que en los mercados no organizados u OTC (over the counter) los inversores «usan un mercado sin regulación donde realizan de forma bilateral y a medida sus transacciones»: no hay contratos estandarizados y cada operación se ajusta a lo que pactan las partes (como los forwards y los swaps). Por eso es falso que sea un mercado estandarizado: eso define a los mercados organizados. No es un mercado de materias primas (en él se negocian también tipos de interés y divisas), y en él no se negocian futuros, sino forwards: los futuros van a mercados organizados como el MEFF. Clave: OTC = sin regulación, a medida y entre dos partes. Fundamento: Gestión financiera, Tema 12, página 7."
-    },
-    {
-      "sourceQuestion": 1011,
-      "sourceEvaluation": 6,
-      "repeated": false,
-      "topic": 12,
+      "topic": 1,
       "page": 8,
       "verified": true,
       "reviewed": true,
-      "question": "¿Cuál de estos productos se negocian en mercados no regulados (OTC)?",
+      "question": "¿Cómo se llama la institución financiera que establece normas para los bancos centrales de los diferentes países, de forma que mantenga la estabilidad de precios?",
       "options": [
-        "Forwards",
-        "Futuros",
-        "Opciones",
-        "Warrants"
+        "Banco Central Europeo",
+        "En el estado español la mayor autoridad monetaria es el Banco de España y en segundo lugar, el Banco Europeo",
+        "En el estado español la mayor autoridad es el Banco de España para implantar políticas monetarias en la zona euro",
+        "El Banco de España"
       ],
       "correctAnswer": 0,
-      "explanation": "Explicación: Forwards. El Tema 12 explica que los forwards «se negocian en mercados OTC (over the counter)», que carecen de regulación: no hay nada estandarizado, son contratos a medida en los que las partes fijan la fecha y el importe, y esa flexibilidad es su gran ventaja. Lo mismo ocurre con los swaps. En cambio, los futuros y las opciones financieras se negocian en mercados organizados (regulados, con contratos estandarizados y una cámara de compensación), y los warrants también cotizan en mercados oficiales. Truco: OTC = «sobre el mostrador», a medida entre dos partes; forwards y swaps son OTC; futuros y opciones van a mercados organizados. Fundamento: Gestión financiera, Tema 12, página 8."
+      "explanation": "Explicación: Banco Central Europeo. Es la institución que preside al resto y establece las normas para los bancos centrales de los distintos países, para mantener la estabilidad de precios. Las demás opciones colocan al Banco de España por encima, pero según el tema este colabora con las instituciones europeas y, en España, ejecuta las funciones del Eurosistema y del BCE: no es la autoridad monetaria de la zona euro. Fundamento: Gestión financiera, Tema 1, página 8."
     },
     {
-      "sourceQuestion": 1020,
+      "sourceQuestion": 10,
       "sourceEvaluation": 6,
       "repeated": false,
-      "topic": 12,
-      "page": 6,
-      "verified": true,
-      "reviewed": true,
-      "question": "¿Cuál de estos riesgos es un riesgo asociado a un derivado financiero?",
-      "options": [
-        "Riesgo legal",
-        "Riesgo reputacional",
-        "Riesgo subyacente",
-        "Riesgo mecánico"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: Riesgo legal. El Tema 12 enumera los riesgos de los derivados: operativo (fallos en sistemas de información y control interno), legal («cuando el contrato no sea ejecutable o exigible en los términos previstos» o un cambio normativo lo impida), de crédito (que la contraparte no pague), de liquidez (no poder deshacer la posición), de sistema (fallos en los sistemas de pago y compensación) y de mercado (variaciones del precio del subyacente). El riesgo reputacional no aparece en la lista. «Riesgo subyacente» no es el nombre de un riesgo: el subyacente es el activo del que depende el derivado (su variación de precio es el riesgo de mercado). «Riesgo mecánico» no existe en este contexto. Fundamento: Gestión financiera, Tema 12, página 6."
-    },
-    {
-      "sourceQuestion": 1101,
-      "sourceEvaluation": 6,
-      "repeated": false,
-      "topic": 12,
+      "topic": 1,
       "page": 9,
       "verified": true,
       "reviewed": true,
-      "question": "El mercado oficial de futuros y opciones en España es:",
+      "question": "¿Cuál es la principal función del Banco de España?",
       "options": [
-        "MEFF.",
-        "OTC.",
-        "MOFO.",
-        "CBOT."
+        "Emitir euros",
+        "Supervisar las entidades de crédito en España",
+        "Asegurar depósitos hasta 100.000 €",
+        "Administrar el comercio internacional"
       ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: MEFF. El Tema 12 indica que «el mercado oficial de futuros en España es el MEFF (Mercado organizado oficial de Opciones y Futuros Financieros en España)», que además liquida diariamente las posiciones calculando beneficios y pérdidas. OTC no es un mercado concreto: es el nombre genérico de los mercados no organizados y sin regulación, justo lo contrario de un mercado oficial. El CBOT (Chicago Board of Trade) es el mercado de futuros más antiguo e importante del mundo, pero está en Estados Unidos. «MOFO» no existe. Truco: MEFF = Mercado Español de Futuros Financieros. Fundamento: Gestión financiera, Tema 12, página 9."
+      "correctAnswer": 1,
+      "explanation": "Explicación: Supervisar las entidades de crédito en España. Además, el Banco de España colabora con las instituciones europeas (ejecuta en España las funciones del Eurosistema y del BCE), colabora con el Tesoro en la emisión de deuda y gestiona la CIRBE (Central de Información de Riesgos). Garantizar los depósitos hasta 100.000 € es función del Fondo de Garantía de Depósitos, y la emisión del euro se rige por el Eurosistema, no es su función principal. Fundamento: Gestión financiera, Tema 1, página 9."
     },
     {
-      "sourceQuestion": 1066,
+      "sourceQuestion": 9,
       "sourceEvaluation": 6,
       "repeated": false,
-      "topic": 12,
-      "page": 10,
-      "verified": true,
-      "reviewed": true,
-      "question": "La prima en una opción supone:",
-      "options": [
-        "Obligatoriedad de compra.",
-        "Fijar el precio de mercado al vencimiento.",
-        "Garantía de la operación.",
-        "Derecho de compra."
-      ],
-      "correctAnswer": 3,
-      "explanation": "Explicación: Derecho de compra. El Tema 12 explica que una opción da «el derecho a comprar o vender un activo subyacente a un precio pactado» y que «se articula mediante el pago de una prima por parte del comprador por el derecho, mientras que el vendedor recibe la prima y asume una obligación». Así que la prima es el precio que pagas por tener el derecho (en una call, el de comprar). Quien paga la prima no está obligado a comprar: puede ejercer o no; el obligado es el vendedor de la opción. La prima no fija el precio de mercado al vencimiento (lo fija el mercado) ni es una garantía de la operación. Clave: prima = lo que cuesta el derecho, no una obligación. Fundamento: Gestión financiera, Tema 12, página 10."
-    },
-    {
-      "sourceQuestion": 1073,
-      "sourceEvaluation": 6,
-      "repeated": false,
-      "topic": 12,
-      "page": 11,
-      "verified": true,
-      "reviewed": true,
-      "question": "Que derivado financiero se sustenta en el intercambio de flujos financieros:",
-      "options": [
-        "IRS.",
-        "FORWARDS.",
-        "OPCIONES.",
-        "FUTUROS."
-      ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: IRS. El Tema 12 define el swap como el derivado en el que «dos partes acuerdan el intercambio (swap en inglés es intercambio) de dos flujos financieros (ingresos y pagos) sobre un nominal fijado en un tiempo definido», y el IRS (interest rate swap) es el de tipos de interés: una parte paga un interés fijo y recibe de la otra un interés variable referenciado a un índice como el Euribor. Los forwards, los futuros y las opciones no consisten en intercambiar flujos periódicos: son acuerdos o derechos para comprar o vender un activo en el futuro a un precio pactado. Dato del tema: los swaps son casi el 80 % del mercado mundial de derivados. Fundamento: Gestión financiera, Tema 12, página 11."
-    },
-    {
-      "sourceQuestion": 1092,
-      "sourceEvaluation": 6,
-      "repeated": false,
-      "topic": 12,
-      "page": 12,
-      "verified": true,
-      "reviewed": true,
-      "question": "El punto de equilibrio en un warrant depende de:",
-      "options": [
-        "El interés.",
-        "La prima.",
-        "La ratio y la prima.",
-        "La fecha de liquidación."
-      ],
-      "correctAnswer": 2,
-      "explanation": "Explicación: La ratio y la prima. El Tema 12 da la fórmula del punto de equilibrio (break even) de un warrant: precio de ejercicio + (prima pagada / ratio). En el ejemplo del tema: 9 € + (0,5 € / 0,5) = 9 + 1 = 10 €; por encima de ese precio del subyacente, el warrant empieza a dar beneficio. La ratio es el porcentaje de subyacente que te da derecho a comprar o vender cada warrant. Por eso no depende solo de la prima: la prima se reparte según la ratio. El interés y la fecha de liquidación no aparecen en la fórmula. Truco: en el warrant, a lo que pagas (prima) le aplicas cuánto subyacente controlas (ratio). Fundamento: Gestión financiera, Tema 12, página 12."
-    },
-    {
-      "sourceQuestion": 1047,
-      "sourceEvaluation": 6,
-      "repeated": false,
-      "topic": 13,
-      "page": 9,
-      "verified": true,
-      "reviewed": true,
-      "question": "¿Cuál de estos métodos corresponden al método estático en las inversiones?",
-      "options": [
-        "Método de valor actual neto (VAN)",
-        "Método de la tasa interna de retorno (TIR)",
-        "Pay back",
-        "Método de cuotas de amortización constantes"
-      ],
-      "correctAnswer": 2,
-      "explanation": "Explicación: Pay back. El Tema 13 incluye entre los métodos estáticos el pay-back estático o plazo de recuperación, que calcula cuánto tiempo se tarda en recuperar el desembolso inicial sumando los flujos sin actualizarlos («se centra más en el estudio de la liquidez que en el de la rentabilidad»), además del flujo neto de caja y la tasa de rendimiento contable. El VAN y la TIR son métodos dinámicos, porque actualizan los flujos con el interés compuesto. El de cuotas de amortización constantes no es un método de análisis de inversiones, sino una forma de devolver un préstamo (Tema 9). Matiz: si se actualizan los flujos, el payback se convierte en payback descontado, que ya es dinámico. Fundamento: Gestión financiera, Tema 13, página 9."
-    },
-    {
-      "sourceQuestion": 1050,
-      "sourceEvaluation": 6,
-      "repeated": false,
-      "topic": 13,
+      "topic": 2,
       "page": 5,
       "verified": true,
       "reviewed": true,
-      "question": "Criterios de valorización:",
+      "question": "¿Cómo se llama “ estudia la capacidad que va a tener la empresa para devolver sus deudas a corto plazo (liquidez), y las deudas a largo plazo (solvencia)”?",
       "options": [
-        "Liquidez, rentabilidad y riesgo.",
-        "Liquidez, rentabilidad y tiempo.",
-        "Interés, rentabilidad y riesgo.",
-        "Liquidez, interés y riesgo."
+        "Función del análisis financiero",
+        "Función logística",
+        "Función de aprovisionamiento",
+        "Función de análisis de RRHH"
       ],
       "correctAnswer": 0,
-      "explanation": "Explicación: Liquidez, rentabilidad y riesgo. Son los tres criterios para valorar una inversión según el Tema 13 (y, en general, cualquier activo financiero según el Tema 1): la rentabilidad (lo que se gana), la liquidez (lo rápido que se recupera el dinero) y el riesgo (la posibilidad de no obtener lo previsto, que aumenta cuanto más dura el proyecto). El Tema 1 añade cómo se relacionan: a más riesgo, más rentabilidad exigida; y a más liquidez, menos rentabilidad. El tiempo y el interés no son criterios en sí mismos: el tiempo influye en la liquidez y en el riesgo, y el interés es una forma de medir la rentabilidad. Truco: las tres patas de cualquier inversión. Fundamento: Gestión financiera, Tema 13, página 5."
+      "explanation": "Explicación: Función del análisis financiero. El tema la define literalmente: el análisis financiero estudia la capacidad de la empresa para devolver sus deudas a corto plazo (liquidez) y a largo plazo (solvencia), y con ello determina su equilibrio financiero. Las funciones logística, de aprovisionamiento o de recursos humanos son áreas de la empresa que no se ocupan de la capacidad de pago. Fundamento: Gestión financiera, Tema 2, página 5."
     },
     {
-      "sourceQuestion": 1025,
+      "sourceQuestion": 20,
       "sourceEvaluation": 6,
       "repeated": false,
-      "topic": 13,
+      "topic": 2,
       "page": 6,
-      "verified": true,
+      "verified": false,
       "reviewed": true,
-      "question": "Cuál de los siguientes tipos de inversiones no corresponde a la clasificación en base a la relación entre las inversiones:",
+      "question": "¿Cómo se ordena el pasivo en el Balance?",
       "options": [
-        "Productivas.",
-        "Complementarias.",
-        "Independientes.",
-        "Sustitutivas."
+        "De menor a mayor exigibilidad",
+        "De menor a mayor liquidez",
+        "De mayor a menor exigibilidad",
+        "De mayor a menor liquidez"
       ],
       "correctAnswer": 0,
-      "explanation": "Explicación: Productivas. Las inversiones pueden clasificarse con varios criterios. Según la relación que tienen entre sí, son complementarias (hacer una facilita o exige la otra), independientes (no se afectan) o sustitutivas, también llamadas excluyentes (hacer una impide hacer la otra). «Productivas» pertenece a otro criterio, el de la finalidad, que el Tema 13 enumera así: productivas (bienes de producción), de mantenimiento, de reducción de costes, de ampliación de oferta y de apertura de nuevos mercados. Nota: la clasificación según la relación entre inversiones no aparece en el texto extraído del PDF; es la clasificación habitual de la materia. Truco: «relación» = cómo se llevan entre ellas. Fundamento: Gestión financiera, Tema 13, página 6."
+      "explanation": "Explicación: De menor a mayor exigibilidad. El pasivo y el patrimonio neto se ordenan según el plazo en que hay que devolverlos: primero el patrimonio neto, que es lo que la empresa debe a sus propietarios y no se exige como una deuda; después el pasivo no corriente (largo plazo) y, por último, el pasivo corriente (deudas a corto plazo, las más exigibles). La liquidez es el criterio que ordena el activo, no el pasivo. El tema explica el orden del activo por liquidez y describe el pasivo como las obligaciones de pago de la empresa, pero no formula de forma expresa la regla de exigibilidad. Fundamento: Gestión financiera, Tema 2, página 6."
     },
     {
-      "sourceQuestion": 1006,
+      "sourceQuestion": 11,
       "sourceEvaluation": 6,
       "repeated": false,
-      "topic": 13,
-      "page": 8,
-      "verified": true,
-      "reviewed": true,
-      "question": "Criterios para estudiar los proyectos de inversión:",
-      "options": [
-        "Estático.",
-        "Dinámico.",
-        "Estático y dinámico.",
-        "Estático, dinámico y mixto."
-      ],
-      "correctAnswer": 2,
-      "explanation": "Explicación: Estático y dinámico. El Tema 13 dice que, para evaluar correctamente un proyecto de inversión, «se puede recurrir a dos criterios». El estático es más limitado: «sólo tiene en cuenta los cobros y pagos, pero no el momento en que estos se producen» (por ejemplo, el payback simple o la tasa de rendimiento contable). El dinámico es más completo: además tiene en cuenta cuándo se producen esos cobros y pagos, actualizando el dinero (VAN, TIR). Por eso no es solo uno de los dos, y no existe un tercer criterio «mixto». Curiosidad del tema: el payback es estático, pero si se actualizan los flujos se convierte en payback descontado, que es dinámico. Fundamento: Gestión financiera, Tema 13, página 8."
-    },
-    {
-      "sourceQuestion": 1091,
-      "sourceEvaluation": 6,
-      "repeated": false,
-      "topic": 13,
-      "page": 9,
-      "verified": true,
-      "reviewed": true,
-      "question": "El método del pay back estático:",
-      "options": [
-        "Se centra en la liquidez.",
-        "Se centra en los costes.",
-        "Se centra en los flujos de caja.",
-        "Se centra en los beneficios."
-      ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: Se centra en la liquidez. El Tema 13 describe el pay-back estático o plazo de recuperación como «un método que se centra más en el estudio de la liquidez que en el de la rentabilidad»: se calcula acumulando los flujos de caja anuales hasta el momento en que se iguala o supera el desembolso inicial, y responde a la pregunta de cuánto se tarda en recuperar lo invertido. Usa los flujos de caja como herramienta, pero no se centra en ellos ni en los beneficios: ignora lo que pasa después de recuperar la inversión, por eso no mide la rentabilidad. Tampoco se centra en los costes (eso es el método de comparación de costes). Truco: payback = ¿cuándo recupero mi dinero? Fundamento: Gestión financiera, Tema 13, página 9."
-    },
-    {
-      "sourceQuestion": 1046,
-      "sourceEvaluation": 6,
-      "repeated": false,
-      "topic": 13,
-      "page": 10,
+      "topic": 2,
+      "page": 7,
       "verified": false,
       "reviewed": true,
-      "question": "Los métodos dinámicos:",
+      "question": "Si tengo una Pasivo corriente de 50.000 € y un Activo Corriente de 20.000 ¿Cuál sería su Fondo de Maniobra?",
       "options": [
-        "Utilizan el interés compuesto.",
-        "Son más realistas.",
-        "Incluyen la magnitud tiempo.",
-        "Todas las anteriores."
+        "Tiene un fondo de maniobra positivo de 30.000 € por lo que a priori la empresa no tiene problemas para hacer frente a sus deudas.",
+        "Tiene un fondo de maniobra negativo de 30.000 € por lo que la empresa a corto plazo no tendrá capacidad suficiente para hacer frente a sus deudas.",
+        "Tiene un fondo de maniobra positivo de 50.000€ ya que el Fondo de maniobra es igual al Pasivo Circulante.",
+        "El Fondo de maniobra sería de 70.000€, y es positivo"
       ],
-      "correctAnswer": 3,
-      "explanation": "Explicación: Todas las anteriores. El Tema 13 explica que los métodos dinámicos (VAN, TIR, payback descontado) «son más realistas e incorporan la variable tiempo en sus cálculos», y que para ello trabajan «con la fórmula del interés compuesto», actualizando cada flujo según el año en que se cobra o se paga. Las tres opciones describen, por tanto, características ciertas a la vez. Su ventaja frente a los estáticos es justo esa: los estáticos, «al no incorporar la variable tiempo, no tienen en cuenta que no es lo mismo recibir un dinero ahora que dentro de un año o de dos». Clave: dinámico = tiempo + interés compuesto + más realismo. Fundamento: Gestión financiera, Tema 13, página 10."
+      "correctAnswer": 1,
+      "explanation": "Explicación: Fondo de maniobra negativo de 30.000 €, así que a corto plazo la empresa no tendrá capacidad suficiente para pagar sus deudas. FM = Activo corriente – Pasivo corriente = 20.000 – 50.000 = –30.000 €. Cuando AC < PC, el FM es negativo: no hay colchón de seguridad y la empresa está en situación de suspensión de pagos. Las otras opciones cambian el signo, igualan el FM al pasivo o suman en vez de restar. Fundamento: Gestión financiera, Tema 2, página 7."
     },
     {
-      "sourceQuestion": 1074,
+      "sourceQuestion": 16,
       "sourceEvaluation": 6,
       "repeated": false,
-      "topic": 13,
-      "page": 10,
-      "verified": false,
-      "reviewed": true,
-      "question": "Factores de rentabilidad:",
-      "options": [
-        "Tipo de interés.",
-        "Tasa de inflación.",
-        "Prima de riesgo.",
-        "Todas las anteriores."
-      ],
-      "correctAnswer": 3,
-      "explanation": "Explicación: Todas las anteriores. La rentabilidad que se exige a una inversión (la tasa con la que se actualizan los flujos en el VAN) depende de varios factores. El tipo de interés del dinero, porque es lo que podrías ganar sin arriesgar. La tasa de inflación, porque si los precios suben, el dinero pierde valor y hay que exigir más; el Tema 13 menciona que, al incorporar la inflación, el payback se convierte en payback descontado. Y la prima de riesgo, el extra que se pide por asumir un riesgo mayor (a más riesgo, más rentabilidad exigida, según el Tema 1). Como los tres influyen a la vez, la respuesta es «todas». Truco: rentabilidad exigida ≈ interés sin riesgo + inflación + prima de riesgo. Fundamento: Gestión financiera, Tema 13, página 10."
-    },
-    {
-      "sourceQuestion": 1058,
-      "sourceEvaluation": 6,
-      "repeated": false,
-      "topic": 13,
-      "page": 12,
-      "verified": true,
-      "reviewed": true,
-      "question": "La TIR y el VAN.",
-      "options": [
-        "La TIR se calcula en términos relativos y el VAN absolutos.",
-        "La TIR se calcula en términos relativos y el VAN relativos.",
-        "La TIR se calcula en términos absolutos y el VAN absolutos.",
-        "La TIR se calcula en términos absolutos y el VAN relativos."
-      ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: La TIR se calcula en términos relativos y el VAN en absolutos. El Tema 13 explica que la TIR, «a diferencia del VAN, que calcula la rentabilidad en términos de unidades de valor monetario, calcula la rentabilidad en términos relativos y viene expresada en porcentaje». Es decir, el VAN da euros (cuánto valor añade el proyecto, por ejemplo 2.264 €) y la TIR da un porcentaje (la rentabilidad del proyecto, por ejemplo un 18 %). Se define la TIR como la tasa que hace que el VAN sea cero, y un proyecto interesa si la TIR supera la rentabilidad exigida. Las otras combinaciones invierten o igualan los dos conceptos. Truco: VAN = euros; TIR = %. Fundamento: Gestión financiera, Tema 13, página 12."
-    },
-    {
-      "sourceQuestion": 1093,
-      "sourceEvaluation": 6,
-      "repeated": false,
-      "topic": 13,
-      "page": 12,
-      "verified": false,
-      "reviewed": true,
-      "question": "Se define la TIR como aquella tasa de actualización, r, que hace que el VAN:",
-      "options": [
-        "Sea positivo.",
-        "Sea negativo.",
-        "Sea cero.",
-        "Ninguna de las anteriores."
-      ],
-      "correctAnswer": 2,
-      "explanation": "Explicación: Sea cero. El Tema 13 define la TIR (tasa interna de retorno o de rentabilidad) como «aquella tasa de actualización (r) que hace que sea 0 el VAN». Es la rentabilidad propia del proyecto: si la tasa que exige la empresa es menor que la TIR, el VAN es positivo y el proyecto interesa; si es mayor, el VAN es negativo. Por eso no es la tasa que hace el VAN positivo ni negativo, y como sí hay respuesta correcta, «ninguna» es falsa. En la hoja de cálculo se obtiene con =TIR(rango de flujos), incluyendo el desembolso inicial en negativo. Truco: la TIR es el punto exacto en el que el proyecto «ni gana ni pierde» en valor. Fundamento: Gestión financiera, Tema 13, página 12."
-    },
-    {
-      "sourceQuestion": 1041,
-      "sourceEvaluation": 6,
-      "repeated": false,
-      "topic": 13,
-      "page": 13,
-      "verified": false,
-      "reviewed": true,
-      "question": "¿Cuál de estos dos proyectos debes llevar a cabo según criterio del VAN?. La tasa descuento 10%. La tasa descuento 10% Proyecto A: Desembolso inicial (A) 1.000 € y los flujos netos de caja (Q) son 1.500 año 1 y 2.300 año 2 Proyecto B: Desembolso inicial (A) 2.000 € y los flujos netos de caja (Q) son 3.300 año 1 y 4.200 año 2",
-      "options": [
-        "El proyecto A arroja un VAN de 2.264, 46€ y el B 4.471,07 € por lo que sería más rentable el proyecto B",
-        "El proyecto A arroja un VAN 4.471,07 € y el B 2.264, 46€ por lo que sería más rentable el proyecto B",
-        "El proyecto A tiene un VAN de 2.800 € y el B 5.500 €, así que el B es el proyecto más rentable de ambos",
-        "El proyecto A tiene un VAN de 5.500 € y el B 2.800 €, así que el B es el proyecto más rentable de ambos"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: El proyecto A arroja un VAN de 2.264,46 € y el B de 4.471,07 €, por lo que sería más rentable el proyecto B. Se actualiza cada flujo al 10 % y se resta el desembolso: VAN A = −1.000 + 1.500 / 1,1 + 2.300 / 1,1² = −1.000 + 1.363,64 + 1.900,83 = 2.264,46 €; VAN B = −2.000 + 3.300 / 1,1 + 4.200 / 1,1² = −2.000 + 3.000 + 3.471,07 = 4.471,07 €. Con el criterio del VAN, entre dos proyectos rentables se elige el de mayor VAN, porque es el que más valor aporta a la empresa. La segunda opción tiene los valores cambiados entre A y B. 2.800 € y 5.500 € salen de sumar los flujos sin actualizarlos (1.500 + 2.300 − 1.000 y 3.300 + 4.200 − 2.000), y eso ignora que un euro futuro vale menos que uno de hoy. Fundamento: Gestión financiera, Tema 13, página 13."
-    },
-    {
-      "sourceQuestion": 1063,
-      "sourceEvaluation": 6,
-      "repeated": false,
-      "topic": 13,
-      "page": 13,
-      "verified": false,
-      "reviewed": true,
-      "question": "El VAN y la TIR:",
-      "options": [
-        "Son modelos incompatibles.",
-        "Los dos se centran en la tasa de rendimiento.",
-        "Los dos se centran en el valor para la empresa de la inversión.",
-        "Son modelos complementarios."
-      ],
-      "correctAnswer": 3,
-      "explanation": "Explicación: Son modelos complementarios. El Tema 13 explica que el VAN y la TIR miden aspectos distintos de la rentabilidad: «El VAN se centra en el valor que un proyecto de inversión aportará a la empresa y, la TIR, en cambio, se centra en la tasa de rendimiento», y por eso «se pueden considerar complementarios y sirven para realizar un estudio de la rentabilidad más completo». No son incompatibles: se usan juntos. Y no se centran en lo mismo: la opción de que ambos se centran en la tasa de rendimiento describe solo la TIR, y la de que ambos se centran en el valor para la empresa describe solo el VAN. Clave: VAN = cuánto valor (euros); TIR = qué rentabilidad (%). Fundamento: Gestión financiera, Tema 13, página 13."
-    },
-    {
-      "sourceQuestion": 1068,
-      "sourceEvaluation": 6,
-      "repeated": false,
-      "topic": 14,
-      "page": 5,
-      "verified": true,
-      "reviewed": true,
-      "question": "Los objetivos de un presupuesto:",
-      "options": [
-        "No se ven influidos por la organización de la empresa.",
-        "Son independientes de la estrategia de la empresa.",
-        "Deben ser coherentes con el objetivo global de la empresa.",
-        "No tiene por qué ser coherentes con el resto de presupuestos de la empresa."
-      ],
-      "correctAnswer": 2,
-      "explanation": "Explicación: Deben ser coherentes con el objetivo global de la empresa. El Tema 14 dice que los objetivos de un presupuesto «deben estar en consonancia con la estrategia y la estructura organizativa» y han de ser coherentes con los objetivos globales de la empresa (estrategia) y con los objetivos y responsabilidades del resto de unidades (estructura). Por eso cada responsable elabora un presupuesto que permita alcanzar sus objetivos específicos y los globales, y luego todos se integran en el presupuesto maestro. Las otras opciones dicen lo contrario: que no influye la organización, que son independientes de la estrategia o que no tienen que ser coherentes con los demás presupuestos. Clave: cada presupuesto es una pieza del plan de toda la empresa. Fundamento: Gestión financiera, Tema 14, página 5."
-    },
-    {
-      "sourceQuestion": 1040,
-      "sourceEvaluation": 6,
-      "repeated": false,
-      "topic": 14,
+      "topic": 2,
       "page": 7,
       "verified": true,
       "reviewed": true,
-      "question": "¿Cuáles de las siguientes son características de los Presupuestos?",
+      "question": "Si el activo corriente es superior al pasivo corriente ¿Qué significa?",
       "options": [
-        "Inestabilidad, pasividad, imprevisibilidad y flexibilidad",
-        "Economicidad, inestabilidad, participación, imprevisibilidad y flexibilidad",
-        "Integrables, formativos, evaluables, motivadores y flexibles",
-        "Economicidad, fiabilidad, participación, pronosticabilidad y flexibilidad"
+        "Fondo de maniobra es negativo",
+        "Con total seguridad, tenemos fondos suficiente para hacer frente toda la deudas L/P",
+        "Fondo de maniobra es positivo",
+        "Que la empresa invirtió mucho dinero en ANC (activo no corriente) y que no podrá asumir las deudas ya que se encuentra en insolvencia y pronto en quiebra."
       ],
-      "correctAnswer": 3,
-      "explanation": "Explicación: Economicidad, fiabilidad, participación, pronosticabilidad y flexibilidad. Son las características que el Tema 14 atribuye a los presupuestos: economicidad (reflejan ingresos y gastos), fiabilidad (la información se recoge de forma fiable), participación (participan todos los centros o unidades y, con ello, toda la empresa), pronosticabilidad (permiten hacer pronósticos con la información recogida) y flexibilidad (se adaptan a los cambios). Las opciones con «inestabilidad», «pasividad» o «imprevisibilidad» son lo contrario de lo que debe ser un presupuesto. La de «integrables, formativos, evaluables, motivadores» mezcla ideas que no son la lista del tema. Truco: presupuesto = económico, fiable, participativo, previsible y flexible. Fundamento: Gestión financiera, Tema 14, página 7."
+      "correctAnswer": 2,
+      "explanation": "Explicación: El fondo de maniobra es positivo. Si AC > PC, FM = AC – PC > 0: la empresa tiene un colchón para hacer frente a sus deudas a corto plazo. No garantiza «con total seguridad» las deudas a largo plazo, porque eso depende de la solvencia, y tampoco indica insolvencia ni quiebra (eso se asocia a un FM negativo). En el caso práctico del tema, AC = 575 y PC = 420, así que FM = 155 > 0. Fundamento: Gestión financiera, Tema 2, página 7."
     },
     {
-      "sourceQuestion": 1036,
+      "sourceQuestion": 13,
       "sourceEvaluation": 6,
       "repeated": false,
-      "topic": 14,
+      "topic": 2,
+      "page": 8,
+      "verified": true,
+      "reviewed": true,
+      "question": "¿Qué es el ratio de disponibilidad?",
+      "options": [
+        "Relación entre el dinero en efectivo y el pasivo corriente",
+        "Relación entre el activo corriente y el pasivo corriente",
+        "Relación entre el patrimonio neto y el pasivo total",
+        "Relación entre el activo fijo y el pasivo a largo plazo"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Explicación: Relación entre el dinero en efectivo (disponible) y el pasivo corriente. El ratio de disponibilidad es Disponible / Pasivo corriente y mide la capacidad de pagar las deudas a corto plazo solo con la tesorería, en el muy corto plazo. En el caso práctico del tema: 200 / 420 = 0,48. Activo corriente / pasivo corriente es el ratio de liquidez, y patrimonio neto / pasivo y activo fijo / pasivo a largo plazo son relaciones de largo plazo (autonomía y estructura), no de disponibilidad. Fundamento: Gestión financiera, Tema 2, página 8."
+    },
+    {
+      "sourceQuestion": 29,
+      "sourceEvaluation": 6,
+      "repeated": false,
+      "topic": 2,
+      "page": 8,
+      "verified": false,
+      "reviewed": true,
+      "question": "Si una empresa arroja los siguientes datos: activo no corriente = 1.800; existencias = 200; realizable = 600; disponible = 400; patrimonio neto = 2.000; pasivo no corriente = 600, y pasivo corriente = 400, ¿cuál sería el ratio de solvencia y su significado?",
+      "options": [
+        "El ratio de solvencia sería 2,5 , lo que significa que la empresa va a generar suficientes recursos para hacer frente a las deudas.",
+        "El ratio de solvencia sería 3, lo que significa que la empresa genera 3 veces más de lo que tiene que devolver.",
+        "El ratio de solvencia 7.5, lo que significa que la empresa tiene fondos suficientes para hacer frente a las deudas a corto plazo.",
+        "El ratio es 0.9, lo que significa que la empresa no genera lo suficiente para lo que tiene que devolver."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Explicación: El ratio de solvencia sería 3, lo que significa que la empresa tiene 3 veces más activo que deudas. El ratio de garantía o solvencia es Activo total / Pasivo total (exigible). Activo = 1.800 + 200 + 600 + 400 = 3.000; pasivo = 600 + 400 = 1.000 (el patrimonio neto no se incluye porque no es deuda); 3.000 / 1.000 = 3, muy por encima del mínimo de 1,5 que maneja el tema. 2,5 y 0,9 son cálculos erróneos, y 7,5 no sale de los datos; además, ese ratio hablaría del corto plazo, que es la liquidez, no la solvencia. Fundamento: Gestión financiera, Tema 2, página 8."
+    },
+    {
+      "sourceQuestion": 48,
+      "sourceEvaluation": 6,
+      "repeated": false,
+      "topic": 3,
+      "page": 6,
+      "verified": true,
+      "reviewed": true,
+      "question": "¿Cuáles son las fases en un proceso de subvención?",
+      "options": [
+        "Publicación, presentación, resolución, concesión y registro.",
+        "Publicación, presentación, resolución, concesión y justificación del cumplimiento del objeto.",
+        "Publicación, presentación, resolución, concesión y reintegro.",
+        "Publicación y presentación de solicitud"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Explicación: Publicación, presentación, resolución, concesión y justificación del cumplimiento del objeto. Son las cinco fases que recoge el tema: publicación de la subvención (bases), presentación de la solicitud, resolución de las solicitudes, concesión y, por último, justificación de que se cumplió la finalidad. El registro y el reintegro no son fases del proceso (el reintegro solo procede si se incumplen las condiciones), y la última opción solo incluye dos fases. Fundamento: Gestión financiera, Tema 3, página 6."
+    },
+    {
+      "sourceQuestion": 14,
+      "sourceEvaluation": 6,
+      "repeated": false,
+      "topic": 3,
       "page": 10,
       "verified": true,
       "reviewed": true,
-      "question": "En el PBC:",
+      "question": "Una subvención o ayuda ¿tiene efectos fiscales ?",
       "options": [
-        "Los fondos se asignan a los distintos centros o unidades.",
-        "Los fondos son asignados a los distintos programas diseñados para la consecución de los objetivos.",
-        "Para su cálculo se parte del presupuesto del año anterior.",
-        "Los recursos se asignan a aquellas áreas que demuestren que el beneficio obtenido supera los costes necesarios."
+        "No tiene efectos fiscales.",
+        "En el impuesto de sociedades y en el IRPF",
+        "Solo tiene efecto fiscal el 50% de la ayuda o subvención.",
+        "En el IAE únicamente y a efectos informativos"
       ],
-      "correctAnswer": 3,
-      "explanation": "Explicación: Los recursos se asignan a aquellas áreas que demuestren que el beneficio obtenido supera los costes necesarios. El Tema 14 clasifica los presupuestos según su técnica de elaboración. El PBC (presupuesto base cero) se basa en el análisis coste/beneficio: cada área tiene que justificar desde cero que lo que aporta supera lo que cuesta, y se suele aplicar en áreas como finanzas, control de calidad o mantenimiento. Las demás opciones describen otros tipos: asignar los fondos a centros o unidades partiendo del presupuesto del año anterior es el presupuesto incremental; asignarlos a programas diseñados para cumplir objetivos es el presupuesto por programas. Truco: base cero = no se parte de lo del año pasado; se empieza de cero y hay que justificarlo todo. Fundamento: Gestión financiera, Tema 14, página 10."
+      "correctAnswer": 1,
+      "explanation": "Explicación: En el impuesto de sociedades y en el IRPF. Según el tema, las ayudas y subvenciones vinculadas a la actividad económica están, en general, sujetas y no exentas de tributación: las personas físicas las declaran en el IRPF y las personas jurídicas en el impuesto de sociedades. No tributa solo el 50 %, y el IAE no grava las subvenciones. El ejercicio en que se imputa depende del tipo de ayuda: si es de capital se reparte según la amortización del bien, y si es de explotación se imputa al 100 % en el año. Fundamento: Gestión financiera, Tema 3, página 10."
     },
     {
-      "sourceQuestion": 1009,
+      "sourceQuestion": 12,
       "sourceEvaluation": 6,
       "repeated": false,
-      "topic": 14,
+      "topic": 4,
+      "page": 8,
+      "verified": false,
+      "reviewed": true,
+      "question": "¿Qué diferencia existe entre tarjeta de crédito y tarjeta de débito?",
+      "options": [
+        "El saldo de la tarjeta de crédito corresponde con el saldo en cuenta corriente. Sin embargo, en las tarjetas de débito se opera con dinero prestado por la entidad bancaria.",
+        "En ambos casos, las entidades bancarias estudian su concesión y establecen el límite de dinero disponible que varía de un cliente a otro, en función de su situación.",
+        "El saldo de la tarjeta de débito corresponde con el saldo en cuenta corriente. Sin embargo, en las tarjetas de crédito se opera con dinero prestado por la entidad bancaria.",
+        "El saldo de las tarjetas de crédito corresponde con la cuenta mancomunada con mi madre y la débito corresponde a un crédito que me concede la entidad financiera"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Explicación: El saldo de la tarjeta de débito corresponde al saldo de la cuenta corriente; en cambio, con la de crédito se opera con dinero prestado por la entidad. Por eso con la de débito el cargo es automático en la cuenta, y con la de crédito los pagos del mes se cargan juntos al final del periodo. En el caso práctico del tema, a Lucía le conviene la tarjeta de crédito: puede pagar ahora y que el cargo llegue el día 30, cuando ya habrá recibido el dinero. La primera opción invierte los conceptos y las otras no describen ninguna de las dos tarjetas. Fundamento: Gestión financiera, Tema 4, página 8."
+    },
+    {
+      "sourceQuestion": 18,
+      "sourceEvaluation": 6,
+      "repeated": false,
+      "topic": 4,
+      "page": 10,
+      "verified": true,
+      "reviewed": true,
+      "question": "Si una entidad financiera española se declarara en quiebra, ¿que pasaría si tuviera ahorros en esa entidad?",
+      "options": [
+        "Nada, ya que el Estado asumiría y protegería todos los ahorros.",
+        "El Fondo de Garantía de Depósitos cubriría todos los ahorros por encima de 100.000€",
+        "El Fondo de Garantía de Depósitos cubriría hasta 100.000 €.",
+        "El Fondo de Garantía de Depósitos cubriría hasta 150.000 €."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Explicación: El Fondo de Garantía de Depósitos cubriría hasta 100.000 €. Si la entidad tiene problemas de solvencia, el FGD garantiza los depósitos hasta 100.000 € por titular y entidad; lo que supere esa cantidad no está garantizado. Por eso no es cierto que el Estado proteja todos los ahorros, que se cubra lo que excede de 100.000 € o que el límite sea de 150.000 €. Fundamento: Gestión financiera, Tema 4, página 10."
+    },
+    {
+      "sourceQuestion": 8,
+      "sourceEvaluation": 6,
+      "repeated": false,
+      "topic": 5,
+      "page": 4,
+      "verified": false,
+      "reviewed": true,
+      "question": "En las operaciones con los productos de pasivo",
+      "options": [
+        "Las entidades financieras ofrecen el servicio de préstamo a las unidades económicas carentes de liquidez.",
+        "Las entidades financieras ofrecen el servicio de préstamo a las unidades económicas ahorradoras.",
+        "Las entidades financieras captan los ahorros de las unidades económicas con excedente.",
+        "Las entidades financieras invierten en bonos y obligaciones para sacar mayor rentabilidad a su excedente"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Explicación: Las entidades financieras captan los ahorros de las unidades económicas con excedente. Los productos de pasivo son los fondos que la entidad recibe de los ahorradores (cuentas, depósitos…) y que, para ella, son una deuda. Con esos fondos concede productos de activo (préstamos, créditos) a quienes tienen déficit de financiación. Prestar dinero es, por tanto, operar con productos de activo, no de pasivo, e invertir el excedente de la entidad no es lo que define a un producto de pasivo. Fundamento: Gestión financiera, Tema 5, página 4."
+    },
+    {
+      "sourceQuestion": 28,
+      "sourceEvaluation": 6,
+      "repeated": false,
+      "topic": 5,
+      "page": 5,
+      "verified": true,
+      "reviewed": true,
+      "question": "Esta garantía se basa en la propia solvencia del deudor o una tercera persona (física o jurídica), que responderían con sus bienes personales y tangibles, presentes o futuros.",
+      "options": [
+        "Garantía real y personal",
+        "Garantía base",
+        "Garantía de tipo real",
+        "Garantía personal"
+      ],
+      "correctAnswer": 3,
+      "explanation": "Explicación: Garantía personal. Se basa en la solvencia del propio deudor o de un tercero, que responden con todos sus bienes, presentes o futuros. Es habitual en productos a corto plazo, como créditos personales o créditos nómina. La garantía real, en cambio, se apoya en un bien concreto que respalda la operación (prenda o hipoteca). «Garantía base» y la combinación «real y personal» no son la definición que da el tema. Fundamento: Gestión financiera, Tema 5, página 5."
+    },
+    {
+      "sourceQuestion": 15,
+      "sourceEvaluation": 6,
+      "repeated": false,
+      "topic": 5,
       "page": 11,
       "verified": true,
       "reviewed": true,
-      "question": "¿Cuál de las siguientes opciones consiste en implantar un mecanismo que permita realizar una comparación entre los resultados obtenidos por los programas y los calculados en la presupuestación?",
+      "question": "¿Cómo se denomina a la posibilidad de descontar una serie de efectos a lo largo de un periodo en una entidad bancaria ?",
       "options": [
-        "Control presupuestario",
-        "Planificación presupuestaria",
-        "Coordinación presupuestaria",
-        "Programación presupuestaria"
+        "Línea de Créditos.",
+        "Línea de descuento.",
+        "Línea de préstamo.",
+        "Línea de cheque."
       ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: Control presupuestario. Es la definición literal del Tema 14: «la presupuestación define los objetivos que se quieren alcanzar y el control presupuestario es un proceso complementario que consiste en implantar un mecanismo que permita realizar una comparación entre los resultados obtenidos por los programas y los calculados en la presupuestación», para analizar las causas de las diferencias y aplicar medidas correctoras. Para que funcione, los objetivos deben ser realistas y la información objetiva. La planificación y la programación son anteriores: fijan qué se quiere conseguir y cómo. La coordinación busca que los presupuestos encajen con los planes. Clave: comparar lo real con lo presupuestado = control. Fundamento: Gestión financiera, Tema 14, página 11."
+      "correctAnswer": 1,
+      "explanation": "Explicación: Línea de descuento. Según el tema, en la línea de descuento no se descuenta un solo efecto, sino un conjunto de efectos, que pueden ser variados, a lo largo de un periodo de tiempo, dentro de un límite pactado con el banco. La línea de crédito pone dinero a disposición del cliente, el préstamo entrega una cantidad que se devuelve en cuotas, y «línea de cheque» no es un producto del tema. Fundamento: Gestión financiera, Tema 5, página 11."
     },
     {
-      "sourceQuestion": 1026,
+      "sourceQuestion": 39,
       "sourceEvaluation": 6,
       "repeated": false,
-      "topic": 14,
-      "page": 5,
-      "verified": true,
+      "topic": 6,
+      "page": 7,
+      "verified": false,
       "reviewed": true,
-      "question": "No es un elemento que define el presupuesto:",
+      "question": "Mi jefe me pide que vaya a EEUU para cerrar un negocio e indica que vaya a cualquier banco de Madrid para hacer el cambio de moneda € por $, pero cuando acudo a la entidad bancaria X, se niegan a prestar ese servicio.¿Podría reclamarles así como exigirles que hagan el cambio de moneda ya que forma parte de sus funciones principales?",
       "options": [
-        "Planificación.",
-        "Datos Económicos.",
-        "Coordinación.",
-        "Recursos"
+        "Sí, ya que es obligatorio para todas las entidades financieras ofrecer dicho servicio.",
+        "No es obligatorio para las entidades financieras prestar ese servicio.",
+        "Es sólo obligatorio para oficinas en zonas turísticas.",
+        "Sólo presta ese servicio los bancos extranjeros"
       ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: Planificación. El Tema 14 define el presupuesto como «una valoración, en términos financieros, de los recursos y operaciones necesarias para lograr los objetivos fijados dentro de un período de tiempo determinado»; y destaca que debe expresarse en unidades monetarias (datos económicos), cuantificar los recursos necesarios y ser coherente con los objetivos y responsabilidades del resto de unidades de la empresa (coordinación). La planificación, en cambio, no es un elemento del presupuesto: es el proceso por el que se elabora («planificación del presupuesto»: directrices de la dirección, elaboración, aprobación…). Clave: el presupuesto es el resultado (cifras, recursos, coordinación); la planificación es el camino para llegar a él. Fundamento: Gestión financiera, Tema 14, página 5."
+      "correctAnswer": 1,
+      "explanation": "Explicación: No es obligatorio que las entidades financieras presten ese servicio. Según el tema, el cambio de divisas (o de moneda, si son billetes) es un servicio libre: cada entidad decide si lo ofrece y puede fijar libremente el tipo de cambio, aunque el Banco de España y el BCE publican uno a efectos informativos. Por eso no puedes exigir el cambio, y tampoco es obligatorio en zonas turísticas ni exclusivo de los bancos extranjeros. Fundamento: Gestión financiera, Tema 6, página 7."
     },
     {
-      "sourceQuestion": 1059,
+      "sourceQuestion": 40,
       "sourceEvaluation": 6,
       "repeated": false,
-      "topic": 14,
-      "page": 5,
+      "topic": 6,
+      "page": 10,
       "verified": true,
       "reviewed": true,
-      "question": "Fases del Proceso Presupuestario:",
+      "question": "Para que un leasing tenga beneficios fiscales, el bien objeto del mismo debe:",
       "options": [
-        "Planificación y Control.",
-        "Planificación y Elaboración.",
-        "Planificación, Elaboración, Control y Desarrollo.",
-        "Elaboración y Control."
+        "Tener una vida útil de 2 años",
+        "Estar afecto a la actividad de la empresa",
+        "Ser un bien mueble",
+        "Tener un valor residual del 50% del valor inicial"
       ],
-      "correctAnswer": 0,
-      "explanation": "Explicación: Planificación y control. El Tema 14 explica que en el procedimiento presupuestario se distinguen dos grandes fases: la planificación (definir y transmitir las directrices, elaborar los presupuestos de cada área y aprobarlos, buscando la coordinación), y el control, porque el proceso «culmina con el control presupuestario», en el que periódicamente se comparan los datos reales con los presupuestados para detectar y analizar las desviaciones. La elaboración forma parte de la planificación, no es una fase aparte. Por eso «planificación y elaboración», «elaboración y control» o la lista de cuatro fases no son correctas. Clave: primero se planifica (y se elabora), después se controla. Fundamento: Gestión financiera, Tema 14, página 5."
+      "correctAnswer": 1,
+      "explanation": "Explicación: Estar afecto a la actividad de la empresa. Es la primera de las condiciones que exige el tema para disfrutar de las ventajas fiscales del leasing; las demás son incluir la opción de compra al final del contrato, que las cuotas sean constantes o progresivas y un plazo mínimo de 2 años en el leasing mobiliario y de 10 en el inmobiliario. Los «2 años» se refieren al plazo del contrato y no a la vida útil, el leasing también puede ser inmobiliario y no se exige ningún valor residual del 50 %. Fundamento: Gestión financiera, Tema 6, página 10."
     },
     {
-      "sourceQuestion": 1007,
+      "sourceQuestion": 41,
       "sourceEvaluation": 6,
       "repeated": false,
-      "topic": 14,
-      "page": 12,
+      "topic": 7,
+      "page": 6,
       "verified": true,
       "reviewed": true,
-      "question": "No es una fase del control presupuestario:",
+      "question": "Tu empresa está teniendo problemas de liquidez por desajustes en la tesorería entre las cuentas a cobrar y pagar ¿Qué producto nos permitirá solventar el problema que tenemos de liquidez a corto plazo?",
       "options": [
-        "Análisis.",
-        "Comparación.",
-        "Control.",
-        "Corrección."
+        "Préstamo hipotecario",
+        "Warrants",
+        "Leasing",
+        "Factoring"
+      ],
+      "correctAnswer": 3,
+      "explanation": "Explicación: Factoring. El problema es de liquidez a corto plazo, causado por cobros que llegan tarde. Con el factoring, la empresa cede sus facturas a una entidad que le anticipa su importe (descontando comisiones e intereses) y se encarga de cobrarlas al vencimiento, así que convierte de inmediato los créditos comerciales en dinero. El préstamo hipotecario y el leasing son financiación a largo plazo para inversiones, y los warrants son productos derivados de inversión, no herramientas de tesorería. Fundamento: Gestión financiera, Tema 7, página 6."
+    },
+    {
+      "sourceQuestion": 19,
+      "sourceEvaluation": 6,
+      "repeated": false,
+      "topic": 7,
+      "page": 7,
+      "verified": true,
+      "reviewed": true,
+      "question": "Tipos de factoring ¿cómo se llama el factoring en la que la empresa cedente debe hacer frente al impago?",
+      "options": [
+        "Factoring en base al riesgo con recurso",
+        "Factoring en base al riesgo sin recurso",
+        "Factoring en base a la forma de pago con notificación.",
+        "Factoring con fianza"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Explicación: Factoring con recurso (clasificación según el riesgo). En el factoring con recurso, la entidad de factoring no cubre el impago: si el cliente no paga, la empresa cedente tiene que hacer frente a la deuda. En el factoring sin recurso, la entidad sí asume el impago o la insolvencia y no puede reclamar a la empresa cedente. «Con notificación» es una clasificación según la forma de pago, no según el riesgo, y el «factoring con fianza» no es una modalidad del tema. Fundamento: Gestión financiera, Tema 7, página 7."
+    },
+    {
+      "sourceQuestion": 30,
+      "sourceEvaluation": 6,
+      "repeated": false,
+      "topic": 7,
+      "page": 11,
+      "verified": true,
+      "reviewed": true,
+      "question": "La garantía para asegurar el cumplimiento de una obligación se denomina:",
+      "options": [
+        "Fianza",
+        "Aval",
+        "Leasing",
+        "Descuento comercial"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Explicación: Fianza. El tema la define como una garantía para asegurar el cumplimiento de una obligación: es un contrato accesorio y subsidiario regido por el derecho civil, con derecho de excusión y beneficio de orden, así que el fiador solo paga si el deudor no tiene bienes suficientes. El aval también es una garantía, pero es solidaria, se rige por el derecho mercantil y se usa con títulos valores. El leasing y el descuento comercial son productos de financiación. Fundamento: Gestión financiera, Tema 7, página 11."
+    },
+    {
+      "sourceQuestion": 1028,
+      "sourceEvaluation": 6,
+      "repeated": false,
+      "topic": 8,
+      "page": 6,
+      "verified": true,
+      "reviewed": true,
+      "question": "La capitalización simple es...",
+      "options": [
+        "Una operación financiera que busca conocer en el momento presente el valor equivalente de un capital que vence en un tiempo futuro teniendo en cuenta los intereses.",
+        "Una operación financiera que busca conocer en el momento del vencimiento el valor equivalente de un capital actual que se verá incrementado con la suma de intereses.",
+        "Una operación financiera que busca conocer en el momento presente el valor equivalente de un capital que vence en un tiempo futuro sin tener en cuenta los intereses.",
+        "Una operación financiera que busca conocer en el momento del vencimiento el valor equivalente de un capital actual sin tener en cuenta los intereses."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Explicación: Una operación financiera que busca conocer en el momento del vencimiento el valor equivalente de un capital actual que se verá incrementado con la suma de intereses. Es la definición literal del Tema 8 de capitalización simple, con su fórmula Cn = C₀ × (1 + i × n): se lleva el dinero de hoy al futuro añadiéndole los intereses. Las opciones que hablan de conocer «en el momento presente» el valor de un capital que vence en el futuro describen el descuento, que es la operación contraria (E = N × (1 − d × n)). Y las que dicen «sin tener en cuenta los intereses» no tienen sentido: sin intereses no hay ni capitalización ni descuento. Truco: capitalizar = de hoy al futuro (sumo intereses); descontar = del futuro a hoy (resto). Fundamento: Gestión financiera, Tema 8, página 6."
+    },
+    {
+      "sourceQuestion": 1052,
+      "sourceEvaluation": 6,
+      "repeated": false,
+      "topic": 8,
+      "page": 6,
+      "verified": false,
+      "reviewed": true,
+      "question": "Mi amigo Manolo necesita financiación por un problema excepcional que le surgió. Me pide 1.000 € que me devolverá dentro de 3 años a un tipo de interés anual del 5 % utilizando un sistema de capitalización simple. ¿Qué cantidad me tendrá que devolver finalmente mi amigo?",
+      "options": [
+        "Cn= 1.150 €",
+        "Cn= 3.150 €",
+        "Cn= 1.157,62 €",
+        "Cn= 2.000 €"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Explicación: Cn = 1.150 €. En capitalización simple los intereses se calculan siempre sobre el capital inicial: Cn = C₀ × (1 + i × n) = 1.000 × (1 + 0,05 × 3) = 1.000 × 1,15 = 1.150 €; es decir, 50 € de interés cada año durante 3 años. 1.157,62 € sale de aplicar interés compuesto (1.000 × 1,05³), que no es lo que pide el enunciado. 3.150 € mezcla los años con el capital (como si fueran 3.000 € más los intereses), y 2.000 € no sale de ninguna fórmula. Comprobación rápida: en simple, el interés total es capital × tipo × años = 1.000 × 0,05 × 3 = 150 €. Fundamento: Gestión financiera, Tema 8, página 6."
+    },
+    {
+      "sourceQuestion": 1014,
+      "sourceEvaluation": 6,
+      "repeated": false,
+      "topic": 8,
+      "page": 7,
+      "verified": false,
+      "reviewed": true,
+      "question": "Le tengo que devolver dentro de 5 años a mi hermana Isabel 2.500 €, de un préstamo que me hizo para la comunión de mi hijo al tipo anual del 5% . ¿Qué cantidad me prestó mi hermana si consideramos que es una operación simple?",
+      "options": [
+        "Co= 2.000 €",
+        "Cn= 2.315,25 €",
+        "Cn= 2.100 €",
+        "Co= 2.200 €"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Explicación: C₀ = 2.000 €. En capitalización simple, el Tema 8 usa Cn = C₀ × (1 + i × n); aquí conocemos lo que hay que devolver (Cn = 2.500 €) y buscamos lo prestado, así que despejamos: C₀ = Cn / (1 + i × n) = 2.500 / (1 + 0,05 × 5) = 2.500 / 1,25 = 2.000 €. Comprobación: 2.000 € al 5 % simple generan 100 € de interés al año; en 5 años, 500 €; 2.000 + 500 = 2.500. Las opciones que empiezan por «Cn» calculan un capital final, que no es lo que se pide: 2.100 y 2.200 son los montantes a 1 y 2 años del ejemplo del tema, y 2.315,25 sale de capitalizar a interés compuesto. 2.200 € como C₀ no cumple la fórmula. Truco: si te dan el final y piden el inicial, divide. Fundamento: Gestión financiera, Tema 8, página 7."
+    },
+    {
+      "sourceQuestion": 1016,
+      "sourceEvaluation": 6,
+      "repeated": false,
+      "topic": 8,
+      "page": 7,
+      "verified": false,
+      "reviewed": true,
+      "question": "Mi hermano Carmelo necesita financiación para comprarse una moto, así que me pide 2.000 € que me devolverá dentro de 5 años a un tipo de interés anual del 5 % utilizando un sistema de capitalización simple. ¿Qué cantidad me tendrá que devolver finalmente mi hermano?",
+      "options": [
+        "Cn= 2.500 €",
+        "Cn= 2.315,25 €",
+        "Cn= 2.100 €",
+        "Cn= 2.510 €"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Explicación: Cn = 2.500 €. En capitalización simple, los intereses se calculan siempre sobre el capital inicial: Cn = C₀ × (1 + i × n) = 2.000 × (1 + 0,05 × 5) = 2.000 × 1,25 = 2.500 €, es decir, 100 € de interés al año durante 5 años. 2.100 € sería el resultado a un solo año (el ejemplo del tema: 2.000 × 1,05). 2.315,25 € sale de capitalizar a interés compuesto durante 3 años (2.000 × 1,05³), y en compuesto a 5 años serían 2.552,56 €. 2.510 € no sale de ninguna fórmula. Truco: simple = interés siempre igual cada año (suma); compuesto = interés sobre interés (multiplica). Fundamento: Gestión financiera, Tema 8, página 7."
+    },
+    {
+      "sourceQuestion": 1010,
+      "sourceEvaluation": 6,
+      "repeated": false,
+      "topic": 8,
+      "page": 11,
+      "verified": false,
+      "reviewed": true,
+      "question": "¿Para qué se utilizan los números comerciales?",
+      "options": [
+        "Se utiliza para calcular la comisión de apertura y estudio en el inicio",
+        "Se utiliza para saber la deuda que tenemos con la entidad bancaria.",
+        "Se utiliza para calcular los intereses.",
+        "Se utiliza para saber el saldo que le debemos al banco"
       ],
       "correctAnswer": 2,
-      "explanation": "Explicación: Control. El Tema 14 explica que el control presupuestario compara lo real con lo previsto y distingue tres fases: A) comparación entre los resultados reales y los presupuestados; B) análisis de las diferencias detectadas (las desviaciones y sus causas); C) corrección, incorporando las modificaciones necesarias, ya sea ajustando el presupuesto a la nueva situación o rectificando las actuaciones. «Control» no es una de sus fases: es el nombre de todo el proceso. Para no fallar: control presupuestario = Comparar → Analizar → Corregir. Fundamento: Gestión financiera, Tema 14, página 12."
+      "explanation": "Explicación: Se utiliza para calcular los intereses. En la liquidación de una cuenta corriente o de crédito, el Tema 8 explica los pasos: ordenar los movimientos por fecha valor, calcular los días que ha estado vigente cada saldo, calcular los números comerciales (saldo × días), separando deudores y acreedores, y con ellos liquidar los intereses. Ejemplo del tema: intereses acreedores = (1.042.200 × 0,07) / 360 = 202,65 €. No sirven para calcular la comisión de apertura y estudio (que es un porcentaje del límite al formalizar), ni para saber la deuda o el saldo con el banco: el saldo se ve en la propia cuenta. Clave: número comercial = capital × días, la base del cálculo del interés. Fundamento: Gestión financiera, Tema 8, página 11."
+    },
+    {
+      "sourceQuestion": 1030,
+      "sourceEvaluation": 6,
+      "repeated": false,
+      "topic": 9,
+      "page": 7,
+      "verified": true,
+      "reviewed": true,
+      "question": "He solicitado un préstamo a la entidad bancaria de 100.000 € a devolver en 5 años al tipo 7 % anual. Se aplica el método americano y las cuotas son anuales. ¿Cuál sería el término amortizativo “a” del primer año?",
+      "options": [
+        "0",
+        "7000",
+        "107000",
+        "24389"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Explicación: 7.000 €. En el método americano, durante la vida del préstamo solo se pagan intereses y el capital se devuelve de una vez al final. Cada año: a = I = C × i = 100.000 × 0,07 = 7.000 €; el último año se paga además el capital: 7.000 + 100.000 = 107.000 €. Es exactamente el ejemplo del Tema 9 (tabla con 7.000, 7.000, 7.000, 7.000 y 107.000). Por eso 107.000 es el término del último año, no del primero; 0 sería no pagar nada (ni siquiera intereses), y 24.389 € sería la cuota constante del método francés. Clave: americano = intereses todos los años y todo el capital al final. Fundamento: Gestión financiera, Tema 9, página 7."
+    },
+    {
+      "sourceQuestion": 1048,
+      "sourceEvaluation": 6,
+      "repeated": false,
+      "topic": 9,
+      "page": 7,
+      "verified": true,
+      "reviewed": true,
+      "question": "Dentro de los métodos de amortización ¿Cómo se llama el que se caracteriza por reembolso único con pago periódico de intereses?",
+      "options": [
+        "Sistema americano",
+        "Método Simple",
+        "Sistema Francés",
+        "Cuotas de amortización constantes"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Explicación: Sistema americano. Entre los métodos de amortización del Tema 9 está el de «reembolso único con pago periódico de intereses», que es el sistema americano: el capital se devuelve entero al cancelar el préstamo, pero los intereses se pagan en cada periodo (en el ejemplo, 7.000 € al año y 107.000 € el último). El «método simple» (préstamo simple) también devuelve el capital de una vez, pero junto con todos los intereses al final, sin pagos periódicos. El sistema francés tiene términos amortizativos (cuotas totales) constantes, y el de cuotas de amortización constantes devuelve la misma cantidad de capital cada periodo. Truco: americano = solo intereses y el capital de golpe al final. Fundamento: Gestión financiera, Tema 9, página 7."
     }
   ]
 }

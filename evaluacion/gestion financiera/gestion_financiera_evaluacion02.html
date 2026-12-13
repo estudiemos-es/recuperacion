@@ -394,7 +394,7 @@ html{scrollbar-color:var(--nx-violet) transparent}
         <a class="agente-home-link agente-next-link" id="agente-next-exam" href="#" hidden>Siguiente examen ›</a>
       </nav>
       <script>/* Botón «Siguiente examen»: la EVA siguiente de la misma asignatura; desde la última, vuelve a la EVA 01. */
-      (function(){var a=document.getElementById("agente-next-exam"),m=location.pathname.match(/([a-z_]+)_evaluacion(\d+)\.html$/i);if(!a||!m)return;var ult={contabilidad:8,gestion_financiera:7,gestion_rrhh:8,ingles:8,sostenibilidad:8}[m[1]],n=parseInt(m[2],10);if(!ult)return;var s=n<ult?n+1:1,nn=(s<10?"0":"")+s;a.href=m[1]+"_evaluacion"+nn+".html";a.textContent=n<ult?"Siguiente examen · EVA "+nn+" ›":"Volver a EVA 01 ↺";a.hidden=false;})();</script>
+      (function(){var a=document.getElementById("agente-next-exam"),m=location.pathname.match(/([a-z_]+)_evaluacion(\d+)\.html$/i);if(!a||!m)return;var ult={contabilidad:8,gestion_financiera:7,gestion_rrhh:8,ingles:10,sostenibilidad:8}[m[1]],n=parseInt(m[2],10);if(!ult)return;var s=n<ult?n+1:1,nn=(s<10?"0":"")+s;a.href=m[1]+"_evaluacion"+nn+".html";a.textContent=n<ult?"Siguiente examen · EVA "+nn+" ›":"Volver a EVA 01 ↺";a.hidden=false;})();</script>
       <h1>GESTIÓN FINANCIERA - EVALUACIÓN 02</h1>
       <div id="live-stats-container" aria-live="polite">
         <span class="stat-item">Aciertos: <strong id="live-correct" class="stat-correct">0</strong></span>
@@ -475,22 +475,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Las dos anteriores: factoring y descuento de efectos. Ambos son productos de activo a corto plazo que adelantan dinero a la empresa por sus cobros pendientes: en el descuento, el banco anticipa el importe de las letras o efectos antes de su vencimiento; en el factoring, la empresa cede sus facturas a una entidad que se las cobra y le anticipa el dinero. El tema los incluye a los dos entre los productos de activo a corto plazo, junto con créditos, microcréditos y confirming. Fundamento: Gestión financiera, Tema 5, página 4."
     },
     {
-      "sourceQuestion": 14,
+      "sourceQuestion": 1025,
       "sourceEvaluation": 2,
       "repeated": false,
-      "topic": 3,
-      "page": 10,
+      "topic": 13,
+      "page": 6,
       "verified": true,
       "reviewed": true,
-      "question": "Una subvención o ayuda ¿tiene efectos fiscales ?",
+      "question": "Cuál de los siguientes tipos de inversiones no corresponde a la clasificación en base a la relación entre las inversiones:",
       "options": [
-        "No tiene efectos fiscales.",
-        "En el impuesto de sociedades y en el IRPF",
-        "Solo tiene efecto fiscal el 50% de la ayuda o subvención.",
-        "En el IAE únicamente y a efectos informativos"
+        "Productivas.",
+        "Complementarias.",
+        "Independientes.",
+        "Sustitutivas."
       ],
-      "correctAnswer": 1,
-      "explanation": "Explicación: En el impuesto de sociedades y en el IRPF. Según el tema, las ayudas y subvenciones vinculadas a la actividad económica están, en general, sujetas y no exentas de tributación: las personas físicas las declaran en el IRPF y las personas jurídicas en el impuesto de sociedades. No tributa solo el 50 %, y el IAE no grava las subvenciones. El ejercicio en que se imputa depende del tipo de ayuda: si es de capital se reparte según la amortización del bien, y si es de explotación se imputa al 100 % en el año. Fundamento: Gestión financiera, Tema 3, página 10."
+      "correctAnswer": 0,
+      "explanation": "Explicación: Productivas. Las inversiones pueden clasificarse con varios criterios. Según la relación que tienen entre sí, son complementarias (hacer una facilita o exige la otra), independientes (no se afectan) o sustitutivas, también llamadas excluyentes (hacer una impide hacer la otra). «Productivas» pertenece a otro criterio, el de la finalidad, que el Tema 13 enumera así: productivas (bienes de producción), de mantenimiento, de reducción de costes, de ampliación de oferta y de apertura de nuevos mercados. Nota: la clasificación según la relación entre inversiones no aparece en el texto extraído del PDF; es la clasificación habitual de la materia. Truco: «relación» = cómo se llevan entre ellas. Fundamento: Gestión financiera, Tema 13, página 6."
     },
     {
       "sourceQuestion": 44,
@@ -637,40 +637,40 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: 100.000 € por cuenta y titular. Según el tema, el FGD garantiza hasta 100.000 € por titular y entidad, es decir, por cada persona titular en cada banco, si la entidad presenta problemas de solvencia. Las opciones de 50.000 € no corresponden a la cobertura, y «por cuenta corriente» sin más no tiene en cuenta que el límite se aplica a cada titular. Fíjate en que la redacción de Canvas dice «por cuenta y titular» y la del tema «por titular y entidad». Fundamento: Gestión financiera, Tema 4, página 12."
     },
     {
-      "sourceQuestion": 12,
+      "sourceQuestion": 1006,
       "sourceEvaluation": 2,
       "repeated": false,
-      "topic": 4,
+      "topic": 13,
       "page": 8,
-      "verified": false,
+      "verified": true,
       "reviewed": true,
-      "question": "¿Qué diferencia existe entre tarjeta de crédito y tarjeta de débito?",
+      "question": "Criterios para estudiar los proyectos de inversión:",
       "options": [
-        "El saldo de la tarjeta de crédito corresponde con el saldo en cuenta corriente. Sin embargo, en las tarjetas de débito se opera con dinero prestado por la entidad bancaria.",
-        "En ambos casos, las entidades bancarias estudian su concesión y establecen el límite de dinero disponible que varía de un cliente a otro, en función de su situación.",
-        "El saldo de la tarjeta de débito corresponde con el saldo en cuenta corriente. Sin embargo, en las tarjetas de crédito se opera con dinero prestado por la entidad bancaria.",
-        "El saldo de las tarjetas de crédito corresponde con la cuenta mancomunada con mi madre y la débito corresponde a un crédito que me concede la entidad financiera"
+        "Estático.",
+        "Dinámico.",
+        "Estático y dinámico.",
+        "Estático, dinámico y mixto."
       ],
       "correctAnswer": 2,
-      "explanation": "Explicación: El saldo de la tarjeta de débito corresponde al saldo de la cuenta corriente; en cambio, con la de crédito se opera con dinero prestado por la entidad. Por eso con la de débito el cargo es automático en la cuenta, y con la de crédito los pagos del mes se cargan juntos al final del periodo. En el caso práctico del tema, a Lucía le conviene la tarjeta de crédito: puede pagar ahora y que el cargo llegue el día 30, cuando ya habrá recibido el dinero. La primera opción invierte los conceptos y las otras no describen ninguna de las dos tarjetas. Fundamento: Gestión financiera, Tema 4, página 8."
+      "explanation": "Explicación: Estático y dinámico. El Tema 13 dice que, para evaluar correctamente un proyecto de inversión, «se puede recurrir a dos criterios». El estático es más limitado: «sólo tiene en cuenta los cobros y pagos, pero no el momento en que estos se producen» (por ejemplo, el payback simple o la tasa de rendimiento contable). El dinámico es más completo: además tiene en cuenta cuándo se producen esos cobros y pagos, actualizando el dinero (VAN, TIR). Por eso no es solo uno de los dos, y no existe un tercer criterio «mixto». Curiosidad del tema: el payback es estático, pero si se actualizan los flujos se convierte en payback descontado, que es dinámico. Fundamento: Gestión financiera, Tema 13, página 8."
     },
     {
-      "sourceQuestion": 20,
+      "sourceQuestion": 1091,
       "sourceEvaluation": 2,
       "repeated": false,
-      "topic": 2,
-      "page": 6,
-      "verified": false,
+      "topic": 13,
+      "page": 9,
+      "verified": true,
       "reviewed": true,
-      "question": "¿Cómo se ordena el pasivo en el Balance?",
+      "question": "El método del pay back estático:",
       "options": [
-        "De menor a mayor exigibilidad",
-        "De menor a mayor liquidez",
-        "De mayor a menor exigibilidad",
-        "De mayor a menor liquidez"
+        "Se centra en la liquidez.",
+        "Se centra en los costes.",
+        "Se centra en los flujos de caja.",
+        "Se centra en los beneficios."
       ],
       "correctAnswer": 0,
-      "explanation": "Explicación: De menor a mayor exigibilidad. El pasivo y el patrimonio neto se ordenan según el plazo en que hay que devolverlos: primero el patrimonio neto, que es lo que la empresa debe a sus propietarios y no se exige como una deuda; después el pasivo no corriente (largo plazo) y, por último, el pasivo corriente (deudas a corto plazo, las más exigibles). La liquidez es el criterio que ordena el activo, no el pasivo. El tema explica el orden del activo por liquidez y describe el pasivo como las obligaciones de pago de la empresa, pero no formula de forma expresa la regla de exigibilidad. Fundamento: Gestión financiera, Tema 2, página 6."
+      "explanation": "Explicación: Se centra en la liquidez. El Tema 13 describe el pay-back estático o plazo de recuperación como «un método que se centra más en el estudio de la liquidez que en el de la rentabilidad»: se calcula acumulando los flujos de caja anuales hasta el momento en que se iguala o supera el desembolso inicial, y responde a la pregunta de cuánto se tarda en recuperar lo invertido. Usa los flujos de caja como herramienta, pero no se centra en ellos ni en los beneficios: ignora lo que pasa después de recuperar la inversión, por eso no mide la rentabilidad. Tampoco se centra en los costes (eso es el método de comparación de costes). Truco: payback = ¿cuándo recupero mi dinero? Fundamento: Gestión financiera, Tema 13, página 9."
     },
     {
       "sourceQuestion": 24,
@@ -745,22 +745,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Cuenta corriente. Su principal ventaja es la libre disposición y la liquidez inmediata: el dinero se puede usar en cualquier momento por cajero, ventanilla, transferencia, tarjeta o Bizum. La cuenta de ahorro está pensada para tener pocos movimientos, y el fondo de inversión y el plan de pensiones son productos de inversión y ahorro a largo plazo, por lo que su dinero no está disponible al instante (el plan de pensiones está pensado para la jubilación). Fundamento: Gestión financiera, Tema 4, página 7."
     },
     {
-      "sourceQuestion": 18,
+      "sourceQuestion": 1046,
       "sourceEvaluation": 2,
       "repeated": false,
-      "topic": 4,
+      "topic": 13,
       "page": 10,
-      "verified": true,
+      "verified": false,
       "reviewed": true,
-      "question": "Si una entidad financiera española se declarara en quiebra, ¿que pasaría si tuviera ahorros en esa entidad?",
+      "question": "Los métodos dinámicos:",
       "options": [
-        "Nada, ya que el Estado asumiría y protegería todos los ahorros.",
-        "El Fondo de Garantía de Depósitos cubriría todos los ahorros por encima de 100.000€",
-        "El Fondo de Garantía de Depósitos cubriría hasta 100.000 €.",
-        "El Fondo de Garantía de Depósitos cubriría hasta 150.000 €."
+        "Utilizan el interés compuesto.",
+        "Son más realistas.",
+        "Incluyen la magnitud tiempo.",
+        "Todas las anteriores."
       ],
-      "correctAnswer": 2,
-      "explanation": "Explicación: El Fondo de Garantía de Depósitos cubriría hasta 100.000 €. Si la entidad tiene problemas de solvencia, el FGD garantiza los depósitos hasta 100.000 € por titular y entidad; lo que supere esa cantidad no está garantizado. Por eso no es cierto que el Estado proteja todos los ahorros, que se cubra lo que excede de 100.000 € o que el límite sea de 150.000 €. Fundamento: Gestión financiera, Tema 4, página 10."
+      "correctAnswer": 3,
+      "explanation": "Explicación: Todas las anteriores. El Tema 13 explica que los métodos dinámicos (VAN, TIR, payback descontado) «son más realistas e incorporan la variable tiempo en sus cálculos», y que para ello trabajan «con la fórmula del interés compuesto», actualizando cada flujo según el año en que se cobra o se paga. Las tres opciones describen, por tanto, características ciertas a la vez. Su ventaja frente a los estáticos es justo esa: los estáticos, «al no incorporar la variable tiempo, no tienen en cuenta que no es lo mismo recibir un dinero ahora que dentro de un año o de dos». Clave: dinámico = tiempo + interés compuesto + más realismo. Fundamento: Gestión financiera, Tema 13, página 10."
     },
     {
       "sourceQuestion": 68,
@@ -781,22 +781,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: La que presente mayor TAE. Para comparar dos depósitos hay que usar la TAE (Tasa Anual Equivalente), porque además del tipo de interés incluye las comisiones y los gastos, y así permite comparar productos de forma homogénea. Fijarse solo en el tipo de interés o solo en las comisiones da una visión parcial, y una TAE de 0 significaría que el depósito no da ninguna rentabilidad. Fundamento: Gestión financiera, Tema 4, página 11."
     },
     {
-      "sourceQuestion": 8,
+      "sourceQuestion": 1074,
       "sourceEvaluation": 2,
       "repeated": false,
-      "topic": 5,
-      "page": 4,
+      "topic": 13,
+      "page": 10,
       "verified": false,
       "reviewed": true,
-      "question": "En las operaciones con los productos de pasivo",
+      "question": "Factores de rentabilidad:",
       "options": [
-        "Las entidades financieras ofrecen el servicio de préstamo a las unidades económicas carentes de liquidez.",
-        "Las entidades financieras ofrecen el servicio de préstamo a las unidades económicas ahorradoras.",
-        "Las entidades financieras captan los ahorros de las unidades económicas con excedente.",
-        "Las entidades financieras invierten en bonos y obligaciones para sacar mayor rentabilidad a su excedente"
+        "Tipo de interés.",
+        "Tasa de inflación.",
+        "Prima de riesgo.",
+        "Todas las anteriores."
       ],
-      "correctAnswer": 2,
-      "explanation": "Explicación: Las entidades financieras captan los ahorros de las unidades económicas con excedente. Los productos de pasivo son los fondos que la entidad recibe de los ahorradores (cuentas, depósitos…) y que, para ella, son una deuda. Con esos fondos concede productos de activo (préstamos, créditos) a quienes tienen déficit de financiación. Prestar dinero es, por tanto, operar con productos de activo, no de pasivo, e invertir el excedente de la entidad no es lo que define a un producto de pasivo. Fundamento: Gestión financiera, Tema 5, página 4."
+      "correctAnswer": 3,
+      "explanation": "Explicación: Todas las anteriores. La rentabilidad que se exige a una inversión (la tasa con la que se actualizan los flujos en el VAN) depende de varios factores. El tipo de interés del dinero, porque es lo que podrías ganar sin arriesgar. La tasa de inflación, porque si los precios suben, el dinero pierde valor y hay que exigir más; el Tema 13 menciona que, al incorporar la inflación, el payback se convierte en payback descontado. Y la prima de riesgo, el extra que se pide por asumir un riesgo mayor (a más riesgo, más rentabilidad exigida, según el Tema 1). Como los tres influyen a la vez, la respuesta es «todas». Truco: rentabilidad exigida ≈ interés sin riesgo + inflación + prima de riesgo. Fundamento: Gestión financiera, Tema 13, página 10."
     },
     {
       "sourceQuestion": 57,
@@ -871,22 +871,22 @@ html{scrollbar-color:var(--nx-violet) transparent}
       "explanation": "Explicación: Préstamos. El tema clasifica los productos de activo por plazo: a largo plazo, préstamos, leasing y renting; a corto plazo, créditos, microcréditos, descuento comercial, factoring y confirming. Por eso factoring y confirming son de corto plazo y «Todas las anteriores» no es correcta. Fundamento: Gestión financiera, Tema 5, página 4."
     },
     {
-      "sourceQuestion": 28,
+      "sourceQuestion": 1058,
       "sourceEvaluation": 2,
       "repeated": false,
-      "topic": 5,
-      "page": 5,
+      "topic": 13,
+      "page": 12,
       "verified": true,
       "reviewed": true,
-      "question": "Esta garantía se basa en la propia solvencia del deudor o una tercera persona (física o jurídica), que responderían con sus bienes personales y tangibles, presentes o futuros.",
+      "question": "La TIR y el VAN.",
       "options": [
-        "Garantía real y personal",
-        "Garantía base",
-        "Garantía de tipo real",
-        "Garantía personal"
+        "La TIR se calcula en términos relativos y el VAN absolutos.",
+        "La TIR se calcula en términos relativos y el VAN relativos.",
+        "La TIR se calcula en términos absolutos y el VAN absolutos.",
+        "La TIR se calcula en términos absolutos y el VAN relativos."
       ],
-      "correctAnswer": 3,
-      "explanation": "Explicación: Garantía personal. Se basa en la solvencia del propio deudor o de un tercero, que responden con todos sus bienes, presentes o futuros. Es habitual en productos a corto plazo, como créditos personales o créditos nómina. La garantía real, en cambio, se apoya en un bien concreto que respalda la operación (prenda o hipoteca). «Garantía base» y la combinación «real y personal» no son la definición que da el tema. Fundamento: Gestión financiera, Tema 5, página 5."
+      "correctAnswer": 0,
+      "explanation": "Explicación: La TIR se calcula en términos relativos y el VAN en absolutos. El Tema 13 explica que la TIR, «a diferencia del VAN, que calcula la rentabilidad en términos de unidades de valor monetario, calcula la rentabilidad en términos relativos y viene expresada en porcentaje». Es decir, el VAN da euros (cuánto valor añade el proyecto, por ejemplo 2.264 €) y la TIR da un porcentaje (la rentabilidad del proyecto, por ejemplo un 18 %). Se define la TIR como la tasa que hace que el VAN sea cero, y un proyecto interesa si la TIR supera la rentabilidad exigida. Las otras combinaciones invierten o igualan los dos conceptos. Truco: VAN = euros; TIR = %. Fundamento: Gestión financiera, Tema 13, página 12."
     },
     {
       "sourceQuestion": 67,
