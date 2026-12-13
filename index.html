@@ -84,6 +84,7 @@ main{max-width:1400px;margin:0 auto;padding:20px clamp(12px,3vw,28px) 60px}
 .reg-resumen b{display:block;font-size:20px;color:#fff}
 .reg-resumen span{font-size:11px;letter-spacing:.08em;color:var(--sub);text-transform:uppercase}
 .reg-scroll{display:flex;justify-content:center;overflow-x:auto;padding-bottom:10px}
+.reg-scroll:has(.reg-todas){display:block}
 .reg-bloque{flex:none;margin:0 auto;border-collapse:collapse;font:600 13px/1 'Outfit',system-ui,sans-serif;background:#0d1626;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.45),0 0 0 1px rgba(56,217,255,.18)}
 .reg-bloque th,.reg-bloque td{border:1px solid rgba(255,255,255,.08);text-align:center;padding:0 6px;height:26px;min-width:78px}
 .reg-bloque td.c-B,.reg-bloque td.c-M,.reg-bloque td.c-S{font-weight:700}
@@ -94,6 +95,15 @@ main{max-width:1400px;margin:0 auto;padding:20px clamp(12px,3vw,28px) 60px}
 .reg-bloque tbody tr:hover td.num{background:#cfe6ff}
 .reg-bloque tfoot td{height:24px;color:#cfe9f5;background:#132743;font-size:11px}
 .reg-bloque tfoot tr.nota td{font-size:12px}
+.reg-pestanas:empty,.reg-resumen:empty{display:none}
+.reg-todas{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px;width:100%;min-width:1060px}
+.reg-bloque.compacta{width:100%;margin:0;font-size:11px;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.4),0 0 0 1px rgba(56,217,255,.14)}
+.reg-bloque.compacta th,.reg-bloque.compacta td{min-width:0;padding:0 2px;height:21px}
+.reg-bloque.compacta td.num{min-width:0;width:22%}
+.reg-bloque.compacta thead tr:first-child th{font-size:12px;height:32px;letter-spacing:.12em}
+.reg-bloque.compacta thead tr:nth-child(2) th{font-size:11px;cursor:help}
+.reg-bloque.compacta tfoot td{font-size:10px}
+.reg-bloque thead tr:nth-child(2) th:hover{background:#1d3a63;color:#fff}
 .c-B{background:#1f8a5b;color:#fff}.c-M{background:#c0392b;color:#fff}.c-S{background:#d49b16;color:#1a1200}
 .reg-vacio{color:var(--sub);font-size:14px;padding:6px 0}
 .fila{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
@@ -367,6 +377,41 @@ function notaDe(r){
   return Math.max(0, (b - m / 3) / 30 * 10);
 }
 const coma = x => x.toFixed(2).replace(".", ",");
+const EST = { B: "bien", M: "mal", S: "sin contestar" };
+function tablaRegistro(n, ints, esEva, maxInt, compacta){
+  const que = esEva ? "esta evaluación" : "este tema";
+  const llevas = ints.filter(i => (i.r || "").replace(/-/g, "")).length;
+  const titulo = (esEva ? (compacta ? "EVA " : "EVALUACIÓN ") : "TEMA ") + String(n).padStart(2, "0");
+  let h = `<table class="reg-bloque${compacta ? " compacta" : ""}"><thead><tr><th colspan="${maxInt + 1}" title="Llevas ${llevas} ${llevas === 1 ? "intento" : "intentos"} en ${que}">${titulo}</th></tr><tr><th title="Número de pregunta">N.º</th>`;
+  for (let k = 1; k <= maxInt; k++) {
+    const it = ints[k - 1] || {}, r = it.r || "";
+    const hecho = r.replace(/-/g, "");
+    const info = hecho ? ` · ${it.f ? it.f + " · " : ""}nota ${coma(notaDe(r))}` : " · sin hacer todavía";
+    h += `<th title="Intento ${k}${info}\nLlevas ${llevas} ${llevas === 1 ? "intento" : "intentos"} en ${que}">${String(k).padStart(2, "0")}</th>`;
+  }
+  h += "</tr></thead><tbody>";
+  for (let q = 0; q < 30; q++) {
+    h += `<tr><td class="num">${String(q + 1).padStart(2, "0")}</td>`;
+    for (let k = 0; k < maxInt; k++) {
+      const x = ((ints[k] || {}).r || "")[q] || "-";
+      h += x === "-" ? "<td></td>" : `<td class="c-${x}" title="Intento ${k + 1} · pregunta ${q + 1}: ${EST[x]}">${x}</td>`;
+    }
+    h += "</tr>";
+  }
+  h += '</tbody><tfoot><tr class="nota"><td title="Nota de cada intento">Nota</td>';
+  for (let k = 0; k < maxInt; k++) {
+    const r = (ints[k] || {}).r || "";
+    if (!r.replace(/-/g, "")) { h += "<td></td>"; continue; }
+    const nota = notaDe(r);
+    h += `<td style="background:${color(nota)};color:#fff" title="Intento ${k + 1}: nota ${coma(nota)}">${compacta ? nota.toFixed(1).replace(".", ",") : coma(nota)}</td>`;
+  }
+  h += `</tr><tr><td title="Fecha de cada intento">${compacta ? "Día" : "Fecha"}</td>`;
+  for (let k = 0; k < maxInt; k++) {
+    const f = (ints[k] || {}).f || "";
+    h += `<td title="${esc(f ? "Intento " + (k + 1) + ": " + f : "")}">${esc(compacta ? f.split("/").slice(0, 2).join("/") : f)}</td>`;
+  }
+  return h + "</tr></tfoot></table>";
+}
 function pintarRegistro(){
   const caja = $("registro"), pest = $("reg-pestanas"), res = $("reg-resumen");
   if (!REGISTRO) { pest.innerHTML = res.innerHTML = ""; caja.innerHTML = '<p class="reg-vacio">Cargando tu registro…</p>'; return; }
@@ -375,6 +420,18 @@ function pintarRegistro(){
   const hechos = ints => (ints || []).filter(i => (i.r || "").replace(/-/g, ""));
   const datos = new Map((REGISTRO[nombre] || []).map(b => [b.n, b.intentos || []]));
   const total = esEva ? (DATOS[REG.k].evas.length || 8) : (DATOS[REG.k].temas.length || 15);
+  const MAX = 5;
+  if (esEva) {
+    // Todas las evaluaciones juntas en la misma pantalla, 5 intentos cada una
+    pest.innerHTML = res.innerHTML = "";
+    let html = `<div class="reg-todas" style="--n:${total}">`;
+    for (let n = 1; n <= total; n++) {
+      const ints = datos.get(n) || [];
+      html += tablaRegistro(n, ints, true, Math.max(MAX, ints.length), true);
+    }
+    caja.innerHTML = html + "</div>";
+    return;
+  }
   const clave = REG.k + "|" + REG.t;
   let n = REG.sel[clave];
   if (!n || n > total) { n = 1; for (let i = 1; i <= total; i++) if (hechos(datos.get(i)).length) { n = i; break; } REG.sel[clave] = n; }
@@ -382,40 +439,16 @@ function pintarRegistro(){
   let p = "";
   for (let i = 1; i <= total; i++) {
     const c = hechos(datos.get(i)).length;
-    p += `<button type="button" data-n="${i}" class="${i === n ? "activo " : ""}${c ? "hay" : ""}" title="${esEva ? "Evaluación" : "Tema"} ${i}"><small>${esEva ? "EVA" : "TEMA"}</small>${String(i).padStart(2, "0")}<em>${c ? c + (c === 1 ? " intento" : " intentos") : "sin hacer"}</em></button>`;
+    p += `<button type="button" data-n="${i}" class="${i === n ? "activo " : ""}${c ? "hay" : ""}" title="Tema ${i}"><small>TEMA</small>${String(i).padStart(2, "0")}<em>${c ? c + (c === 1 ? " intento" : " intentos") : "sin hacer"}</em></button>`;
   }
   pest.innerHTML = p;
-  // Todos los intentos de la pestaña elegida (como mínimo 4 en EVA y 5 en temas; más si el registro los trae)
   const ints = datos.get(n) || [];
-  const maxInt = Math.max(esEva ? 4 : 5, ints.length);
   const notas = hechos(ints).map(i => notaDe(i.r));
   const ultimo = [...ints].reverse().find(i => (i.r || "").replace(/-/g, ""));
   res.innerHTML = notas.length
     ? `<div><b>${notas.length}</b><span>intentos</span></div><div><b>${coma(Math.max(...notas))}</b><span>mejor nota</span></div><div><b>${coma(notas.reduce((a, x) => a + x, 0) / notas.length)}</b><span>media</span></div><div><b>${esc((ultimo && ultimo.f) || "—")}</b><span>último intento</span></div>`
-    : `<div><b>—</b><span>Aún no has hecho ${esEva ? "esta evaluación" : "este tema"}</span></div>`;
-  const titulo = (esEva ? "EVALUACIÓN " : "TEMA ") + String(n).padStart(2, "0");
-  let h = `<table class="reg-bloque"><thead><tr><th colspan="${maxInt + 1}">${titulo}</th></tr><tr><th>N.º</th>`;
-  for (let k = 1; k <= maxInt; k++) h += `<th>INT. ${String(k).padStart(2, "0")}</th>`;
-  h += "</tr></thead><tbody>";
-  for (let q = 0; q < 30; q++) {
-    h += `<tr><td class="num">${String(q + 1).padStart(2, "0")}</td>`;
-    for (let k = 0; k < maxInt; k++) {
-      const x = ((ints[k] || {}).r || "")[q] || "-";
-      h += x === "-" ? "<td></td>" : `<td class="c-${x}">${x}</td>`;
-    }
-    h += "</tr>";
-  }
-  h += '</tbody><tfoot><tr class="nota"><td>Nota</td>';
-  for (let k = 0; k < maxInt; k++) {
-    const r = (ints[k] || {}).r || "";
-    if (!r.replace(/-/g, "")) { h += "<td></td>"; continue; }
-    const nota = notaDe(r);
-    h += `<td style="background:${color(nota)};color:#fff">${coma(nota)}</td>`;
-  }
-  h += "</tr><tr><td>Fecha</td>";
-  for (let k = 0; k < maxInt; k++) h += `<td>${esc((ints[k] || {}).f || "")}</td>`;
-  h += "</tr></tfoot></table>";
-  caja.innerHTML = h;
+    : `<div><b>—</b><span>Aún no has hecho este tema</span></div>`;
+  caja.innerHTML = tablaRegistro(n, ints, false, Math.max(MAX, ints.length), false);
 }
 document.addEventListener("click", e => {
   const t = e.target.closest("#reg-pestanas button");
