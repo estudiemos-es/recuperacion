@@ -30,12 +30,17 @@
     css.textContent =
       // Franja propia arriba: la página baja 44px y la insignia no tapa ningún botón.
       "body{padding-top:44px!important}" +
-      "#clase-barra{position:fixed;top:0;left:0;right:0;height:40px;z-index:99999;display:flex;align-items:center;justify-content:flex-end;padding:0 14px;" +
+      "#clase-barra{position:fixed;top:0;left:0;right:0;height:40px;z-index:99999;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;" +
       "background:rgba(6,12,24,.92);border-bottom:1px solid rgba(56,217,255,.25);backdrop-filter:blur(6px)}" +
       "#clase-tel{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;" +
       "font:600 13px/1 'Outfit','Segoe UI',system-ui,sans-serif;letter-spacing:.08em;color:#e8fbff;background:rgba(8,16,30,.9);" +
       "border:1px solid rgba(56,217,255,.55);box-shadow:0 0 12px rgba(56,217,255,.2);text-decoration:none}" +
-      "#clase-tel svg{color:#38d9ff;flex:none}#clase-tel:hover{border-color:#7fdcff}";
+      "#clase-tel svg{color:#38d9ff;flex:none}#clase-tel:hover{border-color:#7fdcff}" +
+      // Marca de la web a la izquierda (igual que la portada): vuelve al inicio
+      "#clase-marca{margin-right:auto;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:800 13px/1 'Outfit','Segoe UI',system-ui,sans-serif;letter-spacing:.2em;" +
+      "background:linear-gradient(90deg,#38d9ff,#c06bff,#2fffb2);-webkit-background-clip:text;background-clip:text;color:transparent}" +
+      "#clase-marca svg{flex:none}#clase-marca:hover{filter:brightness(1.25)}" +
+      "@media (max-width:420px){#clase-marca span{display:none}#clase-tel{padding:6px 10px;font-size:12px}}";
     document.head.appendChild(css);
     var a = document.createElement("a");
     a.id = "clase-tel";
@@ -45,6 +50,12 @@
     a.lastChild.textContent = TEL;
     var barra = document.createElement("div");
     barra.id = "clase-barra";
+    var m = document.createElement("a");
+    m.id = "clase-marca";
+    m.href = BASE + "index.html";
+    m.title = "Volver al inicio";
+    m.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#38d9ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>RECUPERACIÓN</span>';
+    barra.appendChild(m);
     barra.appendChild(a);
     document.body.appendChild(barra);
   }

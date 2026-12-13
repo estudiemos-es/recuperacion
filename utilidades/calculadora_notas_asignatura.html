@@ -7,7 +7,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -303,7 +303,36 @@
         width: 205px;
       }
     }
+    /* ---------- Estilo común de la web (14/12/2026): oscuro, panel de cristal y fuente Outfit ---------- */
+    :root{--ink-color:#e9f3ff;--pencil-color:#93a7c2;--blue-ink:#fff;--danger:#ff5d7a;--ok:#2fffb2}
+    body{background:radial-gradient(1200px 600px at 10% -10%,rgba(56,217,255,.14),transparent 60%),radial-gradient(900px 500px at 100% 0%,rgba(192,107,255,.12),transparent 60%),#060b16;font-family:'Outfit',system-ui,'Segoe UI',sans-serif}
+    html.en-marco,html.en-marco body{background:transparent}
+    .notebook{background:rgba(10,18,34,.82);background-image:none;border:1px solid rgba(56,217,255,.3);border-radius:18px;padding:1.6rem 1.6rem 2rem;
+      box-shadow:0 30px 60px -30px rgba(0,0,0,.9),0 0 30px -12px rgba(56,217,255,.35);backdrop-filter:blur(8px)}
+    .notebook::before{display:none}
+    h1{text-decoration:none;font-size:1.45rem;line-height:1.3;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:.6rem;
+      background:linear-gradient(90deg,#38d9ff,#c06bff,#2fffb2);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .desc,.system-note{font-size:.95rem}
+    .selector-box{border:1px solid rgba(118,209,255,.2);background:rgba(255,255,255,.03);border-radius:14px}
+    .selector-title{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#93a7c2}
+    select,input[type="number"],button{font-family:'Outfit',system-ui,sans-serif}
+    select{font-size:1rem;color:#fff;background:rgba(4,10,20,.85);border:1px solid rgba(56,217,255,.4);border-radius:10px;padding:.6rem .7rem}
+    select option{background:#0a1222;color:#fff}
+    .line-item{line-height:1.3;min-height:0;padding:.55rem .8rem;margin-bottom:.5rem;align-items:center;border:1px solid rgba(118,209,255,.14);border-radius:12px;background:rgba(255,255,255,.025)}
+    .label{font-size:1rem;min-width:0}
+    .badge{color:#38d9ff;font-size:.8rem}
+    input[type="number"]{width:84px;font-size:1.1rem;color:#fff;background:rgba(4,10,20,.85);border:1px solid rgba(56,217,255,.4);border-radius:10px;padding:.35rem .55rem}
+    input[type="number"]:focus{border:1px solid #38d9ff;box-shadow:0 0 0 3px rgba(56,217,255,.2)}
+    .calc-val{font-size:.95rem}
+    .post-it{width:250px;transform:none;border-radius:18px;background:linear-gradient(135deg,rgba(56,217,255,.14),rgba(192,107,255,.16));
+      border:1px solid rgba(56,217,255,.45);box-shadow:0 0 30px -8px rgba(56,217,255,.45)}
+    .post-it small{color:#93a7c2;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem}
+    .estado{font-size:1rem}
+    button{border:0;border-radius:12px;background:linear-gradient(135deg,#38d9ff,#2fffb2);color:#03202a;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem;padding:.75rem 1.5rem}
+    button:hover{background:linear-gradient(135deg,#38d9ff,#2fffb2);filter:brightness(1.1)}
+    @media (max-width:520px){.notebook{padding:1rem .8rem 1.4rem}h1{font-size:1.15rem}.line-item{line-height:1.3;min-height:0}.label{font-size:.95rem}}
   </style>
+<script>if(window.self!==window.top)document.documentElement.classList.add('en-marco')</script>
 </head>
 <body>
 

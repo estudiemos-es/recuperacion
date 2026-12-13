@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Casos prácticos · Gestión financiera</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#03140b;--panel:rgba(10,40,24,.82);--line:rgba(40,200,110,.35);--txt:#eefcf3;--mut:#a9cdb8;--cy:#82ffb4;--vi:#28c86e;--pk:#00c8a0;--ok:#34d399;--bad:#ff5c7a;--am:#ffc24a}
 *{box-sizing:border-box}
@@ -151,6 +152,12 @@ table{font-size:.72rem}th,td{padding:3px 4px}
 .lect td.n{text-align:right;font-variant-numeric:tabular-nums}
 /* Móvil: que una tabla ancha no ensanche la página */
 @media(max-width:760px){.layout,.card{grid-template-columns:minmax(0,1fr)}.stage,.qbox,.sbox,.side,.lect{min-width:0}}
+/* Estilo común de la web (14/12/2026): mismo fondo, paneles y fuente que la portada; solo cambia el color de la asignatura */
+:root{--bg:#060b16;--panel:rgba(10,18,34,.82);--txt:#e9f3ff;--mut:#93a7c2}
+body{font-family:'Outfit',system-ui,'Segoe UI',sans-serif}
+.bg{background:radial-gradient(1200px 600px at 10% -10%,rgba(56,217,255,.14),transparent 60%),radial-gradient(900px 500px at 100% 0%,rgba(192,107,255,.12),transparent 60%),var(--bg)}
+.a1{opacity:.2}.a2{background:radial-gradient(circle,#38d9ff 0%,transparent 65%);opacity:.12}.a3{background:radial-gradient(circle,#c06bff 0%,transparent 65%);opacity:.12}
+.side,.qbox,.sbox{background:rgba(10,18,34,.72)}
 </style>
 </head>
 <body>
@@ -468,5 +475,6 @@ document.addEventListener("keydown", function(e){
   document.addEventListener("visibilitychange", function(){ if (!document.hidden && !quieto) requestAnimationFrame(paso); });
 })();
 </script>
+<script src="../../js/config.js"></script><script src="../../js/clase.js"></script><script src="../../js/navegacion.js"></script>
 </body>
 </html>
