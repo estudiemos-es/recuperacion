@@ -158,6 +158,8 @@ body{font-family:'Outfit',system-ui,'Segoe UI',sans-serif}
 .bg{background:radial-gradient(1200px 600px at 10% -10%,rgba(56,217,255,.14),transparent 60%),radial-gradient(900px 500px at 100% 0%,rgba(192,107,255,.12),transparent 60%),var(--bg)}
 .a1{opacity:.2}.a2{background:radial-gradient(circle,#38d9ff 0%,transparent 65%);opacity:.12}.a3{background:radial-gradient(circle,#c06bff 0%,transparent 65%);opacity:.12}
 .side,.qbox,.sbox{background:rgba(10,18,34,.72)}
+/* Cabecera en una sola línea arriba: INICIO a la izquierda y el título a su altura (13/12/2026) */
+@media(min-width:761px){.top{position:absolute;top:14px;left:20px;height:48px;display:flex;align-items:center;z-index:3}h1{min-height:48px;margin:0 0 2px}}
 </style>
 </head>
 <body>
