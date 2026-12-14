@@ -425,8 +425,7 @@ function detalle(k, j){
   var h = "<div class='det'><div class='det-t'>📚 Explicación para aprender</div>";
   h += "<div class='fase idea'><h5>🧠 Para entenderlo</h5><p>"+d.idea+"</p></div>";
   h += "<div class='fase resol'><h5>🔎 Paso a paso, explicado</h5><ol>"+d.pasos.map(function(p){return "<li>"+p+"</li>";}).join("")+"</ol></div>";
-  var ot = Object.keys(d.otras).sort().map(function(l){ var mia = (L[j] === l && j !== k.c); return "<li"+(mia?" class='tuya'":"")+"><b class='let'>"+l+"</b>"+(mia?"<span class='tu'>la que marcaste</span>":"")+" "+d.otras[l]+"</li>"; }).join("");
-  h += "<div class='fase nudo'><h5>❌ Por qué no son las otras</h5><ul class='otras'>"+ot+"</ul></div>";
+  // (sin sección «Por qué no son las otras», a petición del dueño)
   h += "<div class='fase clave'><h5>💡 Clave para el examen</h5><p>"+d.clave+"</p></div></div>";
   return h;
 }
