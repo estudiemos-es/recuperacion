@@ -142,6 +142,10 @@ table{font-size:.72rem}th,td{padding:3px 4px}
 #sol.cuaderno .seguro-nota,#sol.cuaderno .fase{background:none;border:none;color:#1d2740}
 #sol.cuaderno h5{color:#123f9c}
 @media (max-width:700px){#sol.cuaderno{padding:20px 16px 24px 40px;font-size:1rem;background-image:linear-gradient(90deg,transparent 26px,#f2a7a7 26px,#f2a7a7 28px,transparent 28px),repeating-linear-gradient(180deg,#fffdf6 0,#fffdf6 31px,#cddcf0 31px,#cddcf0 32px)}}
+.ctx{font-size:1rem!important;line-height:1.7!important;padding:14px 18px!important}
+.ctx p{margin:0 0 8px}.ctx p:last-child{margin-bottom:0}
+.ctx ul{margin:2px 0 10px 4px;padding-left:20px}.ctx li{margin:3px 0}
+.q{font-size:1.05rem;line-height:1.55;margin-top:14px!important}
 .it.exam{color:#ffd54a}.it.exam .dot{border-color:#ffd54a;color:#ffd54a}.it.exam.cur{color:#ffe27a}
 .card.lectura{grid-template-columns:1fr}
 .lt{margin:4px 0 10px;font-size:1.15rem;color:#fff}
@@ -482,7 +486,7 @@ function pintaCaso(){
     pintaLateral();
     return;
   }
-  var ctx = k.bal ? BAL : k.bal2 ? BAL2 : k.van2 ? VAN2 : k.van3 ? VAN3 : k.van ? VAN : k.rode ? RODE : (k.ctx ? "<div class='ctx'>"+k.ctx+"</div>" : "");
+  var ctx = k.bal ? BAL : k.bal2 ? BAL2 : k.van2 ? VAN2 : k.van3 ? VAN3 : k.van ? VAN : k.rode ? RODE : (k.ctx ? "<div class='ctx'>"+enunciado(k.ctx)+"</div>" : "");
   var h = "<div class='card'><div class='qbox'><div class='head'><span><span class='tag'>"+k.t+"</span>"+(k.seguro?"<span class='seguro'>🔥 ENTRA SEGURO</span>":"")+"</span><span class='pos'>Caso "+(pos+1)+" de "+v.length+"</span></div>"+ctx+"<div class='q'>"+k.q+"</div><div class='ops'>";
   k.o.forEach(function(op, j){ h += "<button type='button' class='op' data-i='"+i+"' data-j='"+j+"'><span class='l'>"+L[j]+"</span><span>"+op+"</span></button>"; });
   h += "</div><div class='nav'><button class='btn' id='prev' type='button'"+(pos===0?" disabled":"")+">◀ Anterior</button><button class='btn' id='next' type='button'"+(pos===v.length-1?" disabled":"")+">Siguiente ▶</button></div></div>";
@@ -513,6 +517,32 @@ function cuaderno(p){
   if (m) { tit = m[1]; cuerpo = m[2]; }
   var partes = cuerpo.replace(/([^A-ZÁÉÍÓÚ]\.)\s+(?=[A-ZÁÉÍÓÚÑ¿«(]|<b>)/g, "$1\u0001").split("\u0001");
   return (tit ? "<span class='pt'>" + tit + "</span>" : "") + partes.map(function(x){ return "<span class='ln'>" + x + "</span>"; }).join("");
+}
+function mayus(x){ return x.replace(/^(\s*(?:<[^>]+>)*\s*)([a-záéíóúñ])/, function(m, a, b){ return a + b.toUpperCase(); }); }
+function trocear(x, sep){
+  // Corta por «sep» solo fuera de paréntesis
+  var out = [], prof = 0, ini = 0;
+  for (var i = 0; i < x.length; i++) {
+    var c = x.charAt(i);
+    if (c === "(") prof++; else if (c === ")") prof = Math.max(0, prof - 1);
+    else if (prof === 0 && x.substr(i, sep.length) === sep) { out.push(x.slice(ini, i)); ini = i + sep.length; }
+  }
+  out.push(x.slice(ini));
+  return out.map(function(s){ return s.trim(); }).filter(Boolean);
+}
+function enunciado(t){
+  if (/<table|<ul|<br/i.test(t)) return mayus(t);
+  var frases = mayus(t.trim()).replace(/([^A-ZÁÉÍÓÚ]\.)\s+(?=[A-ZÁÉÍÓÚÑ¿«(]|<b>)/g, "$1\u0001").split("\u0001");
+  return frases.map(function(f){
+    var partes = trocear(f, "; ");
+    var dos = partes.length > 1 ? trocear(partes[0], ": ") : [];
+    if (partes.length > 1 && dos.length > 1) {
+      var intro = dos[0] + ":", items = [dos.slice(1).join(": ")].concat(partes.slice(1));
+      items = items.map(function(s){ return mayus(s.replace(/^\d+\)\s*/, "").replace(/\.$/, "")); });
+      return "<p>" + intro + "</p><ul>" + items.map(function(s){ return "<li>" + s + "</li>"; }).join("") + "</ul>";
+    }
+    return "<p>" + f + "</p>";
+  }).join("");
 }
 function cuenta(){
   var ids = Object.keys(estado).filter(function(i){ return CASOS[i].tipo === filtro; });
