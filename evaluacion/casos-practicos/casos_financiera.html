@@ -125,6 +125,23 @@ main{padding:8px 10px 30px}h1{gap:10px;margin:6px 0 10px}h1 span{font-size:1.15r
 table{font-size:.72rem}th,td{padding:3px 4px}
 .op{padding:9px 10px}
 }
+.card{grid-template-columns:minmax(0,1fr)!important}
+#sol.cuaderno{display:block;margin:18px 0 8px;position:static;max-width:none;color:#1d2740;font-size:1.08rem;line-height:32px;
+  background-color:#fffdf6;background-image:linear-gradient(90deg,transparent 58px,#f2a7a7 58px,#f2a7a7 60px,transparent 60px),repeating-linear-gradient(180deg,#fffdf6 0,#fffdf6 31px,#cddcf0 31px,#cddcf0 32px);
+  border:none;border-radius:6px;padding:28px 36px 32px 84px;box-shadow:0 12px 34px rgba(0,0,0,.5);-webkit-backdrop-filter:none;backdrop-filter:none}
+#sol.cuaderno h4{color:#b0361f;font-size:1.3rem;letter-spacing:.08em;margin:0;line-height:32px}
+#sol.cuaderno .res{background:none;border:none;padding:0;margin:0 0 32px;font-weight:800;line-height:32px}
+#sol.cuaderno .res.ok{color:#127a39}#sol.cuaderno .res.bad{color:#b3261e}
+#sol.cuaderno .wait{background:none;border:none;color:#4a5878;line-height:32px}
+#sol.cuaderno ol{list-style:none;margin:0;padding:0}
+#sol.cuaderno li{margin:0 0 32px;padding:0}
+#sol.cuaderno .pt{display:block;color:#123f9c;font-weight:800;font-size:1.12rem}
+#sol.cuaderno .ln{display:block}
+#sol.cuaderno b{color:#0a2a6e}
+#sol.cuaderno .ojo{color:#b0361f;font-weight:800}
+#sol.cuaderno .seguro-nota,#sol.cuaderno .fase{background:none;border:none;color:#1d2740}
+#sol.cuaderno h5{color:#123f9c}
+@media (max-width:700px){#sol.cuaderno{padding:20px 16px 24px 40px;font-size:1rem;background-image:linear-gradient(90deg,transparent 26px,#f2a7a7 26px,#f2a7a7 28px,transparent 28px),repeating-linear-gradient(180deg,#fffdf6 0,#fffdf6 31px,#cddcf0 31px,#cddcf0 32px)}}
 .it.exam{color:#ffd54a}.it.exam .dot{border-color:#ffd54a;color:#ffd54a}.it.exam.cur{color:#ffe27a}
 .card.lectura{grid-template-columns:1fr}
 .lt{margin:4px 0 10px;font-size:1.15rem;color:#fff}
@@ -190,6 +207,7 @@ body{font-family:'Outfit',system-ui,'Segoe UI',sans-serif}
     </aside>
     <section class="stage" id="stage" aria-live="polite"></section>
   </div>
+  <aside class="sbox cuaderno" id="sol" aria-live="polite"></aside>
   <footer>Tipo test: responde y la solución aparece al lado (teclas ← → y A-D). Examen de diciembre: en amarillo, los casos prácticos del examen ordinario; los demás son del mismo tipo para practicar. Esta página no guarda ni envía ningún dato.</footer>
 </main>
 <script>
@@ -417,7 +435,7 @@ function pintaCaso(){
   var h = "<div class='card'><div class='qbox'><div class='head'><span><span class='tag'>"+k.t+"</span>"+(k.seguro?"<span class='seguro'>🔥 ENTRA SEGURO</span>":"")+"</span><span class='pos'>Caso "+(pos+1)+" de "+v.length+"</span></div>"+ctx+"<div class='q'>"+k.q+"</div><div class='ops'>";
   k.o.forEach(function(op, j){ h += "<button type='button' class='op' data-i='"+i+"' data-j='"+j+"'><span class='l'>"+L[j]+"</span><span>"+op+"</span></button>"; });
   h += "</div><div class='nav'><button class='btn' id='prev' type='button'"+(pos===0?" disabled":"")+">◀ Anterior</button><button class='btn' id='next' type='button'"+(pos===v.length-1?" disabled":"")+">Siguiente ▶</button></div></div>";
-  h += "<aside class='sbox' id='sol'></aside></div>";
+  h += "</div>";
   var st = document.getElementById("stage");
   st.className = "stage k-" + k.a;
   st.innerHTML = h;
@@ -436,7 +454,14 @@ function pintaSol(){
   var i = actual, k = CASOS[i], s = document.getElementById("sol"), j = estado[i];
   if (j === undefined) { s.innerHTML = "<h4>SOLUCIÓN</h4><div class='wait'><b>?</b>Elige una respuesta y aquí verás la solución paso a paso.</div>"; return; }
   document.querySelectorAll("#stage .op").forEach(function(b, n){ b.disabled = true; if (n === k.c) b.classList.add("ok"); else if (n === j) b.classList.add("bad"); });
-  s.innerHTML = "<h4>SOLUCIÓN PASO A PASO</h4><div class='res "+(j===k.c?"ok":"bad")+"'>"+(j===k.c ? "✔ ¡Correcto! Respuesta "+L[k.c] : "✘ Has marcado la "+L[j]+". La correcta es la "+L[k.c])+"</div>"+(k.seguro?"<div class='seguro-nota'>🔥 Lo dijo la profesora en la clase del 9/12: el VAN entra en el examen «sí o sí».</div>":"")+"<ol>"+k.p.map(function(p){return "<li>"+p+"</li>";}).join("")+"</ol><div>"+k.x+"</div>"+detalle(k, j);
+  s.innerHTML = "<h4>SOLUCIÓN PASO A PASO</h4><div class='res "+(j===k.c?"ok":"bad")+"'>"+(j===k.c ? "✔ ¡Correcto! Respuesta "+L[k.c] : "✘ Has marcado la "+L[j]+". La correcta es la "+L[k.c])+"</div>"+(k.seguro?"<div class='seguro-nota'>🔥 Lo dijo la profesora en la clase del 9/12: el VAN entra en el examen «sí o sí».</div>":"")+"<ol>"+k.p.map(function(p){return "<li>"+cuaderno(p)+"</li>";}).join("")+"</ol><div>"+k.x+"</div>"+detalle(k, j);
+}
+function cuaderno(p){
+  // Título del paso en su línea y cada frase en otra (no corta «H.P.» ni «S.L.»)
+  var m = p.match(/^<b>([^<]*)<\/b>\s*([\s\S]*)$/), tit = "", cuerpo = p;
+  if (m) { tit = m[1]; cuerpo = m[2]; }
+  var partes = cuerpo.replace(/([^A-ZÁÉÍÓÚ]\.)\s+(?=[A-ZÁÉÍÓÚÑ¿«(]|<b>)/g, "$1\u0001").split("\u0001");
+  return (tit ? "<span class='pt'>" + tit + "</span>" : "") + partes.map(function(x){ return "<span class='ln'>" + x + "</span>"; }).join("");
 }
 function cuenta(){
   var ids = Object.keys(estado).filter(function(i){ return CASOS[i].tipo === filtro; });
@@ -451,7 +476,7 @@ function mover(d){ var v = visibles(), p = v.indexOf(actual) + d; if (p >= 0 && 
 function responder(j){
   var i = actual; if (estado[i] !== undefined) return;
   estado[i] = j; pintaSol(); pintaLateral();
-  if (window.innerWidth <= 1000) { var s = document.getElementById("sol"); if (s && s.scrollIntoView) s.scrollIntoView({behavior:"smooth", block:"start"}); }
+  if (true) { var s = document.getElementById("sol"); if (s && s.scrollIntoView) s.scrollIntoView({behavior:"smooth", block:"start"}); }
 }
 document.addEventListener("click", function(e){
   var t = e.target.closest(".tab"); if (t) { filtro = t.dataset.f; actual = visibles()[0]; pintaLateral(); pintaCaso(); window.scrollTo(0, 0); return; }
