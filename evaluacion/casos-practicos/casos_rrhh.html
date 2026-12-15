@@ -125,6 +125,7 @@ main{padding:8px 10px 30px}h1{gap:10px;margin:6px 0 10px}h1 span{font-size:1.15r
 table{font-size:.72rem}th,td{padding:3px 4px}
 .op{padding:9px 10px}
 }
+.it.exam{color:#ffd54a}.it.exam .dot{border-color:#ffd54a;color:#ffd54a}.it.exam.cur{color:#ffe27a}
 .card.lectura{grid-template-columns:1fr}
 .lt{margin:4px 0 10px;font-size:1.15rem;color:#fff}
 .lect{font-size:.95rem;line-height:1.6}
@@ -189,7 +190,7 @@ body{font-family:'Outfit',system-ui,'Segoe UI',sans-serif}
     </aside>
     <section class="stage" id="stage" aria-live="polite"></section>
   </div>
-  <footer>Tipo test: responde y la solución aparece al lado (teclas ← → y A-D). Examen de diciembre: los casos prácticos del examen ordinario y del simulacro, con 4 más de cada tipo para practicar. Esta página no guarda ni envía ningún dato.</footer>
+  <footer>Tipo test: responde y la solución aparece al lado (teclas ← → y A-D). Examen de diciembre: en amarillo, los casos prácticos del examen ordinario; los demás son del mismo tipo para practicar. Esta página no guarda ni envía ningún dato.</footer>
 </main>
 <script>
 var CASOS = [
@@ -386,14 +387,14 @@ function pintaLateral(){
     if (on) {
       h += "<ul class='list'>";
       visibles().forEach(function(i, n){
-        h += "<li><button type='button' class='it "+clase(i)+(i===actual?" cur":"")+"' data-i='"+i+"' style='--c:"+colorDe(CASOS[i].a)+"'><span class='dot'>"+(clase(i)==="ok"?"✔":clase(i)==="bad"?"✘":n+1)+"</span>"+CORTO[i]+(CASOS[i].seguro?" <span class='fire' title='Entra seguro'>🔥</span>":"")+"</button></li>";
+        h += "<li><button type='button' class='it "+clase(i)+(i===actual?" cur":"")+(CASOS[i].ex?" exam":"")+"' data-i='"+i+"' style='--c:"+colorDe(CASOS[i].a)+"'><span class='dot'>"+(clase(i)==="ok"?"✔":clase(i)==="bad"?"✘":n+1)+"</span>"+CORTO[i]+(CASOS[i].seguro?" <span class='fire' title='Entra seguro'>🔥</span>":"")+"</button></li>";
       });
       h += "</ul>";
     }
   });
   document.getElementById("tabs").innerHTML = h;
   document.getElementById("nums").innerHTML = visibles().map(function(i, n){
-    return "<button type='button' class='it "+clase(i)+(i===actual?" cur":"")+"' data-i='"+i+"' style='--c:"+colorDe(CASOS[i].a)+"' title='"+CORTO[i]+"'><span class='dot'>"+(clase(i)==="ok"?"✔":clase(i)==="bad"?"✘":n+1)+"</span>"+(CASOS[i].seguro?"<span class='fire'>🔥</span>":"")+"</button>";
+    return "<button type='button' class='it "+clase(i)+(i===actual?" cur":"")+(CASOS[i].ex?" exam":"")+"' data-i='"+i+"' style='--c:"+colorDe(CASOS[i].a)+"' title='"+CORTO[i]+"'><span class='dot'>"+(clase(i)==="ok"?"✔":clase(i)==="bad"?"✘":n+1)+"</span>"+(CASOS[i].seguro?"<span class='fire'>🔥</span>":"")+"</button>";
   }).join("");
   var cur = document.querySelector("#nums .cur"); if (cur && cur.scrollIntoView) cur.scrollIntoView({block:"nearest", inline:"center"});
   document.getElementById("app").dataset.f = filtro;
