@@ -440,6 +440,28 @@
             sostenibilidad: { numQ: 10, my: 'A B B C D A C B A A' }
         };
 
+        // SOLUCIÓN OFICIAL (Davante, 15/12/2026), copiada de las hojas de respuestas:
+        // Contabilidad 8132 · RRHH 8130 · Gestión financiera 8131 · Inglés 8186 · Sostenibilidad 8185.
+        // Se aplica una vez por navegador (marca solucionAplicada).
+        const SOLUCION_VERSION = '2026-12-15';
+        const SOLUCION = {
+            contabilidad:   'A A C C A B D D C A A A B D A B A B A D',
+            rrhh:           'D A D B B A C A A C A A B A D A D B A C',
+            financiera:     'B A B C B B A C A D C A D A A A B B A B',
+            ingles:         'D A D B B C B A A B A D B A B B B C D A',
+            sostenibilidad: 'A B B C D A C B A A'
+        };
+
+        function aplicarSolucion(modId) {
+            const sol = SOLUCION[modId];
+            const data = appData[modId];
+            if (!sol || data.solucionAplicada === SOLUCION_VERSION) return;
+            sol.split(' ').forEach((letra, idx) => {
+                if (data.answers[idx]) data.answers[idx].sol = letra;
+            });
+            data.solucionAplicada = SOLUCION_VERSION;
+        }
+
         function aplicarMiExamen(modId) {
             const preset = MI_EXAMEN[modId];
             const data = appData[modId];
@@ -470,6 +492,7 @@
                 }
 
                 aplicarMiExamen(mod.id);
+                aplicarSolucion(mod.id);
 
                 // «Mi examen» y «Solución» empiezan vacíos: se rellenan a mano
                 // y se guardan en este navegador (no se sobrescriben al recargar).
