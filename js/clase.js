@@ -48,7 +48,7 @@
     a.href = BASE + "index.html";
     a.title = "Tu cuenta · volver al inicio";
     a.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/></svg><span></span>';
-    a.lastChild.textContent = TEL;
+    a.lastChild.textContent = "***" + TEL.slice(-4);  // 16/12/2026: nunca el número entero en pantalla
     var barra = document.createElement("div");
     barra.id = "clase-barra";
     var m = document.createElement("a");
