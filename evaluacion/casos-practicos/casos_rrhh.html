@@ -252,6 +252,8 @@ body:not(.modo-menu) #menu{display:none}
 .mn-ley{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:.85rem;color:#566179}
 .mn-ley i{width:14px;height:14px;border-radius:4px;background:#fde68a;border:1px solid #d99a06}
 .mn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.mn-sec{margin:22px 0 10px;font-size:1.02rem;color:#3b4560;display:flex;align-items:center;gap:10px}.mn-sec:first-of-type{margin-top:4px}
+.mn-sec::after{content:"";flex:1;height:1px;background:#e6dccb}.mn-sec.exam{color:#92400e}
 .mn-g{border-radius:16px;padding:14px 16px 16px;background:#fffdf6;border:1px solid #e6dccb;box-shadow:0 4px 14px rgba(60,45,20,.06)}
 .mn-g.exam{background:#fff7d6;border:2px solid #e0a800;box-shadow:0 4px 16px rgba(224,168,0,.18)}
 .mn-t{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 12px;font-weight:700;font-size:1.05rem;color:#1d2740}
@@ -596,8 +598,14 @@ function pintaMenu(){
   });
   var ids = Object.keys(estado), ok = ids.filter(function(i){ return CASOS[i].tipo === "temas" || estado[i] === CASOS[i].c; }).length;
   var h = "<div class='mn-res'><span><b>" + ids.length + "</b> de " + CASOS.length + " casos hechos</span><span class='ok'><b>" + ok + "</b> aciertos</span><span class='bad'><b>" + (ids.length - ok) + "</b> fallos</span>"
-    + "<span class='mn-ley'><i></i> salió en el examen</span></div><div class='mn-grid'>";
-  grupos.forEach(function(G){
+    + "<span class='mn-ley'><i></i> salió en el examen</span></div>";
+  // Los tipos que salieron en el examen (amarillos), siempre juntos y arriba (petición del usuario, 17/12/2026)
+  var exam = grupos.filter(function(G){ return G.ex; }), resto = grupos.filter(function(G){ return !G.ex; });
+  grupos = exam.concat(resto);
+  if (exam.length) h += "<h3 class='mn-sec exam'>Salieron en el examen</h3>";
+  h += "<div class='mn-grid'>";
+  grupos.forEach(function(G, gi){
+    if (exam.length && resto.length && gi === exam.length) h += "</div><h3 class='mn-sec'>Más tipos de casos para practicar</h3><div class='mn-grid'>";
     h += "<div class='mn-g" + (G.ex ? " exam" : "") + "'><div class='mn-t'><span>" + G.n + "</span>" + (G.ex ? "<span class='mn-ex'>EXAMEN</span>" : "") + "<small>" + G.c.length + " casos</small></div><div class='mn-b'>";
     G.c.forEach(function(i, n){
       var k = CASOS[i], c = clase(i);
