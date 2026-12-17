@@ -634,7 +634,10 @@ function pintaMenu(){
     grupos[idx[g]].c.push(i); if (k.ex) grupos[idx[g]].ex = true;
   });
   var ids = Object.keys(estado), ok = ids.filter(function(i){ return CASOS[i].tipo === "temas" || estado[i] === CASOS[i].c; }).length;
-  var h = "<div class='mn-res'><span><b>" + ids.length + "</b> de " + CASOS.filter(function(k, i){ return activo(i); }).length + " casos hechos</span><span class='ok'><b>" + ok + "</b> aciertos</span><span class='bad'><b>" + (ids.length - ok) + "</b> fallos</span>"
+  var cuenta = function(tipo){ var v = CASOS.map(function(k, i){ return i; }).filter(function(i){ return CASOS[i].tipo === tipo && activo(i); });
+    return [v.filter(function(i){ return estado[i] !== undefined; }).length, v.length]; }, cDic = cuenta("dic"), cTest = cuenta("test");
+  var h = "<div class='mn-res'>" + (cDic[1] ? "<span><b>" + cDic[0] + "</b> de " + cDic[1] + " casos prácticos hechos</span>" : "")
+    + (cTest[1] ? "<span><b>" + cTest[0] + "</b> de " + cTest[1] + " preguntas tipo test</span>" : '') + "<span class='ok'><b>" + ok + "</b> aciertos</span><span class='bad'><b>" + (ids.length - ok) + "</b> fallos</span>"
     + (ids.length ? "<button type='button' class='mn-reset' data-g='*' title='Quitar todas las marcas de acierto y fallo'>↺ Borrar todo</button>" : "")
     + "<span class='mn-ley'><i></i> salió en el examen</span></div>";
   // Los tipos que salieron en el examen (amarillos), siempre juntos y arriba (petición del usuario, 17/12/2026)
