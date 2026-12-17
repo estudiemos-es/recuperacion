@@ -646,7 +646,7 @@ function pintaMenu(){
 function verMenu(){ document.body.classList.add("modo-menu"); pintaMenu(); window.scrollTo(0, 0); }
 function verCaso(){ document.body.classList.remove("modo-menu"); var g = document.getElementById("grupo-act"), k = CASOS[actual]; if (g && k) g.textContent = grupoDe(k) + (k.ex ? " · EXAMEN" : ""); }
 document.addEventListener("click", function(e){
-  var mb = e.target.closest(".mb"); if (mb) { var w = window.open(location.pathname + "#caso=" + mb.dataset.i, "_blank"); if (!w) { ir(+mb.dataset.i); window.scrollTo(0, 0); } return; }
+  var mb = e.target.closest(".mb"); if (mb) { var w = window.open(location.href.split("#")[0] + "#caso=" + mb.dataset.i, "_blank"); if (!w) { ir(+mb.dataset.i); window.scrollTo(0, 0); } return; }
   if (e.target.closest("#a-full")) { pantallaCompleta(!document.fullscreenElement); return; }
   if (e.target.closest("#a-menu")) { if (SOLO) { window.close(); location.hash = ""; } verMenu(); return; }
   var t = e.target.closest(".tab"); if (t) { filtro = t.dataset.f; actual = visibles()[0]; pintaLateral(); pintaCaso(); window.scrollTo(0, 0); return; }
