@@ -265,6 +265,10 @@ body:not(.modo-menu) #menu{display:none}
 .mn-n{font-weight:700;font-size:1.08rem;line-height:1.25;color:#1d2740}
 .mn-ex{flex:none;font-size:.68rem;font-weight:800;letter-spacing:.1em;padding:4px 9px;border-radius:7px;color:#fff;background:linear-gradient(180deg,#f5c518,#d49b00);box-shadow:0 2px 0 #9a7000;text-shadow:0 1px 0 rgba(0,0,0,.15)}
 .mn-sub{display:flex;justify-content:space-between;margin:6px 0 8px;font-size:.8rem;color:#7a849b}
+.mn-sub > span:last-child{display:inline-flex;align-items:center;gap:8px}
+.mn-rg,.mn-reset{font:600 .75rem 'Outfit',system-ui,sans-serif;padding:3px 9px;border-radius:8px;border:1px solid #ddd2bf;background:linear-gradient(180deg,#fff,#f1ebdf);color:#566179;cursor:pointer;box-shadow:0 2px 0 #d3c6ae;transition:transform .12s,box-shadow .12s}
+.mn-rg:hover,.mn-reset:hover{color:#b91c1c;border-color:#f0a8a8}.mn-rg:active,.mn-reset:active{transform:translateY(2px);box-shadow:0 0 0 #d3c6ae}
+.mn-reset{font-size:.82rem;padding:5px 12px}
 .mn-pr{height:6px;border-radius:6px;background:rgba(60,45,20,.08);overflow:hidden;margin-bottom:16px}
 .mn-pr i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#34d399,#15803d)}
 .mn-b{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 9px;margin-top:auto}
@@ -618,10 +622,11 @@ function pintaMenu(){
   });
   var ids = Object.keys(estado), ok = ids.filter(function(i){ return CASOS[i].tipo === "temas" || estado[i] === CASOS[i].c; }).length;
   var h = "<div class='mn-res'><span><b>" + ids.length + "</b> de " + CASOS.length + " casos hechos</span><span class='ok'><b>" + ok + "</b> aciertos</span><span class='bad'><b>" + (ids.length - ok) + "</b> fallos</span>"
+    + (ids.length ? "<button type='button' class='mn-reset' data-g='*' title='Quitar todas las marcas de acierto y fallo'>↺ Borrar todo</button>" : "")
     + "<span class='mn-ley'><i></i> salió en el examen</span></div>";
   // Los tipos que salieron en el examen (amarillos), siempre juntos y arriba (petición del usuario, 17/12/2026)
   var exam = grupos.filter(function(G){ return G.ex; }), resto = grupos.filter(function(G){ return !G.ex; });
-  grupos = exam.concat(resto);
+  grupos = exam.concat(resto); GRUPOS_MENU = grupos;
   if (exam.length) h += "<h3 class='mn-sec exam'>Salieron en el examen</h3>";
   h += "<div class='mn-grid'>";
   grupos.forEach(function(G, gi){
@@ -629,7 +634,8 @@ function pintaMenu(){
     // Tarjeta: cabecera alineada, barra de progreso y botonera fija de 4 columnas (diseño 17/12/2026)
     var hechos = G.c.filter(function(i){ return clase(i); }).length, pct = Math.round(hechos * 100 / G.c.length);
     h += "<div class='mn-g" + (G.ex ? " exam" : "") + "'><div class='mn-t'><span class='mn-n'>" + G.n + "</span>" + (G.ex ? "<span class='mn-ex'>EXAMEN</span>" : "") + "</div>"
-      + "<div class='mn-sub'><span>" + G.c.length + " casos</span><span>" + hechos + " hechos</span></div>"
+      + "<div class='mn-sub'><span>" + G.c.length + " casos</span><span>" + hechos + " hechos"
+      + (hechos ? "<button type='button' class='mn-rg' data-g='" + gi + "' title='Quitar las marcas de este tipo'>↺ Reiniciar</button>" : "") + "</span></div>"
       + "<div class='mn-pr'><i style='width:" + pct + "%'></i></div><div class='mn-b'>";
     G.c.forEach(function(i, n){
       var k = CASOS[i], c = clase(i);
@@ -657,6 +663,16 @@ document.addEventListener("keydown", function(e){
   else { var j = "abcd".indexOf((e.key || "").toLowerCase()); if (j >= 0) responder(j); }
 });
 (function(){ var m = (location.hash.match(/a=([a-z]+)/) || [])[1]; if (m && ASIG.some(function(g){ return g.f === m; })) filtro = m; actual = visibles()[0]; pintaLateral(); pintaCaso(); arranque(); })();
+// Reiniciar (petición del usuario, 17/12/2026): quitar las marcas de acierto/fallo de un tipo o de todos
+var GRUPOS_MENU = [];
+document.addEventListener("click", function(e){
+  var b = e.target.closest(".mn-rg, .mn-reset"); if (!b) return;
+  e.stopPropagation();
+  var todo = b.dataset.g === "*", G = todo ? null : GRUPOS_MENU[+b.dataset.g];
+  if (!confirm(todo ? "¿Borrar todas las marcas de acierto y fallo de esta asignatura?" : "¿Borrar las marcas de «" + G.n + "»?")) return;
+  if (todo) estado = {}; else G.c.forEach(function(i){ delete estado[i]; });
+  guardaEstado(); pintaMenu(); pintaLateral();
+}, true);
 function guardaEstado(){ try { localStorage.setItem(CLAVE_EST, JSON.stringify(estado)); } catch (e) {} }
 function pantallaCompleta(si){
   var el = document.documentElement;
