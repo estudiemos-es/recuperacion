@@ -287,6 +287,8 @@ body:not(.modo-menu) #menu{display:none}
 #barra-caso{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin:4px 0 14px}
 #grupo-act{font-weight:700;color:#7a3d00;font-size:1.02rem}
 @media(max-width:680px){.mn-grid{grid-template-columns:minmax(0,1fr)}.mn-ley{margin-left:0}.mn-t{min-height:0}.mb{height:44px}}
+#a-full{margin-left:auto}
+body.solo-caso #a-full{background:linear-gradient(180deg,#fcd34d,#e0a800);border-color:#c99300;color:#fff}
 </style>
 </head>
 <body>
@@ -298,7 +300,7 @@ body:not(.modo-menu) #menu{display:none}
   <h1><span><b>CASOS</b> PRÁCTICOS</span></h1>
   <p class="sub">Gestión financiera</p>
   <section id="menu" aria-label="Tipos de casos prácticos"></section>
-  <div id="barra-caso"><button type="button" id="a-menu" class="btn">☰ Todos los casos</button><span id="grupo-act"></span></div>
+  <div id="barra-caso"><button type="button" id="a-menu" class="btn">☰ Todos los casos</button><span id="grupo-act"></span><button type="button" id="a-full" class="btn">⛶ Pantalla completa</button></div>
   <div class="layout">
     <aside class="side" aria-label="Asignaturas y casos">
       <div class="score" aria-live="polite">
@@ -495,7 +497,8 @@ CASOS.forEach(function(k){ DETALLE.forEach(function(d){ if (k.q.indexOf(d.q) ===
 (function(){ var c = [], k2 = []; DICIEMBRE.forEach(function(k){ c.push(k); k2.push(k.corto); });
   CASOS.forEach(function(k, i){ if (k.a === PAG) { k.tipo = "test"; c.push(k); k2.push(CORTO[i]); } });
   TEMAS.forEach(function(k){ k.a = PAG; c.push(k); k2.push(k.corto); }); CASOS = c; CORTO = k2; })();
-var L = "ABCD", estado = {}, filtro = "dic", actual = 0;
+var CLAVE_EST = "casosEstado:" + location.pathname;
+var L = "ABCD", estado = (function(){ try { return JSON.parse(localStorage.getItem(CLAVE_EST)) || {}; } catch (e) { return {}; } })(), filtro = "dic", actual = 0;
 function visibles(){ var v = []; CASOS.forEach(function(k, i){ if (k.tipo === filtro) v.push(i); }); return v; }
 function clase(i){ return estado[i] === undefined ? "" : (CASOS[i].tipo === "temas" || estado[i] === CASOS[i].c ? "ok" : "bad"); }
 function marcaDot(i){ var c = clase(i); return c === "ok" ? "✔" : c === "bad" ? "✘" : (visibles().indexOf(i) + 1); }
@@ -528,7 +531,7 @@ function pintaCaso(){
   if (pos < 0) { actual = v[0]; pos = 0; }
   var k = CASOS[actual], i = actual;
   if (k.tipo === "temas") {
-    estado[i] = "leido";
+    estado[i] = "leido"; guardaEstado();
     var hl = "<div class='card lectura'><div class='qbox'><div class='head'><span class='tag'>"+k.t+"</span><span class='pos'>Caso "+(pos+1)+" de "+v.length+"</span></div><h3 class='lt'>"+k.titulo+"</h3><div class='lect'>"+k.html+"</div>";
     hl += "<div class='nav'><button class='btn' id='prev' type='button'"+(pos===0?" disabled":"")+">◀ Anterior</button><button class='btn' id='next' type='button'"+(pos===v.length-1?" disabled":"")+">Siguiente ▶</button></div></div></div>";
     var sl = document.getElementById("stage"); sl.className = "stage k-" + k.a; sl.innerHTML = hl;
@@ -605,7 +608,7 @@ function ir(i){ filtro = CASOS[i].tipo; actual = i; verCaso(); pintaLateral(); p
 function mover(d){ var v = visibles(), p = v.indexOf(actual) + d; if (p >= 0 && p < v.length) ir(v[p]); }
 function responder(j){
   var i = actual; if (estado[i] !== undefined) return;
-  estado[i] = j; pintaSol(); pintaLateral();
+  estado[i] = j; guardaEstado(); pintaSol(); pintaLateral();
   if (true) { var s = document.getElementById("sol"); if (s && s.scrollIntoView) s.scrollIntoView({behavior:"smooth", block:"start"}); }
 }
 function grupoDe(k){ return k.tipo === "dic" ? k.grupo : k.tipo === "test" ? "Tipo test" : "Casos de los temas"; }
@@ -643,8 +646,9 @@ function pintaMenu(){
 function verMenu(){ document.body.classList.add("modo-menu"); pintaMenu(); window.scrollTo(0, 0); }
 function verCaso(){ document.body.classList.remove("modo-menu"); var g = document.getElementById("grupo-act"), k = CASOS[actual]; if (g && k) g.textContent = grupoDe(k) + (k.ex ? " · EXAMEN" : ""); }
 document.addEventListener("click", function(e){
-  var mb = e.target.closest(".mb"); if (mb) { ir(+mb.dataset.i); window.scrollTo(0, 0); return; }
-  if (e.target.closest("#a-menu")) { verMenu(); return; }
+  var mb = e.target.closest(".mb"); if (mb) { var w = window.open(location.pathname + "#caso=" + mb.dataset.i, "_blank"); if (!w) { ir(+mb.dataset.i); window.scrollTo(0, 0); } return; }
+  if (e.target.closest("#a-full")) { pantallaCompleta(!document.fullscreenElement); return; }
+  if (e.target.closest("#a-menu")) { if (SOLO) { window.close(); location.hash = ""; } verMenu(); return; }
   var t = e.target.closest(".tab"); if (t) { filtro = t.dataset.f; actual = visibles()[0]; pintaLateral(); pintaCaso(); window.scrollTo(0, 0); return; }
   var it = e.target.closest(".it"); if (it) { ir(+it.dataset.i); return; }
   var op = e.target.closest(".op"); if (op && !op.disabled) { responder(+op.dataset.j); return; }
@@ -656,7 +660,36 @@ document.addEventListener("keydown", function(e){
   if (e.key === "ArrowRight") mover(1); else if (e.key === "ArrowLeft") mover(-1);
   else { var j = "abcd".indexOf((e.key || "").toLowerCase()); if (j >= 0) responder(j); }
 });
-(function(){ var m = (location.hash.match(/a=([a-z]+)/) || [])[1]; if (m && ASIG.some(function(g){ return g.f === m; })) filtro = m; actual = visibles()[0]; pintaLateral(); pintaCaso(); verMenu(); })();
+(function(){ var m = (location.hash.match(/a=([a-z]+)/) || [])[1]; if (m && ASIG.some(function(g){ return g.f === m; })) filtro = m; actual = visibles()[0]; pintaLateral(); pintaCaso(); arranque(); })();
+function guardaEstado(){ try { localStorage.setItem(CLAVE_EST, JSON.stringify(estado)); } catch (e) {} }
+function pantallaCompleta(si){
+  var el = document.documentElement;
+  try {
+    if (si && !document.fullscreenElement) (el.requestFullscreen || el.webkitRequestFullscreen).call(el).catch(function(){});
+    if (!si && document.fullscreenElement) document.exitFullscreen();
+  } catch (e) {}
+}
+var SOLO = false;
+function arranque(){
+  var m = /caso=(\d+)/.exec(location.hash);
+  if (m && CASOS[+m[1]]) {
+    // Pestaña de un solo caso: se abre directamente el caso. El navegador solo deja poner la pantalla completa
+    // tras un toque del usuario, así que se pide al cargar y, si no deja, con el primer toque o tecla.
+    SOLO = true; document.body.classList.add("solo-caso");
+    document.getElementById("a-menu").textContent = "✕ Cerrar caso";
+    ir(+m[1]); window.scrollTo(0, 0);
+    pantallaCompleta(true);
+    var una = function(){ pantallaCompleta(true); document.removeEventListener("pointerdown", una, true); document.removeEventListener("keydown", una, true); };
+    if (!document.fullscreenElement) { document.addEventListener("pointerdown", una, true); document.addEventListener("keydown", una, true); }
+  } else verMenu();
+}
+document.addEventListener("fullscreenchange", function(){ var b = document.getElementById("a-full"); if (b) b.textContent = document.fullscreenElement ? "⤢ Salir de pantalla completa" : "⛶ Pantalla completa"; });
+// El menú se actualiza solo cuando se responde un caso en otra pestaña
+window.addEventListener("storage", function(e){
+  if (e.key !== CLAVE_EST) return;
+  try { estado = JSON.parse(e.newValue) || {}; } catch (x) { estado = {}; }
+  if (document.body.classList.contains("modo-menu")) pintaMenu(); else { pintaLateral(); pintaCaso(); }
+});
 
 /* Red de partículas del fondo */
 (function(){
