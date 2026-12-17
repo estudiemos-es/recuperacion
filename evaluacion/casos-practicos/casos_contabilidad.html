@@ -643,6 +643,7 @@ function pintaMenu(){
     + "<span class='mn-ley'><i></i> salió en el examen</span></div>";
   // Los tipos que salieron en el examen (amarillos), siempre juntos y arriba (petición del usuario, 17/12/2026)
   var exam = grupos.filter(function(G){ return G.ex; }), resto = grupos.filter(function(G){ return !G.ex; });
+  resto = resto.filter(function(G){ return G.n !== "Tipo test"; }).concat(resto.filter(function(G){ return G.n === "Tipo test"; }));  // «Tipo test», siempre la última
   grupos = exam.concat(resto); GRUPOS_MENU = grupos;
   if (exam.length) h += "<h3 class='mn-sec exam'>Salieron en el examen</h3>";
   h += "<div class='mn-grid'>";
@@ -690,7 +691,7 @@ document.addEventListener("click", function(e){
   if (todo) estado = {}; else G.c.forEach(function(i){ delete estado[i]; });
   guardaEstado(); pintaMenu(); pintaLateral();
 }, true);
-function resTot(g){ var n = 0; RESERVA.forEach(function(k){ if (k.grupo === g) n++; }); return n; }
+function resTot(g){ var n = 0; RESERVA.forEach(function(k){ if (k.res && k.grupo === g) n++; }); return n; }
 function guardaExtra(){ try { localStorage.setItem(CLAVE_EXTRA, JSON.stringify(EXTRA)); } catch (e) {} }
 function accionesReserva(G, gi){
   var tot = resTot(G.n), ya = Math.min(EXTRA[G.n] || 0, tot);
