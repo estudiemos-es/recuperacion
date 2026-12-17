@@ -241,6 +241,31 @@ html body #nav-abajo{background:#fffdf6!important;border-color:#ddd4c3!important
 html body #nav-abajo a,html body #nav-abajo button{color:#3b4560!important}
 html body #nav-abajo .on{color:#1d2740!important;background:#fff3e2!important;box-shadow:inset 0 0 0 1px #e8b26a!important}
 html body #nav-abajo .on svg{color:#b45309!important;filter:none!important}
+/* ===== Menú inicial con botoneras (17/12/2026) ===== */
+html body .side{display:none!important}
+html body .layout{grid-template-columns:minmax(0,1fr)!important}
+body.modo-menu .layout,body.modo-menu #sol,body.modo-menu #barra-caso{display:none!important}
+body:not(.modo-menu) #menu{display:none}
+#menu{margin:6px 0 20px}
+.mn-res{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin:0 0 16px;padding:12px 18px;border-radius:14px;background:#fffdf6;border:1px solid #e6dccb;color:#3b4560;font-size:.95rem}
+.mn-res b{font-size:1.15rem;color:#1d2740}.mn-res .ok b{color:#15803d}.mn-res .bad b{color:#b91c1c}
+.mn-ley{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:.85rem;color:#566179}
+.mn-ley i{width:14px;height:14px;border-radius:4px;background:#fde68a;border:1px solid #d99a06}
+.mn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.mn-g{border-radius:16px;padding:14px 16px 16px;background:#fffdf6;border:1px solid #e6dccb;box-shadow:0 4px 14px rgba(60,45,20,.06)}
+.mn-g.exam{background:#fff7d6;border:2px solid #e0a800;box-shadow:0 4px 16px rgba(224,168,0,.18)}
+.mn-t{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 12px;font-weight:700;font-size:1.05rem;color:#1d2740}
+.mn-t small{margin-left:auto;font-weight:500;font-size:.8rem;color:#7a849b}
+.mn-ex{font-size:.72rem;font-weight:800;letter-spacing:.08em;padding:3px 8px;border-radius:6px;background:#e0a800;color:#fff}
+.mn-b{display:flex;flex-wrap:wrap;gap:8px}
+.mb{font:600 .9rem 'Outfit',system-ui,sans-serif;padding:9px 14px;border-radius:10px;border:1px solid #d6cbb6;background:#fff;color:#3b4560;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.mb:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(60,45,20,.12)}
+.mb.exam{background:#e0a800;border-color:#b98a00;color:#fff}
+.mb.ok{background:#e6f6ec;border-color:#15803d;color:#15803d}.mb.bad{background:#fdeaea;border-color:#b91c1c;color:#b91c1c}
+.mb.exam.ok,.mb.exam.bad{box-shadow:inset 0 0 0 2px #e0a800}
+#barra-caso{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin:4px 0 14px}
+#grupo-act{font-weight:700;color:#7a3d00;font-size:1.02rem}
+@media(max-width:760px){.mn-grid{grid-template-columns:minmax(0,1fr)}.mn-ley{margin-left:0}.mb{padding:10px 12px}}
 </style>
 </head>
 <body>
@@ -251,6 +276,8 @@ html body #nav-abajo .on svg{color:#b45309!important;filter:none!important}
   </div>
   <h1><span><b>CASOS</b> PRÁCTICOS</span></h1>
   <p class="sub">Contabilidad y fiscalidad</p>
+  <section id="menu" aria-label="Tipos de casos prácticos"></section>
+  <div id="barra-caso"><button type="button" id="a-menu" class="btn">☰ Todos los casos</button><span id="grupo-act"></span></div>
   <div class="layout">
     <aside class="side" aria-label="Asignaturas y casos">
       <div class="score" aria-live="polite">
@@ -553,14 +580,40 @@ function cuenta(){
   document.getElementById("s-ok").textContent = ok;
   document.getElementById("s-bad").textContent = ids.length - ok;
 }
-function ir(i){ actual = i; pintaLateral(); pintaCaso(); if (window.innerWidth <= 760) window.scrollTo(0, 0); }
+function ir(i){ filtro = CASOS[i].tipo; actual = i; verCaso(); pintaLateral(); pintaCaso(); if (window.innerWidth <= 760) window.scrollTo(0, 0); }
 function mover(d){ var v = visibles(), p = v.indexOf(actual) + d; if (p >= 0 && p < v.length) ir(v[p]); }
 function responder(j){
   var i = actual; if (estado[i] !== undefined) return;
   estado[i] = j; pintaSol(); pintaLateral();
   if (true) { var s = document.getElementById("sol"); if (s && s.scrollIntoView) s.scrollIntoView({behavior:"smooth", block:"start"}); }
 }
+function grupoDe(k){ return k.tipo === "dic" ? k.grupo : k.tipo === "test" ? "Tipo test" : "Casos de los temas"; }
+function pintaMenu(){
+  var grupos = [], idx = {};
+  CASOS.forEach(function(k, i){
+    var g = grupoDe(k);
+    if (!(g in idx)) { idx[g] = grupos.length; grupos.push({n: g, c: [], ex: false}); }
+    grupos[idx[g]].c.push(i); if (k.ex) grupos[idx[g]].ex = true;
+  });
+  var ids = Object.keys(estado), ok = ids.filter(function(i){ return CASOS[i].tipo === "temas" || estado[i] === CASOS[i].c; }).length;
+  var h = "<div class='mn-res'><span><b>" + ids.length + "</b> de " + CASOS.length + " casos hechos</span><span class='ok'><b>" + ok + "</b> aciertos</span><span class='bad'><b>" + (ids.length - ok) + "</b> fallos</span>"
+    + "<span class='mn-ley'><i></i> salió en el examen</span></div><div class='mn-grid'>";
+  grupos.forEach(function(G){
+    h += "<div class='mn-g" + (G.ex ? " exam" : "") + "'><div class='mn-t'><span>" + G.n + "</span>" + (G.ex ? "<span class='mn-ex'>EXAMEN</span>" : "") + "<small>" + G.c.length + " casos</small></div><div class='mn-b'>";
+    G.c.forEach(function(i, n){
+      var k = CASOS[i], c = clase(i);
+      h += "<button type='button' class='mb " + c + (k.ex ? " exam" : "") + "' data-i='" + i + "' title='" + String(k.t).replace(/'/g, "&#39;") + "'>"
+        + (c === "ok" ? "✔ " : c === "bad" ? "✘ " : "") + (k.ex ? "Examen" : "Caso " + (n + 1)) + "</button>";
+    });
+    h += "</div></div>";
+  });
+  document.getElementById("menu").innerHTML = h + "</div>";
+}
+function verMenu(){ document.body.classList.add("modo-menu"); pintaMenu(); window.scrollTo(0, 0); }
+function verCaso(){ document.body.classList.remove("modo-menu"); var g = document.getElementById("grupo-act"), k = CASOS[actual]; if (g && k) g.textContent = grupoDe(k) + (k.ex ? " · EXAMEN" : ""); }
 document.addEventListener("click", function(e){
+  var mb = e.target.closest(".mb"); if (mb) { ir(+mb.dataset.i); window.scrollTo(0, 0); return; }
+  if (e.target.closest("#a-menu")) { verMenu(); return; }
   var t = e.target.closest(".tab"); if (t) { filtro = t.dataset.f; actual = visibles()[0]; pintaLateral(); pintaCaso(); window.scrollTo(0, 0); return; }
   var it = e.target.closest(".it"); if (it) { ir(+it.dataset.i); return; }
   var op = e.target.closest(".op"); if (op && !op.disabled) { responder(+op.dataset.j); return; }
@@ -568,11 +621,11 @@ document.addEventListener("click", function(e){
   if (e.target.closest("#next")) mover(1);
 });
 document.addEventListener("keydown", function(e){
-  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.altKey || e.ctrlKey || e.metaKey || document.body.classList.contains("modo-menu")) return;
   if (e.key === "ArrowRight") mover(1); else if (e.key === "ArrowLeft") mover(-1);
   else { var j = "abcd".indexOf((e.key || "").toLowerCase()); if (j >= 0) responder(j); }
 });
-(function(){ var m = (location.hash.match(/a=([a-z]+)/) || [])[1]; if (m && ASIG.some(function(g){ return g.f === m; })) filtro = m; actual = visibles()[0]; pintaLateral(); pintaCaso(); })();
+(function(){ var m = (location.hash.match(/a=([a-z]+)/) || [])[1]; if (m && ASIG.some(function(g){ return g.f === m; })) filtro = m; actual = visibles()[0]; pintaLateral(); pintaCaso(); verMenu(); })();
 
 /* Red de partículas del fondo */
 (function(){
