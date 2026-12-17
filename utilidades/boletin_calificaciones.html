@@ -707,7 +707,12 @@
                 const t = localStorage.getItem('clase_telefono') || '';
                 const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('boletin|' + t));
                 const h = Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join('');
-                if (t && h === MI_EXAMEN_HUELLA) MI_EXAMEN = MI_EXAMEN_PERSONAL;
+                if (t && h === MI_EXAMEN_HUELLA) {
+                    MI_EXAMEN = MI_EXAMEN_PERSONAL;
+                    // 18/12/2026: el dueño solo estudia Contabilidad y Gestión financiera; solo esas dos plantillas
+                    const mias = MODULES.filter(m => m.id === 'contabilidad' || m.id === 'financiera');
+                    MODULES.splice(0, MODULES.length, ...mias);
+                }
             } catch (e) {}
             init();
         });
