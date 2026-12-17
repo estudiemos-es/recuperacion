@@ -263,6 +263,10 @@ body:not(.modo-menu) #menu{display:none}
 .mn-g.exam{background:linear-gradient(180deg,#fffbea,#fff1c2);border:1px solid #f0c64a;box-shadow:0 1px 0 #fff inset,0 10px 26px -8px rgba(201,145,0,.38),0 0 0 3px rgba(240,198,74,.18)}
 .mn-t{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:2.7em}
 .mn-n{font-weight:700;font-size:1.08rem;line-height:1.25;color:#1d2740}
+.mn-bt{flex:none;display:flex;gap:6px;align-items:center}
+.mn-pdf{flex:none;font-size:.68rem;font-weight:800;letter-spacing:.1em;padding:4px 9px;border-radius:7px;color:#fff;text-decoration:none;background:linear-gradient(180deg,#e5484d,#b91c1c);box-shadow:0 2px 0 #7f1414;text-shadow:0 1px 0 rgba(0,0,0,.15)}
+.mn-pdf:hover{filter:brightness(1.08)}
+.mn-pdf:focus-visible{outline:2px solid #1d2740;outline-offset:2px}
 .mn-ex{flex:none;font-size:.68rem;font-weight:800;letter-spacing:.1em;padding:4px 9px;border-radius:7px;color:#fff;background:linear-gradient(180deg,#f5c518,#d49b00);box-shadow:0 2px 0 #9a7000;text-shadow:0 1px 0 rgba(0,0,0,.15)}
 .mn-sub{display:flex;justify-content:space-between;margin:6px 0 8px;font-size:.8rem;color:#7a849b}
 .mn-sub > span:last-child{display:inline-flex;align-items:center;gap:8px}
@@ -625,6 +629,7 @@ function responder(j){
   estado[i] = j; guardaEstado(); pintaSol(); pintaLateral();
   if (true) { var s = document.getElementById("sol"); if (s && s.scrollIntoView) s.scrollIntoView({behavior:"smooth", block:"start"}); }
 }
+var PDF_TIPO = {"Ratio de liquidez": "pdf/financiera/ratio-de-liquidez.pdf", "Ratio de solvencia": "pdf/financiera/ratio-de-solvencia.pdf", "Capitalización simple": "pdf/financiera/capitalizacion-simple.pdf", "Capital inicial (simple)": "pdf/financiera/capital-inicial-simple.pdf", "Descuento de un efecto": "pdf/financiera/descuento-de-un-efecto.pdf", "Préstamo americano": "pdf/financiera/prestamo-americano.pdf", "Préstamo francés": "pdf/financiera/prestamo-frances.pdf", "Término amortizativo (francés)": "pdf/financiera/termino-amortizativo-frances.pdf", "VAN de dos proyectos": "pdf/financiera/van-de-dos-proyectos.pdf", "VAN del proyecto A": "pdf/financiera/van-del-proyecto-a.pdf", "VAN: elegir A o B": "pdf/financiera/van-elegir-a-o-b.pdf", "Fondo de maniobra": "pdf/financiera/fondo-de-maniobra.pdf", "Ratio de disponibilidad": "pdf/financiera/ratio-de-disponibilidad.pdf", "Ratio de endeudamiento": "pdf/financiera/ratio-de-endeudamiento.pdf", "Capitalización compuesta": "pdf/financiera/capitalizacion-compuesta.pdf", "Préstamo alemán": "pdf/financiera/prestamo-aleman.pdf"};
 function grupoDe(k){ return k.tipo === "dic" ? k.grupo : k.tipo === "test" ? "Tipo test" : "Casos de los temas"; }
 function pintaMenu(){
   var grupos = [], idx = {};
@@ -651,7 +656,7 @@ function pintaMenu(){
     if (exam.length && resto.length && gi === exam.length) h += "</div><h3 class='mn-sec'>Más tipos de casos para practicar</h3><div class='mn-grid'>";
     // Tarjeta: cabecera alineada, barra de progreso y botonera fija de 4 columnas (diseño 17/12/2026)
     var hechos = G.c.filter(function(i){ return clase(i); }).length, pct = Math.round(hechos * 100 / G.c.length);
-    h += "<div class='mn-g" + (G.ex ? " exam" : "") + "'><div class='mn-t'><span class='mn-n'>" + G.n + "</span>" + (G.ex ? "<span class='mn-ex'>EXAMEN</span>" : "") + "</div>"
+    h += "<div class='mn-g" + (G.ex ? " exam" : "") + "'><div class='mn-t'><span class='mn-n'>" + G.n + "</span><span class='mn-bt'>" + (PDF_TIPO[G.n] ? "<a class='mn-pdf' href='" + PDF_TIPO[G.n] + "' download title='Descargar en PDF todos los casos de este tipo (" + G.n.replace(/'/g, "&#39;") + "), uno por hoja, con la solución'>PDF</a>" : "") + (G.ex ? "<span class='mn-ex'>EXAMEN</span>" : "") + "</span></div>"
       + "<div class='mn-sub'><span>" + G.c.length + " casos</span><span>" + hechos + " hechos"
       + (hechos ? "<button type='button' class='mn-rg' data-g='" + gi + "' title='Quitar las marcas de este tipo'>↺ Reiniciar</button>" : "") + "</span></div>"
       + "<div class='mn-pr'><i style='width:" + pct + "%'></i></div><div class='mn-b'>";
