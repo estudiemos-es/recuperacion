@@ -664,7 +664,7 @@ document.addEventListener("keydown", function(e){
 });
 (function(){ var m = (location.hash.match(/a=([a-z]+)/) || [])[1]; if (m && ASIG.some(function(g){ return g.f === m; })) filtro = m; actual = visibles()[0]; pintaLateral(); pintaCaso(); arranque(); })();
 // Reiniciar (petición del usuario, 17/12/2026): quitar las marcas de acierto/fallo de un tipo o de todos
-var GRUPOS_MENU = [];
+var GRUPOS_MENU;  // sin «= []»: se declara después de pintar el menú y no debe vaciarlo
 document.addEventListener("click", function(e){
   var b = e.target.closest(".mn-rg, .mn-reset"); if (!b) return;
   e.stopPropagation();
