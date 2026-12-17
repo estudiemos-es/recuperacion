@@ -287,8 +287,6 @@ body:not(.modo-menu) #menu{display:none}
 #barra-caso{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin:4px 0 14px}
 #grupo-act{font-weight:700;color:#7a3d00;font-size:1.02rem}
 @media(max-width:680px){.mn-grid{grid-template-columns:minmax(0,1fr)}.mn-ley{margin-left:0}.mn-t{min-height:0}.mb{height:44px}}
-#a-full{margin-left:auto}
-body.solo-caso #a-full{background:linear-gradient(180deg,#fcd34d,#e0a800);border-color:#c99300;color:#fff}
 </style>
 </head>
 <body>
@@ -300,7 +298,7 @@ body.solo-caso #a-full{background:linear-gradient(180deg,#fcd34d,#e0a800);border
   <h1><span><b>CASOS</b> PRÁCTICOS</span></h1>
   <p class="sub">Gestión de recursos humanos</p>
   <section id="menu" aria-label="Tipos de casos prácticos"></section>
-  <div id="barra-caso"><button type="button" id="a-menu" class="btn">☰ Todos los casos</button><span id="grupo-act"></span><button type="button" id="a-full" class="btn">⛶ Pantalla completa</button></div>
+  <div id="barra-caso"><button type="button" id="a-menu" class="btn">✕ Cerrar caso</button><span id="grupo-act"></span></div>
   <div class="layout">
     <aside class="side" aria-label="Asignaturas y casos">
       <div class="score" aria-live="polite">
@@ -645,9 +643,8 @@ function pintaMenu(){
 function verMenu(){ document.body.classList.add("modo-menu"); pintaMenu(); window.scrollTo(0, 0); }
 function verCaso(){ document.body.classList.remove("modo-menu"); var g = document.getElementById("grupo-act"), k = CASOS[actual]; if (g && k) g.textContent = grupoDe(k) + (k.ex ? " · EXAMEN" : ""); }
 document.addEventListener("click", function(e){
-  var mb = e.target.closest(".mb"); if (mb) { var w = window.open(location.href.split("#")[0] + "#caso=" + mb.dataset.i, "_blank"); if (!w) { ir(+mb.dataset.i); window.scrollTo(0, 0); } return; }
-  if (e.target.closest("#a-full")) { pantallaCompleta(!document.fullscreenElement); return; }
-  if (e.target.closest("#a-menu")) { if (SOLO) { window.close(); location.hash = ""; } verMenu(); return; }
+  var mb = e.target.closest(".mb"); if (mb) { pantallaCompleta(true); ir(+mb.dataset.i); window.scrollTo(0, 0); return; }
+  if (e.target.closest("#a-menu")) { pantallaCompleta(false); if (SOLO) { window.close(); location.hash = ""; } verMenu(); return; }
   var t = e.target.closest(".tab"); if (t) { filtro = t.dataset.f; actual = visibles()[0]; pintaLateral(); pintaCaso(); window.scrollTo(0, 0); return; }
   var it = e.target.closest(".it"); if (it) { ir(+it.dataset.i); return; }
   var op = e.target.closest(".op"); if (op && !op.disabled) { responder(+op.dataset.j); return; }
@@ -675,14 +672,12 @@ function arranque(){
     // Pestaña de un solo caso: se abre directamente el caso. El navegador solo deja poner la pantalla completa
     // tras un toque del usuario, así que se pide al cargar y, si no deja, con el primer toque o tecla.
     SOLO = true; document.body.classList.add("solo-caso");
-    document.getElementById("a-menu").textContent = "✕ Cerrar caso";
     ir(+m[1]); window.scrollTo(0, 0);
     pantallaCompleta(true);
     var una = function(){ pantallaCompleta(true); document.removeEventListener("pointerdown", una, true); document.removeEventListener("keydown", una, true); };
     if (!document.fullscreenElement) { document.addEventListener("pointerdown", una, true); document.addEventListener("keydown", una, true); }
   } else verMenu();
 }
-document.addEventListener("fullscreenchange", function(){ var b = document.getElementById("a-full"); if (b) b.textContent = document.fullscreenElement ? "⤢ Salir de pantalla completa" : "⛶ Pantalla completa"; });
 // El menú se actualiza solo cuando se responde un caso en otra pestaña
 window.addEventListener("storage", function(e){
   if (e.key !== CLAVE_EST) return;
