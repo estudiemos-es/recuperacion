@@ -274,6 +274,7 @@ body:not(.modo-menu) #menu{display:none}
 .mn-mas{border:1px solid #2f6fd6;color:#fff;background:linear-gradient(180deg,#5b9bff,#2f6fd6);box-shadow:0 3px 0 #1f4f9e,0 5px 10px rgba(47,111,214,.25)}
 .mn-menos{border:1px solid #ddd2bf;color:#566179;background:linear-gradient(180deg,#fff,#f1ebdf);box-shadow:0 3px 0 #d3c6ae}
 .mn-mas:hover,.mn-menos:hover{transform:translateY(-1px)}.mn-mas:active,.mn-menos:active{transform:translateY(3px);box-shadow:none}
+.mn-vista{font-size:.8rem;color:#7a849b}
 .mn-tope{flex:1 1 auto;align-self:center;font-size:.8rem;color:#7a849b}
 .mn-pr{height:6px;border-radius:6px;background:rgba(60,45,20,.08);overflow:hidden;margin-bottom:16px}
 .mn-pr i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#34d399,#15803d)}
@@ -634,9 +635,9 @@ function pintaMenu(){
     grupos[idx[g]].c.push(i); if (k.ex) grupos[idx[g]].ex = true;
   });
   var ids = Object.keys(estado), ok = ids.filter(function(i){ return CASOS[i].tipo === "temas" || estado[i] === CASOS[i].c; }).length;
-  var cuenta = function(tipo){ var v = CASOS.map(function(k, i){ return i; }).filter(function(i){ return CASOS[i].tipo === tipo && activo(i); });
-    return [v.filter(function(i){ return estado[i] !== undefined; }).length, v.length]; }, cDic = cuenta("dic"), cTest = cuenta("test");
-  var h = "<div class='mn-res'>" + (cDic[1] ? "<span><b>" + cDic[0] + "</b> de " + cDic[1] + " casos prácticos hechos</span>" : "")
+  var cuenta = function(tipo, todos){ var v = CASOS.map(function(k, i){ return i; }).filter(function(i){ return CASOS[i].tipo === tipo && (todos || activo(i)); });
+    return [v.filter(function(i){ return estado[i] !== undefined; }).length, v.length]; }, cDic = cuenta("dic", true), vista = cuenta("dic")[1], cTest = cuenta("test");
+  var h = "<div class='mn-res'>" + (cDic[1] ? "<span><b>" + cDic[0] + "</b> de " + cDic[1] + " casos prácticos hechos" + (vista < cDic[1] ? " <small class='mn-vista'>(" + vista + " a la vista)</small>" : "") + "</span>" : "")
     + (cTest[1] ? "<span><b>" + cTest[0] + "</b> de " + cTest[1] + " preguntas tipo test</span>" : '') + "<span class='ok'><b>" + ok + "</b> aciertos</span><span class='bad'><b>" + (ids.length - ok) + "</b> fallos</span>"
     + (ids.length ? "<button type='button' class='mn-reset' data-g='*' title='Quitar todas las marcas de acierto y fallo'>↺ Borrar todo</button>" : "")
     + "<span class='mn-ley'><i></i> salió en el examen</span></div>";
