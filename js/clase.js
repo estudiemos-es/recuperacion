@@ -51,7 +51,7 @@
       "#clase-marca{margin-right:auto;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:800 13px/1 'Outfit','Segoe UI',system-ui,sans-serif;letter-spacing:.2em;" +
       "background:linear-gradient(90deg,#38d9ff,#c06bff,#2fffb2);-webkit-background-clip:text;background-clip:text;color:transparent}" +
       "#clase-marca svg{flex:none}#clase-marca:hover{filter:brightness(1.25)}" +
-      "@media (max-width:420px){#clase-marca span{display:none}#clase-tel{padding:6px 10px;font-size:12px}}";
+      "@media (max-width:420px){#clase-marca span{display:none}#clase-marca{padding:9px;margin:-9px auto -9px -9px}#clase-tel{padding:6px 10px;font-size:12px}}";  // 18/12/2026: logo más fácil de tocar en el móvil
     document.head.appendChild(css);
     var a = document.createElement("a");
     a.id = "clase-tel";
