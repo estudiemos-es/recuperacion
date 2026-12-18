@@ -10,6 +10,16 @@
   var yo = document.currentScript && document.currentScript.src || "";
   var BASE = yo.replace(/js\/clase\.js(\?.*)?$/, "");
   if (!TEL) { location.replace(BASE + "index.html"); return; }
+  // Teléfonos bloqueados por el dueño (18/12/2026): se cierra la sesión y vuelve a la pantalla de acceso
+  (function () {
+    var lista = (window.AGENTE_ADMIN_CONFIG || {}).bloqueados || [];
+    if (!lista.length || !window.crypto || !crypto.subtle) return;
+    var n = String(TEL).replace(/\D/g, "").slice(-9);
+    crypto.subtle.digest("SHA-256", new TextEncoder().encode("bloqueo|" + n)).then(function (b) {
+      var h = Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, "0"); }).join("");
+      if (lista.indexOf(h) >= 0) { try { localStorage.removeItem("clase_telefono"); } catch (e) {} location.replace(BASE + "index.html"); }
+    });
+  })();
 
   var URL_HOJA = (window.AGENTE_ADMIN_CONFIG || {}).googleSheetsWebAppUrl || "";
   var fetchOriginal = window.fetch;
