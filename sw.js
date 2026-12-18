@@ -7,6 +7,7 @@
  */
 const CACHE = "clase-web";
 const NUCLEO = ["./", "index.html", "js/config.js", "js/clase.js", "js/navegacion.js", "js/fondo.js", "manifest.webmanifest",
+  "css/portada.css", "js/portada.js", "js/portada-navidad.js", "js/portada-cuenta-atras.js",
   "icons/icono-192.png", "icons/icono-512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
