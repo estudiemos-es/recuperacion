@@ -188,7 +188,9 @@
   #calc .cc-ayuda{display:none}
 }
 @media (prefers-reduced-motion:reduce){#calc,#calc-fab{transition:none}}
-@media print{#calc,#calc-fab{display:none!important}}`;
+@media print{#calc,#calc-fab{display:none!important}}
+/* 30/12/2026: solo dentro de un ejercicio; en el menú de casos (body.modo-menu) no aparece */
+body.modo-menu #calc-fab,body.modo-menu #calc{display:none!important}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   /* ---------- Interfaz ---------- */
@@ -325,6 +327,10 @@
   fab.addEventListener("click", abrir);
   $(".cc-x").addEventListener("click", cerrar);
   document.addEventListener("keydown", e => { if (e.key === "Escape" && panel.classList.contains("ver")) cerrar(); });
+  // Al cerrar el caso (volver al menú) la calculadora se cierra también
+  new MutationObserver(() => {
+    if (document.body.classList.contains("modo-menu") && panel.classList.contains("ver")) { panel.classList.remove("ver"); fab.classList.remove("abierta"); }
+  }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   // Pulsar fuera de la calculadora también la cierra (no al terminar de arrastrarla)
   document.addEventListener("pointerdown", e => {
     if (panel.classList.contains("ver") && !panel.contains(e.target) && !fab.contains(e.target)) cerrar();
