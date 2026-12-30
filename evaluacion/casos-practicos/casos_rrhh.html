@@ -514,7 +514,9 @@ CASOS.forEach(function(k){ DETALLE.forEach(function(d){ if (k.q.indexOf(d.q) ===
 var CLAVE_EST = "casosEstado:" + location.pathname, CLAVE_EXTRA = "casosExtra:" + location.pathname;
 var EXTRA = (function(){ try { return JSON.parse(localStorage.getItem(CLAVE_EXTRA)) || {}; } catch (e) { return {}; } })();
 var L = "ABCD", estado = (function(){ try { return JSON.parse(localStorage.getItem(CLAVE_EST)) || {}; } catch (e) { return {}; } })(), filtro = "test", actual = 0;
-function activo(i){ var k = CASOS[i]; return !k.res || k.rn <= (EXTRA[k.grupo] || 0); }
+var TIPOS_OCULTOS = ["VAN: elegir A o B"];
+function oculto(k){ return k.tipo === "dic" && TIPOS_OCULTOS.indexOf(k.grupo) >= 0; }
+function activo(i){ var k = CASOS[i]; if (oculto(k)) return false; return !k.res || k.rn <= (EXTRA[k.grupo] || 0); }
 function visibles(){ var v = [], orden = {}, n = 0;
   CASOS.forEach(function(k, i){ if (k.tipo === filtro && activo(i)) { v.push(i); var g = grupoDe(k); if (!(g in orden)) orden[g] = n++; } });
   return v.sort(function(a, b){ return (orden[grupoDe(CASOS[a])] - orden[grupoDe(CASOS[b])]) || (a - b); }); }
@@ -640,7 +642,7 @@ function pintaMenu(){
     grupos[idx[g]].c.push(i); if (k.ex) grupos[idx[g]].ex = true;
   });
   var ids = Object.keys(estado), ok = ids.filter(function(i){ return CASOS[i].tipo === "temas" || estado[i] === CASOS[i].c; }).length;
-  var cuenta = function(tipo, todos){ var v = CASOS.map(function(k, i){ return i; }).filter(function(i){ return CASOS[i].tipo === tipo && (todos || activo(i)); });
+  var cuenta = function(tipo, todos){ var v = CASOS.map(function(k, i){ return i; }).filter(function(i){ return CASOS[i].tipo === tipo && (todos ? !oculto(CASOS[i]) : activo(i)); });
     return [v.filter(function(i){ return estado[i] !== undefined; }).length, v.length]; }, cDic = cuenta("dic", true), vista = cuenta("dic")[1], cTest = cuenta("test");
   var h = "<div class='mn-res'>" + (cDic[1] ? "<span><b>" + cDic[0] + "</b> de " + cDic[1] + " casos prácticos hechos" + (vista < cDic[1] ? " <small class='mn-vista'>(" + vista + " a la vista)</small>" : "") + "</span>" : "")
     + (cTest[1] ? "<span><b>" + cTest[0] + "</b> de " + cTest[1] + " preguntas tipo test</span>" : '') + "<span class='ok'><b>" + ok + "</b> aciertos</span><span class='bad'><b>" + (ids.length - ok) + "</b> fallos</span>"
