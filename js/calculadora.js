@@ -128,41 +128,46 @@
 #calc-fab:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(10,15,30,.8),0 0 0 5px rgba(255,180,90,.14)}
 #calc-fab svg{width:20px;height:20px;color:#ffbf6e}
 #calc-fab.abierta{opacity:0;pointer-events:none;transform:scale(.85)}
-#calc{position:fixed;right:16px;bottom:78px;z-index:99999;width:340px;max-width:calc(100vw - 24px);border-radius:22px;overflow:hidden;
+#calc{position:fixed;right:16px;bottom:78px;z-index:2147483000;width:296px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 96px);border-radius:22px;overflow:auto;scrollbar-width:none;
   font-family:'Outfit',system-ui,sans-serif;color:#e9f0fb;background:linear-gradient(170deg,#1b2438 0%,#0c1222 75%);
   border:1px solid rgba(255,190,110,.35);box-shadow:0 30px 70px -20px rgba(5,8,18,.85),0 0 0 1px rgba(255,255,255,.04) inset;
   opacity:0;transform:translateY(14px) scale(.97);pointer-events:none;transition:opacity .2s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
 #calc.ver{opacity:1;transform:none;pointer-events:auto}
+#calc::-webkit-scrollbar{display:none}
+/* 30/12/2026: si la ventana es baja, la calculadora se compacta para que se vea entera (cabecera y × incluidas) */
+@media (max-height:820px){#calc .cc-teclas button{height:29px}#calc .cc-hlista{max-height:52px}#calc .cc-expr{font-size:19px}}
+@media (max-height:700px){#calc .cc-hist{display:none}#calc .cc-teclas button{height:27px}#calc .cc-prev{min-height:12px}}
+@media (max-height:600px){#calc{bottom:12px;max-height:calc(100dvh - 24px)}#calc .cc-teclas button{height:27px;font-size:13px}#calc .cc-pantalla{padding:6px 12px 8px}}
 #calc *{box-sizing:border-box}
 #calc button{margin:0;min-height:0;min-width:0;text-transform:none;letter-spacing:normal;font-family:'Outfit',system-ui,sans-serif;box-shadow:none;outline-offset:2px}
 #calc button:focus-visible{outline:2px solid #ffbf6e}
-#calc .cc-cab{display:flex;align-items:center;gap:8px;padding:11px 12px 9px 16px;cursor:grab;user-select:none;touch-action:none}
+#calc .cc-cab{position:sticky;top:0;z-index:2;background:#1b2438;display:flex;align-items:center;gap:8px;padding:9px 10px 7px 14px;cursor:grab;user-select:none;touch-action:none}
 #calc .cc-cab:active{cursor:grabbing}
 #calc .cc-tit{flex:1;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#ffbf6e}
 #calc .cc-modo,#calc .cc-x,#calc .cc-hbtn{height:28px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#cfd9e8;
   font:600 11px/1 'Outfit',sans-serif;letter-spacing:.06em;cursor:pointer}
-#calc .cc-x{width:28px;padding:0;font-size:15px}
+#calc .cc-x{width:30px;height:30px;padding:0;font-size:17px;color:#fff;border-color:rgba(255,190,110,.45);background:rgba(255,190,110,.12)}
 #calc .cc-modo:hover,#calc .cc-x:hover,#calc .cc-hbtn:hover{border-color:rgba(255,190,110,.6);color:#fff}
-#calc .cc-pantalla{margin:0 12px;padding:10px 14px 12px;border-radius:16px;background:linear-gradient(180deg,#060a14,#0b1120);border:1px solid rgba(255,255,255,.07);
+#calc .cc-pantalla{margin:0 10px;padding:7px 12px 9px;border-radius:16px;background:linear-gradient(180deg,#060a14,#0b1120);border:1px solid rgba(255,255,255,.07);
   box-shadow:0 0 0 1px rgba(0,0,0,.4) inset,0 10px 24px -14px rgba(255,170,80,.25) inset}
 #calc .cc-prev{min-height:16px;font-size:12px;color:#8ea0b8;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#calc .cc-expr{display:block;width:100%;border:0;outline:0;background:transparent;color:#fff;text-align:right;font:500 24px/1.25 'Outfit',sans-serif;letter-spacing:.01em;caret-color:#ffbf6e;padding:2px 0}
+#calc .cc-expr{display:block;width:100%;border:0;outline:0;background:transparent;color:#fff;text-align:right;font:500 21px/1.25 'Outfit',sans-serif;letter-spacing:.01em;caret-color:#ffbf6e;padding:2px 0}
 #calc .cc-res{min-height:22px;text-align:right;font:700 17px/1.2 'Outfit',sans-serif;color:#ffcf8f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #calc .cc-res.err{color:#ff8a8a;font-weight:500;font-size:13px}
-#calc .cc-teclas{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:12px}
-#calc .cc-teclas button{height:36px;border-radius:12px;border:1px solid rgba(255,255,255,.07);background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
-  color:#e9f0fb;font:500 15px/1 'Outfit',sans-serif;cursor:pointer;transition:background .15s,transform .08s,border-color .15s;-webkit-tap-highlight-color:transparent}
+#calc .cc-teclas{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:10px}
+#calc .cc-teclas button{height:32px;border-radius:12px;border:1px solid rgba(255,255,255,.07);background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+  color:#e9f0fb;font:500 14px/1 'Outfit',sans-serif;cursor:pointer;transition:background .15s,transform .08s,border-color .15s;-webkit-tap-highlight-color:transparent}
 #calc .cc-teclas button:hover{border-color:rgba(255,255,255,.2);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04))}
 #calc .cc-teclas button:active{transform:scale(.95)}
-#calc .cc-teclas .cc-k-f{font-size:12.5px;color:#b9c7da;background:rgba(255,255,255,.025)}
+#calc .cc-teclas .cc-k-f{font-size:11.5px;color:#b9c7da;background:rgba(255,255,255,.025)}
 #calc .cc-teclas .cc-k-op{color:#ffcf8f;font-size:18px;background:linear-gradient(180deg,rgba(255,180,90,.14),rgba(255,180,90,.05));border-color:rgba(255,180,90,.2)}
 #calc .cc-teclas .cc-k-borra{color:#ff9b9b}
 #calc .cc-teclas .cc-k-igual{grid-column:span 2;color:#1b1206;font-weight:700;font-size:18px;border:0;background:linear-gradient(135deg,#ffcf8f,#ff9f45);box-shadow:0 8px 20px -10px rgba(255,159,69,.9)}
 #calc .cc-teclas .cc-k-igual:hover{background:linear-gradient(135deg,#ffd9a3,#ffab5a)}
 #calc .cc-teclas .cc-k-fin{grid-column:span 2;font-size:12.5px;color:#9be7c4;background:rgba(80,220,160,.07);border-color:rgba(80,220,160,.2)}
-#calc .cc-hist{border-top:1px solid rgba(255,255,255,.07);padding:8px 12px 12px}
+#calc .cc-hist{border-top:1px solid rgba(255,255,255,.07);padding:7px 10px 10px}
 #calc .cc-hcab{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#7f91a9}
-#calc .cc-hlista{max-height:112px;overflow:auto;scrollbar-width:none;display:grid;gap:4px}
+#calc .cc-hlista{max-height:70px;overflow:auto;scrollbar-width:none;display:grid;gap:4px}
 #calc .cc-hlista::-webkit-scrollbar{display:none}
 #calc .cc-hlista button{display:flex;justify-content:space-between;gap:10px;width:100%;padding:6px 10px;border-radius:10px;border:1px solid transparent;background:rgba(255,255,255,.03);
   color:#b9c7da;font:400 12.5px/1.3 'Outfit',sans-serif;text-align:left;cursor:pointer}
@@ -170,15 +175,15 @@
 #calc .cc-hlista b{color:#ffcf8f;font-weight:600;white-space:nowrap}
 #calc .cc-hlista span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #calc .cc-hvacio{font-size:12px;color:#6f8098;padding:2px 2px 4px}
-#calc .cc-ayuda{font-size:11px;color:#6f8098;padding:0 14px 12px;line-height:1.4}
+#calc .cc-ayuda{display:none}
 @media (max-width:700px){
   #calc-fab{right:12px;bottom:calc(144px + env(safe-area-inset-bottom,0px));height:42px;width:42px;padding:0;justify-content:center}
   #calc-fab span{display:none}
-  #calc{left:8px;right:8px;width:auto;max-width:none;bottom:calc(80px + env(safe-area-inset-bottom,0px));border-radius:20px;max-height:calc(100dvh - 100px);overflow:auto;scrollbar-width:none}
+  #calc{left:8px;right:8px;width:auto;max-width:none;bottom:calc(80px + env(safe-area-inset-bottom,0px));border-radius:20px;max-height:calc(100dvh - 140px - env(safe-area-inset-bottom,0px));overflow:auto;scrollbar-width:none}
   #calc::-webkit-scrollbar{display:none}
   #calc .cc-cab{cursor:default}
   #calc .cc-teclas{gap:5px;padding:10px}
-  #calc .cc-teclas button{height:44px}
+  #calc .cc-teclas button{height:37px}
   #calc .cc-hlista{max-height:84px}
   #calc .cc-ayuda{display:none}
 }
@@ -212,7 +217,7 @@
     + '<button type="button" class="cc-modo" title="Grados o radianes para sin, cos y tan">DEG</button>'
     + '<button type="button" class="cc-x" aria-label="Cerrar la calculadora">×</button></div>'
     + '<div class="cc-pantalla"><div class="cc-prev" aria-live="polite"></div>'
-    + '<input class="cc-expr" type="text" inputmode="none" autocomplete="off" spellcheck="false" aria-label="Operación" placeholder="0">'
+    + '<input class="cc-expr" type="text" inputmode="none" autocomplete="off" spellcheck="false" aria-label="Operación" placeholder="0" title="Puedes escribir con el teclado. Intro = resultado · Esc = cerrar">'
     + '<div class="cc-res" aria-live="polite"></div></div>'
     + '<div class="cc-teclas">' + T.map(t => '<button type="button" data-v="' + t[1].replace(/"/g, "&quot;") + '"' + (t[2] ? ' class="' + t[2] + '"' : "")
       + (t[1] === "e" && t[0] === "EXP" ? ' title="Notación científica: 1,2e5 = 120.000"' : "") + '>' + t[0] + '</button>').join("") + '</div>'
@@ -310,6 +315,8 @@
 
   function abrir() {
     ajustaTeclado();
+    const r = panel.getBoundingClientRect();
+    if (panel.style.top && (r.top < 8 || r.bottom > innerHeight - 8)) Object.assign(panel.style, { left: "", top: "", right: "", bottom: "" });
     panel.classList.add("ver"); fab.classList.add("abierta");
     pintaHist(); vistaPrevia();
     if (!movil()) setTimeout(() => expr.focus(), 60);
@@ -318,6 +325,10 @@
   fab.addEventListener("click", abrir);
   $(".cc-x").addEventListener("click", cerrar);
   document.addEventListener("keydown", e => { if (e.key === "Escape" && panel.classList.contains("ver")) cerrar(); });
+  // Pulsar fuera de la calculadora también la cierra (no al terminar de arrastrarla)
+  document.addEventListener("pointerdown", e => {
+    if (panel.classList.contains("ver") && !panel.contains(e.target) && !fab.contains(e.target)) cerrar();
+  });
 
   // Mover la ventana arrastrando la cabecera (solo en el ordenador)
   (function () {
