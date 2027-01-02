@@ -184,12 +184,12 @@ function abrir(tab){
   if (tab === "utilidades") { const f = $("calc-frame"); if (!f.src) abrirCalc(document.querySelector(".calc-tab.on")); }
   else if (tab !== "inicio") pintarAsignatura(tab);
   // 18/12/2026: «Mis fallos» está arriba; abre los fallos de la asignatura que tengas abierta
-  $("fallos-btn").href = (DATOS[tab] && DATOS[tab].fallos) || "evaluacion/repaso-fallos/repaso_fallos.html";
+  $("fallos-btn").href = $("pest-fallos").href = (DATOS[tab] && DATOS[tab].fallos) || "evaluacion/repaso-fallos/repaso_fallos.html";
   history.replaceState(null, "", "#" + tab);
   if (window.navMarcar) window.navMarcar(tab);
   if (tab === "inicio" && typeof HOY_FILAS !== "undefined" && HOY_FILAS.length) setTimeout(dibujarEvolucion, 0);
 }
-document.querySelectorAll(".pestana").forEach(b => b.addEventListener("click", () => { abrir(b.dataset.tab); scrollTo({top:0}); }));
+document.querySelectorAll(".pestana[data-tab]").forEach(b => b.addEventListener("click", () => { abrir(b.dataset.tab); scrollTo({top:0}); }));
 function abrirCalc(b){
   document.querySelectorAll(".calc-tab").forEach(x => x.classList.toggle("on", x === b));
   const f = $("calc-frame"); f.style.height = (b.dataset.h || 900) + "px"; f.src = b.dataset.src;

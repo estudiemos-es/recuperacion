@@ -1010,3 +1010,8 @@ html .ca-mini,html .ca-franja{display:none!important}
 @container (max-width:330px){.cf-main{flex-direction:column;align-items:flex-start;gap:10px}.cf-anillos{gap:6px;width:100%;justify-content:space-between}
   .cf-a{width:44px;height:44px}.cf-a b{font-size:13px!important}.cf-dias b{font-size:36px!important}.cf-chip{display:none}.cf-pie{flex-direction:column;gap:2px}}
 @media (prefers-reduced-motion:reduce){.hoy-t.cf::after{animation:none;display:none}}
+/* 02/01/2027: «Mis fallos» como pestaña, al lado de Utilidades. En el móvil no hay pestañas y se mantiene el botón de «Mi registro» */
+.pestana.pest-fallos{--c:#ff5d7a;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;text-align:center}
+.pest-fallos span{color:var(--c);font-weight:800}
+@media (min-width:701px){.reg-fallos{display:none}}
+@media (min-width:701px) and (max-width:1250px){.pestanas{flex-wrap:nowrap}.pestana{flex:1 1 0;min-width:0;padding:10px 6px;font-size:12px}}
