@@ -565,7 +565,8 @@ function filasDesdeRegistro(reg){
       // 17/12/2026: el simulacro (EVA 10) ya no se muestra ni cuenta en las medias
       if (esEva && (EVA_SIMULACRO[claveAsig(asig)] || []).includes(b.n)) return;
       const hechos = (b.intentos || []).map((it, k) => ({ it, k })).filter(x => (x.it.r || "").replace(/-/g, ""));
-      const orden = f => { const m = String(f || "").match(/^(\d{1,2})\/(\d{1,2})/); return m ? (+m[2]) * 100 + (+m[1]) : 0; };
+      // 02/01/2027: por fecha real (el Sheet guarda «dd/MM» sin año); antes «mes×100+día» ponía el 02/01 antes del 29/12
+      const orden = f => { const d = fechaIntento(f); return d ? d.getTime() : 0; };
       hechos.sort((x, y) => orden(x.it.f) - orden(y.it.f) || x.k - y.k);
       hechos.forEach((x, i) => filas.push([x.it.f || "", asig, (esEva ? "Evaluación " : "Tema ") + b.n, esEva ? "Evaluación" : "Tema", String(i + 1), coma(notaDe(x.it.r))]));
     });
@@ -900,8 +901,9 @@ function pintarNotas(filas, urlHoja){
     const lista = esEva ? d.e : d.t, x = parseInt(num, 10) - 1;
     while (lista.length <= x) lista.push([]);
     lista[x].push(nota);
-    const fe = String(r[0]).match(/^(\d{1,2})\/(\d{1,2})/) || String(r[0]).match(/^\d{4}-(\d{2})-(\d{2})/);
-    if (fe) d.u = String(r[0]).indexOf("-") === 4 ? parseInt(fe[2],10) + "/" + parseInt(fe[1],10) : fe[1] + "/" + fe[2];
+    // 02/01/2027: «último test» = la fecha más reciente de verdad (antes, la de la última fila leída)
+    const fd = fechaIntento(r[0]);
+    if (fd && (!d.uf || fd > d.uf)) { d.uf = fd; d.u = String(fd.getDate()).padStart(2, "0") + "/" + String(fd.getMonth() + 1).padStart(2, "0"); }
   });
   $("notas-estado").textContent = "";
   const ley = document.querySelector(".rn-ley-txt");
